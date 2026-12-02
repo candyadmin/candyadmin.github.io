@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>资源雷达 · Resource Radar</title>
+<meta name="description" content="输入关键词，一次汇总搜索引擎、开源软件、游戏商店、影视音乐、图书学术和素材站点。">
+<style>
+:root{
+  --bg:#05070f; --panel:rgba(14,22,44,.62); --line:rgba(120,180,255,.18);
+  --cyan:#35e0ff; --violet:#8a6bff; --pink:#ff4fd8; --text:#e6f0ff; --muted:#8aa0c4;
+  --glow:0 0 24px rgba(53,224,255,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;color:var(--text);background:var(--bg);overflow-x:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+#bg{position:fixed;inset:0;z-index:0;width:100%;height:100%}
+.glow{position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(110px);opacity:.35}
+.glow.a{width:520px;height:520px;left:-120px;top:-120px;background:var(--violet)}
+.glow.b{width:480px;height:480px;right:-140px;top:30%;background:#0b78ff}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 22px 80px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.12em}
+.brand i{width:30px;height:30px;border-radius:50%;border:2px solid var(--cyan);position:relative;box-shadow:var(--glow)}
+.brand i::after{content:"";position:absolute;inset:6px;border-radius:50%;background:conic-gradient(from 0deg,transparent,var(--cyan));animation:spin 2.4s linear infinite}
+.brand small{color:var(--muted);font-weight:400;letter-spacing:.2em;font-size:11px}
+.tag{font-size:12px;color:var(--cyan);border:1px solid var(--line);padding:6px 12px;border-radius:99px;background:rgba(53,224,255,.06)}
+.hero{text-align:center;padding:56px 0 30px}
+.hero h1{
+  font-size:clamp(34px,6vw,64px);line-height:1.1;letter-spacing:.04em;font-weight:800;
+  background:linear-gradient(100deg,#fff 0%,var(--cyan) 38%,var(--violet) 72%,var(--pink) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  background-size:200% 100%;animation:flow 8s ease-in-out infinite alternate;
+}
+.hero p{margin:16px auto 0;max-width:640px;color:var(--muted);font-size:16px;line-height:1.7}
+.search{
+  margin:38px auto 0;max-width:820px;display:flex;gap:10px;padding:8px;border-radius:18px;
+  background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(14px);position:relative;overflow:hidden;
+  transition:box-shadow .3s,border-color .3s;
+}
+.search:focus-within{border-color:var(--cyan);box-shadow:var(--glow),inset 0 0 30px rgba(53,224,255,.06)}
+.search::after{
+  content:"";position:absolute;left:-40%;top:0;width:40%;height:100%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(53,224,255,.18),transparent);opacity:0;
+}
+.search.busy::after{opacity:1;animation:scan 1.1s linear infinite}
+.search input{
+  flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);
+  font-size:18px;padding:14px 16px;
+}
+.search input::placeholder{color:#58709a}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+.btn{
+  padding:0 26px;border-radius:12px;font-weight:700;letter-spacing:.08em;color:#031018;
+  background:linear-gradient(120deg,var(--cyan),#7aa8ff);box-shadow:var(--glow);transition:transform .15s,filter .15s;
+}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--cyan);border:1px solid var(--line);box-shadow:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.chip{
+  padding:8px 16px;border-radius:99px;font-size:14px;color:var(--muted);
+  background:rgba(14,22,44,.5);border:1px solid var(--line);transition:.2s;
+}
+.chip:hover{color:var(--text);border-color:var(--cyan)}
+.chip.on{color:#031018;background:var(--cyan);border-color:var(--cyan);box-shadow:var(--glow)}
+.tools{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.tools .btn{padding:10px 20px;font-size:14px}
+.hint{margin-top:12px;color:#5e769f;font-size:12px}
+kbd{border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--cyan);font-size:12px}
+h2.sec{
+  margin:56px 0 18px;display:flex;align-items:center;gap:12px;font-size:20px;letter-spacing:.1em;
+}
+h2.sec::before{content:"";width:4px;height:20px;border-radius:2px;background:linear-gradient(var(--cyan),var(--violet))}
+h2.sec span{color:var(--muted);font-size:13px;letter-spacing:0;font-weight:400}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;
+  backdrop-filter:blur(12px);position:relative;overflow:hidden;
+  transition:border-color .25s,transform .25s,box-shadow .25s;
+}
+.panel:hover{border-color:rgba(53,224,255,.5);transform:translateY(-2px);box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.panel h3{font-size:15px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.panel h3 em{font-style:normal;font-size:11px;color:var(--cyan);border:1px solid var(--line);padding:2px 8px;border-radius:99px}
+.panel ul{list-style:none;display:grid;gap:10px}
+.panel li a{display:block;color:var(--text);text-decoration:none;font-size:14px;line-height:1.45}
+.panel li a:hover{color:var(--cyan)}
+.panel li small{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.state{color:var(--muted);font-size:13px;padding:6px 0}
+.skeleton{height:12px;border-radius:6px;margin:10px 0;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(53,224,255,.14),rgba(255,255,255,.04));background-size:200% 100%;animation:shine 1.3s linear infinite}
+.links{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+a.card{
+  display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;text-decoration:none;color:var(--text);
+  background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(12px);transition:.22s;
+}
+a.card:hover{border-color:var(--cyan);box-shadow:var(--glow);transform:translateY(-2px)}
+a.card b{
+  flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:15px;color:#031018;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));
+}
+a.card span{display:block;font-weight:600;font-size:14px}
+a.card small{color:var(--muted);font-size:12px}
+.group{margin-bottom:26px}
+.group h4{color:var(--muted);font-size:13px;letter-spacing:.2em;margin:0 0 12px;font-weight:600}
+footer{margin-top:70px;text-align:center;color:#5e769f;font-size:12px;line-height:1.9}
+.hidden{display:none!important}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flow{to{background-position:100% 0}}
+@keyframes scan{to{left:100%}}
+@keyframes shine{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:560px){.search{flex-direction:column}.btn{padding:14px}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="glow a"></div><div class="glow b"></div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><i></i><div>RESOURCE RADAR<br><small>资源雷达</small></div></div>
+    <div class="tag">● ONLINE · 实时聚合</div>
+  </header>
+
+  <section class="hero">
+    <h1>一次输入，全网扫描</h1>
+    <p>输入文件名、软件、游戏、影视或书名。雷达会汇总公开 API 的结果，并为每个站点生成直达搜索链接。</p>
+
+    <form class="search" id="form" autocomplete="off">
+      <input id="q" type="search" placeholder="例如：Blender、Elden Ring、三体、Python 教程…" autofocus>
+      <button class="btn" type="submit">扫 描</button>
+    </form>
+
+    <div class="chips" id="chips"></div>
+
+    <div class="tools">
+      <button class="btn ghost" id="openAll" type="button">在新标签页打开当前分类全部站点</button>
+      <button class="btn ghost" id="clear" type="button">清空</button>
+    </div>
+    <div class="hint">按 <kbd>/</kbd> 快速聚焦搜索框 · 链接带参数，可直接分享给别人</div>
+  </section>
+
+  <h2 class="sec">实时聚合结果 <span id="liveInfo">输入关键词后开始扫描</span></h2>
+  <div class="grid" id="live"></div>
+
+  <h2 class="sec">站点直达 <span id="linkInfo"></span></h2>
+  <div id="links"></div>
+
+  <footer>
+    只聚合公开、合法的来源：搜索引擎、开源社区、正版游戏商店、影视资料库、图书与学术站点。<br>
+    请尊重版权，通过正规渠道获取资源。
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- 数据：站点直达链接（{q} 会被替换为关键词）---------- */
+var CATS = [
+  {id:"all",   name:"全部"},
+  {id:"web",   name:"综合搜索"},
+  {id:"soft",  name:"开源与软件"},
+  {id:"game",  name:"正版游戏"},
+  {id:"media", name:"影视音乐"},
+  {id:"book",  name:"图书学术"},
+  {id:"image", name:"图片素材"},
+  {id:"doc",   name:"文档与档案"}
+];
+var SITES = [
+  {c:"web",   n:"Google",       d:"全球搜索",     u:"https://www.google.com/search?q={q}"},
+  {c:"web",   n:"Bing",         d:"微软搜索",     u:"https://www.bing.com/search?q={q}"},
+  {c:"web",   n:"百度",         d:"中文搜索",     u:"https://www.baidu.com/s?wd={q}"},
+  {c:"web",   n:"DuckDuckGo",   d:"隐私搜索",     u:"https://duckduckgo.com/?q={q}"},
+  {c:"soft",  n:"GitHub",       d:"开源仓库",     u:"https://github.com/search?q={q}&type=repositories"},
+  {c:"soft",  n:"Gitee",        d:"国内开源",     u:"https://search.gitee.com/?q={q}"},
+  {c:"soft",  n:"SourceForge",  d:"软件目录",     u:"https://sourceforge.net/directory/?q={q}"},
+  {c:"soft",  n:"npm",          d:"JS 包",        u:"https://www.npmjs.com/search?q={q}"},
+  {c:"soft",  n:"PyPI",         d:"Python 包",    u:"https://pypi.org/search/?q={q}"},
+  {c:"soft",  n:"Docker Hub",   d:"容器镜像",     u:"https://hub.docker.com/search?q={q}"},
+  {c:"game",  n:"Steam",        d:"PC 游戏商店",  u:"https://store.steampowered.com/search/?term={q}"},
+  {c:"game",  n:"Epic 商城",    d:"Epic Games",   u:"https://store.epicgames.com/zh-CN/browse?q={q}"},
+  {c:"game",  n:"GOG",          d:"无 DRM 游戏",  u:"https://www.gog.com/games?query={q}"},
+  {c:"game",  n:"itch.io",      d:"独立游戏",     u:"https://itch.io/search?q={q}"},
+  {c:"media", n:"豆瓣电影",     d:"评分与影评",   u:"https://search.douban.com/movie/subject_search?search_text={q}"},
+  {c:"media", n:"TMDB",         d:"影视资料库",   u:"https://www.themoviedb.org/search?query={q}"},
+  {c:"media", n:"IMDb",         d:"国际影视库",   u:"https://www.imdb.com/find/?q={q}"},
+  {c:"media", n:"哔哩哔哩",     d:"视频",         u:"https://search.bilibili.com/all?keyword={q}"},
+  {c:"media", n:"YouTube",      d:"视频",         u:"https://www.youtube.com/results?search_query={q}"},
+  {c:"media", n:"网易云音乐",   d:"音乐",         u:"https://music.163.com/#/search/m/?s={q}"},
+  {c:"book",  n:"豆瓣读书",     d:"图书评分",     u:"https://search.douban.com/book/subject_search?search_text={q}"},
+  {c:"book",  n:"Open Library", d:"开放图书馆",   u:"https://openlibrary.org/search?q={q}"},
+  {c:"book",  n:"Google Scholar",d:"学术论文",    u:"https://scholar.google.com/scholar?q={q}"},
+  {c:"book",  n:"arXiv",        d:"预印本论文",   u:"https://arxiv.org/search/?query={q}"},
+  {c:"image", n:"Unsplash",     d:"免费高清图",   u:"https://unsplash.com/s/photos/{q}"},
+  {c:"image", n:"Pexels",       d:"免费图与视频", u:"https://www.pexels.com/search/{q}/"},
+  {c:"image", n:"Pixabay",      d:"免费素材",     u:"https://pixabay.com/images/search/{q}/"},
+  {c:"image", n:"Wikimedia",    d:"维基共享资源", u:"https://commons.wikimedia.org/w/index.php?search={q}"},
+  {c:"doc",   n:"Internet Archive",d:"互联网档案馆",u:"https://archive.org/search?query={q}"},
+  {c:"doc",   n:"PDF 文件",     d:"Google · PDF", u:"https://www.google.com/search?q={q}+filetype%3Apdf"},
+  {c:"doc",   n:"PPT 文件",     d:"Google · PPTX",u:"https://www.google.com/search?q={q}+filetype%3Apptx"},
+  {c:"doc",   n:"官方下载页",   d:"Bing · 官方",  u:"https://www.bing.com/search?q={q}+%E5%AE%98%E6%96%B9%E4%B8%8B%E8%BD%BD"}
+];
+
+/* ---------- 数据：实时聚合（均为支持跨域的公开 API）---------- */
+function strip(s){var d=document.createElement("div");d.innerHTML=s||"";return d.textContent||""}
+var APIS = [
+  {c:"soft", name:"GitHub 仓库", tag:"开源",
+   url:function(q){return "https://api.github.com/search/repositories?per_page=5&q="+q},
+   map:function(j){return (j.items||[]).map(function(x){return {t:x.full_name,u:x.html_url,s:"★ "+x.stargazers_count+(x.description?" · "+x.description:"")}})}},
+  {c:"soft", name:"npm 包", tag:"软件",
+   url:function(q){return "https://registry.npmjs.org/-/v1/search?size=5&text="+q},
+   map:function(j){return (j.objects||[]).map(function(o){var p=o.package;return {t:p.name,u:(p.links&&p.links.npm)||"https://www.npmjs.com/package/"+p.name,s:p.description||""}})}},
+  {c:"web", name:"维基百科（中文）", tag:"百科",
+   url:function(q){return "https://zh.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=5&srsearch="+q},
+   map:function(j){return ((j.query||{}).search||[]).map(function(x){return {t:x.title,u:"https://zh.wikipedia.org/wiki/"+encodeURIComponent(x.title.replace(/ /g,"_")),s:strip(x.snippet)}})}},
+  {c:"media", name:"iTunes 影视", tag:"影视",
+   url:function(q){return "https://itunes.apple.com/search?limit=5&country=cn&media=movie&term="+q},
+   map:function(j){return (j.results||[]).map(function(x){return {t:x.trackName,u:x.trackViewUrl,s:[x.artistName,x.primaryGenreName,(x.releaseDate||"").slice(0,4)].filter(Boolean).join(" · ")}})}},
+  {c:"book", name:"Open Library 图书", tag:"图书",
+   url:function(q){return "https://openlibrary.org/search.json?limit=5&fields=key,title,author_name,first_publish_year&q="+q},
+   map:function(j){return (j.docs||[]).map(function(x){return {t:x.title,u:"https://openlibrary.org"+x.key,s:[(x.author_name||[]).slice(0,2).join("、"),x.first_publish_year].filter(Boolean).join(" · ")}})}},
+  {c:"doc", name:"Internet Archive", tag:"档案",
+   url:function(q){return "https://archive.org/advancedsearch.php?rows=5&output=json&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=mediatype&q="+q},
+   map:function(j){return ((j.response||{}).docs||[]).map(function(x){return {t:x.title||x.identifier,u:"https://archive.org/details/"+encodeURIComponent(x.identifier),s:x.mediatype||""}})}}
+];
+
+/* ---------- 状态与渲染 ---------- */
+var $ = function(id){return document.getElementById(id)};
+var cat = "all", query = "", token = 0;
+
+function renderChips(){
+  var box=$("chips"); box.textContent="";
+  CATS.forEach(function(c){
+    var b=document.createElement("button"); b.type="button";
+    b.className="chip"+(c.id===cat?" on":""); b.textContent=c.name;
+    b.onclick=function(){cat=c.id;renderChips();renderLinks();renderLive(true)};
+    box.appendChild(b);
+  });
+}
+function siteUrl(s){return s.u.replace("{q}",encodeURIComponent(query||""))}
+function renderLinks(){
+  var box=$("links"); box.textContent="";
+  var shown=0;
+  CATS.slice(1).forEach(function(c){
+    if(cat!=="all"&&cat!==c.id)return;
+    var list=SITES.filter(function(s){return s.c===c.id}); if(!list.length)return;
+    var g=document.createElement("div"); g.className="group";
+    var h=document.createElement("h4"); h.textContent=c.name.toUpperCase(); g.appendChild(h);
+    var grid=document.createElement("div"); grid.className="grid links";
+    list.forEach(function(s){
+      var a=document.createElement("a"); a.className="card"; a.target="_blank"; a.rel="noopener noreferrer";
+      a.href=query?siteUrl(s):s.u.replace(/[?#].*$/,"").replace(/\/(search|results|find|browse|s)\b.*$/,"/");
+      var b=document.createElement("b"); b.textContent=s.n.charAt(0).toUpperCase();
+      var w=document.createElement("div"), n=document.createElement("span"), d=document.createElement("small");
+      n.textContent=s.n; d.textContent=s.d; w.appendChild(n); w.appendChild(d);
+      a.appendChild(b); a.appendChild(w); grid.appendChild(a); shown++;
+    });
+    g.appendChild(grid); box.appendChild(g);
+  });
+  $("linkInfo").textContent = shown+" 个站点"+(query?" · 已带入关键词":" · 输入关键词后自动带入");
+}
+
+function panel(api){
+  var p=document.createElement("div"); p.className="panel";
+  var h=document.createElement("h3"), t=document.createElement("span"), e=document.createElement("em");
+  t.textContent=api.name; e.textContent=api.tag; h.appendChild(t); h.appendChild(e); p.appendChild(h);
+  return p;
+}
+function renderLive(rerun){
+  var box=$("live");
+  if(!query){box.textContent="";$("liveInfo").textContent="输入关键词后开始扫描";return}
+  var my=++token; box.textContent="";
+  var list=APIS.filter(function(a){return cat==="all"||cat===a.c});
+  if(!list.length){$("liveInfo").textContent="该分类暂无实时结果，请使用下方站点直达";return}
+  $("liveInfo").textContent="扫描中…"; $("form").classList.add("busy");
+  var pending=list.length, total=0;
+  list.forEach(function(api){
+    var p=panel(api); box.appendChild(p);
+    var body=document.createElement("div");
+    body.innerHTML='<div class="skeleton"></div><div class="skeleton" style="width:80%"></div><div class="skeleton" style="width:60%"></div>';
+    p.appendChild(body);
+    var ctrl=new AbortController(), timer=setTimeout(function(){ctrl.abort()},9000);
+    fetch(api.url(encodeURIComponent(query)),{signal:ctrl.signal})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+      .then(function(j){
+        if(my!==token)return;
+        var items=api.map(j).filter(function(x){return x.t&&x.u});
+        body.textContent="";
+        if(!items.length){var s=document.createElement("div");s.className="state";s.textContent="没有找到结果";body.appendChild(s);return}
+        total+=items.length;
+        var ul=document.createElement("ul");
+        items.forEach(function(x){
+          var li=document.createElement("li"), a=document.createElement("a");
+          a.href=x.u; a.target="_blank"; a.rel="noopener noreferrer"; a.textContent=x.t; li.appendChild(a);
+          if(x.s){var sm=document.createElement("small");sm.textContent=x.s;li.appendChild(sm)}
+          ul.appendChild(li);
+        });
+        body.appendChild(ul);
+      })
+      .catch(function(){
+        if(my!==token)return;
+        body.textContent=""; var s=document.createElement("div"); s.className="state";
+        s.textContent="这个来源暂时无法访问，请使用下方站点直达"; body.appendChild(s);
+      })
+      .then(function(){
+        clearTimeout(timer);
+        if(my!==token)return;
+        if(--pending===0){$("form").classList.remove("busy");$("liveInfo").textContent="共汇总 "+total+" 条结果"}
+      });
+  });
+}
+
+function run(q){
+  query=(q||"").trim(); $("q").value=query;
+  try{history.replaceState(null,"",query?"#q="+encodeURIComponent(query):location.pathname)}catch(e){}
+  renderLinks(); renderLive();
+}
+
+$("form").addEventListener("submit",function(e){e.preventDefault();run($("q").value)});
+$("clear").onclick=function(){run("");$("q").focus()};
+$("openAll").onclick=function(){
+  if(!query){$("q").focus();return}
+  var list=SITES.filter(function(s){return cat==="all"||s.c===cat});
+  if(list.length>8&&!confirm("将打开 "+list.length+" 个新标签页，浏览器可能会拦截。继续吗？"))return;
+  list.forEach(function(s){window.open(siteUrl(s),"_blank","noopener")});
+};
+document.addEventListener("keydown",function(e){
+  if(e.key==="/"&&document.activeElement!==$("q")){e.preventDefault();$("q").focus()}
+});
+
+/* ---------- 背景：科技感粒子网络 ---------- */
+(function(){
+  var cv=$("bg"), cx=cv.getContext("2d"), pts=[], W=0,H=0, mx=-999,my=-999;
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){
+    var r=window.devicePixelRatio||1; W=innerWidth; H=innerHeight;
+    cv.width=W*r; cv.height=H*r; cx.setTransform(r,0,0,r,0,0);
+    var n=Math.min(110,Math.floor(W*H/14000)); pts=[];
+    for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35});
+  }
+  function frame(){
+    cx.clearRect(0,0,W,H);
+    cx.strokeStyle="rgba(120,180,255,.05)"; cx.lineWidth=1;
+    for(var x=0;x<W;x+=60){cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.stroke()}
+    for(var y=0;y<H;y+=60){cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke()}
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i]; if(!reduce){p.x+=p.vx;p.y+=p.vy}
+      if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1;
+      cx.fillStyle="rgba(53,224,255,.8)"; cx.beginPath(); cx.arc(p.x,p.y,1.4,0,6.283); cx.fill();
+      for(var j=i+1;j<pts.length;j++){
+        var q=pts[j], dx=p.x-q.x, dy=p.y-q.y, d=dx*dx+dy*dy;
+        if(d<16000){cx.strokeStyle="rgba(100,160,255,"+(.22*(1-d/16000))+")";cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}
+      }
+      var mdx=p.x-mx, mdy=p.y-my;
+      if(mdx*mdx+mdy*mdy<26000){cx.strokeStyle="rgba(138,107,255,.45)";cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(mx,my);cx.stroke()}
+    }
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  addEventListener("resize",function(){size();if(reduce)frame()});
+  addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY});
+  size(); frame();
+})();
+
+/* ---------- 启动 ---------- */
+renderChips(); renderLinks();
+var m=location.hash.match(/[#&]q=([^&]*)/);
+if(m){try{run(decodeURIComponent(m[1]))}catch(e){}}
+})();
+</script>
+</body>
+</html>
