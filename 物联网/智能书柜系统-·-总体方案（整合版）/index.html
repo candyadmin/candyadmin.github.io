@@ -1,0 +1,1702 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"><title>智能书柜系统 · 总体方案（整合版） | 点到为止</title><meta name="keywords" content="stm32"><meta name="author" content="candy"><meta name="copyright" content="candy"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f7f9fe"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-touch-fullscreen" content="yes"><meta name="apple-mobile-web-app-title" content="智能书柜系统 · 总体方案（整合版）"><meta name="application-name" content="智能书柜系统 · 总体方案（整合版）"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="#f7f9fe"><meta property="og:type" content="article"><meta property="og:title" content="智能书柜系统 · 总体方案（整合版）"><meta property="og:url" content="https://candyadmin.github.io/%E7%89%A9%E8%81%94%E7%BD%91/%E6%99%BA%E8%83%BD%E4%B9%A6%E6%9F%9C%E7%B3%BB%E7%BB%9F-%C2%B7-%E6%80%BB%E4%BD%93%E6%96%B9%E6%A1%88%EF%BC%88%E6%95%B4%E5%90%88%E7%89%88%EF%BC%89/index.html"><meta property="og:site_name" content="点到为止"><meta property="og:description" content="基于 STM32 的智能书柜整体方案：硬件选型与成本、串口与 MQTT 两层协议、笔记本 Rust 本地服务、uni-app 手机端、接线图解、控制流程与答辩脚本。"><meta property="og:locale" content="zh-CN"><meta property="og:image" content="https://bu.dusays.com/2023/04/27/64496e511b09c.jpg"><meta property="article:author" content="candy"><meta property="article:tag"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://bu.dusays.com/2023/04/27/64496e511b09c.jpg"><meta name="description" content="基于 STM32 的智能书柜整体方案：硬件选型与成本、串口与 MQTT 两层协议、笔记本 Rust 本地服务、uni-app 手机端、接线图解、控制流程与答辩脚本。"><link rel="shortcut icon" href="/favicon.ico"><link rel="canonical" href="https://candyadmin.github.io/%E7%89%A9%E8%81%94%E7%BD%91/%E6%99%BA%E8%83%BD%E4%B9%A6%E6%9F%9C%E7%B3%BB%E7%BB%9F-%C2%B7-%E6%80%BB%E4%BD%93%E6%96%B9%E6%A1%88%EF%BC%88%E6%95%B4%E5%90%88%E7%89%88%EF%BC%89/"><link rel="preconnect" href="//cdn.cbd.int"/><meta name="google-site-verification" content="xxx"/><meta name="baidu-site-verification" content="code-xxx"/><meta name="msvalidate.01" content="xxx"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.cbd.int/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.cbd.int/@fancyapps/ui@5.0.28/dist/fancybox/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  linkPageTop: undefined,
+  peoplecanvas: {"enable":true,"img":"https://upload-bbs.miyoushe.com/upload/2024/07/27/125766904/ba62475f396df9de3316a08ed9e65d86_5680958632268053399..png"},
+  postHeadAiDescription: {"enable":true,"gptName":"AnZhiYu","mode":"local","switchBtn":false,"btnLink":"https://afdian.net/item/886a79d4db6711eda42a52540025c377","randomNum":3,"basicWordCount":1000,"key":"xxxx","Referer":"https://xx.xx/"},
+  diytitle: {"enable":true,"leaveTitle":"w(ﾟДﾟ)w 不要走！再看看嘛！","backTitle":"♪(^∇^*)欢迎肥来！"},
+  LA51: undefined,
+  greetingBox: {"enable":true,"default":"晚上好👋","list":[{"greeting":"晚安😴","startTime":0,"endTime":5},{"greeting":"早上好鸭👋, 祝你一天好心情！","startTime":6,"endTime":9},{"greeting":"上午好👋, 状态很好，鼓励一下～","startTime":10,"endTime":10},{"greeting":"11点多啦, 在坚持一下就吃饭啦～","startTime":11,"endTime":11},{"greeting":"午安👋, 宝贝","startTime":12,"endTime":14},{"greeting":"🌈充实的一天辛苦啦！","startTime":14,"endTime":18},{"greeting":"19点喽, 奖励一顿丰盛的大餐吧🍔。","startTime":19,"endTime":19},{"greeting":"晚上好👋, 在属于自己的时间好好放松😌~","startTime":20,"endTime":24}]},
+  twikooEnvId: '',
+  commentBarrageConfig:undefined,
+  music_page_default: "nav_music",
+  root: '/',
+  preloader: {"source":3},
+  friends_vue_info: undefined,
+  navMusic: true,
+  mainTone: {"mode":"api","api":"https://img2color-go.vercel.app/api?img=","cover_change":true},
+  authorStatus: {"skills":["🤖️ 数码科技爱好者","🔍 分享与热心帮助","🏠 智能家居小能手","🔨 设计开发一条龙","🤝 专修交互与设计","🏃 脚踏实地行动派","🧱 团队小组发动机","💢 壮汉人狠话不多"]},
+  algolia: undefined,
+  localSearch: undefined,
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简","rightMenuMsgToTraditionalChinese":"转为繁体","rightMenuMsgToSimplifiedChinese":"转为简体"},
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":330},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    simplehomepage: true,
+    post: false
+  },
+  runtime: '天',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"copy":true,"copyrightEbable":false,"limitCount":50,"languages":{"author":"作者: candy","link":"链接: ","source":"来源: 点到为止","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。","copySuccess":"复制成功，复制和转载请标注本文地址"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"你已切换为繁体","cht_to_chs":"你已切换为简体","day_to_night":"你已切换为深色模式","night_to_day":"你已切换为浅色模式","bgLight":"#425AEF","bgDark":"#1f1f1f","position":"top-center"},
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.cbd.int/flickr-justified-gallery@2.1.2/dist/fjGallery.min.js',
+      css: 'https://cdn.cbd.int/flickr-justified-gallery@2.1.2/dist/fjGallery.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: false,
+  shortcutKey: undefined,
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  configTitle: '点到为止',
+  title: '智能书柜系统 · 总体方案（整合版）',
+  postAI: '',
+  pageFillDescription: '第一部分 · 核心内容（一页纸读完）, 1. 一句话定义, 2. 五大必做功能, 3. 关键数字, 4. 三条必须记住的主线认知, 5. 最新架构决策：为什么用本机 Rust 服务替代公网云, 6. 里程碑一览（先纯软件再接硬件最后合体）, 第二部分 · 主要内容, 7. 需求与验收基线, 7.1 用户角色, 7.2 功能需求与验收要点, 7.3 非功能需求, 8. 总体架构, 8.1 互联网概念对照表, 8.2 端到端架构（局域网部署）, 8.3 为什么是两颗芯片（控制与通信解耦）, 8.4 六个角色与代码量, 9. 硬件方案与成本, 9.1 BOM 清单（合计约 ¥225）, 9.2 分功能技术要点与风险, 9.3 采购分批（避免一次买错）, 10. 数据旅程：一条消息的一生（含两层协议）, 10.1 三种板内通信线（先认线）, 10.2 上电到手机显示的完整过程, 10.3 第一层协议：板内串口文本帧, 10.4 第二层协议：MQTT Topic 与 JSON, 10.5 下行路：手机点立即盘点, 11. Rust 本地服务设计（替代公网云）, 11.1 技术选型（一条路线不堆备选）, 11.2 进程内结构, 11.3 四张表（SQLite DDL 概要）, 11.4 HTTP 接口（手机端查历史x2F库存用）, 11.5 局域网部署注意, 12. 手机端方案：uni-app（H5 答辩 + 小程序双端）, 12.1 为什么选 uni-app, 12.2 页面与数据源（8 个页面双端共用）, 12.3 技术栈与工程结构, 12.4 双端差异：条件编译处理两处不一致, 12.5 合规结论与上架路线, 13. 实施里程碑（每步可独立验证）, 14. 风险清单与免费工具箱, 14.1 七大常见坑（按踩中概率排序）, 14.2 免费工具与开源库, 15. 答辩演示动线（10 分钟脚本）, 16. 备选方案汇编（主线之外按需查阅）, 17. 对早期基线文档的勘误, 18. 硬件采购图鉴（实物对照按下单顺序）, 18.1 STM32F103C8T6 最小系统板（¥13整个系统的大脑）, 18.2 NodeMCU V3 x2F ESP8266 开发板（¥12系统的网卡）, 18.3 UHF RFID 串口读写模块（¥105唯一大件）, 18.4 UHF 无源不干胶标签（¥0.5x2F枚先买 30~50 枚）, 18.5 SHT30 温湿度模块（¥7）, 18.6 MQ-2 烟雾传感器模块（¥5）, 18.7 0.96 寸 OLED 显示屏（¥8）, 18.8 风扇 + MOS 管驱动（¥12 一套）, 18.9 蜂鸣器 x2F LED x2F 按键（¥15 一批）, 18.10 电源（¥8优先用闲置件）, 19. 接线图解（先看总图再按表逐根接）, 19.1 全景接线图, 19.2 最重要的三条铁律（接之前先背下来）, 19.3 I²C 设备接线（SHT30 + OLED 挂同一条总线）, 19.4 两路串口接线（ESP8266 和 RFID 各占一路）与 MQ-2 分压, 19.5 供电链接线（12V → 5V → 3.3V）, 19.6 风扇 MOS 驱动与声光按键接线, 19.7 一张表查全部引脚（接线时打印出来对着插）, 20. 控制逻辑流程图（固件是怎么思考的）, 20.1 上电启动流程, 20.2 主循环时间片调度（一个 while(1) 怎么同时干五件事）, 20.3 除湿风扇：分档 + 回差（迟滞）状态机, 20.4 烟雾三级报警（预热屏蔽 + 持续时长去抖）, 20.5 RFID 盘点状态机（3 轮取并集防漏读）, 20.6 断网缓存与恢复补传（本地消息表模式）, 20.7 配网流程（首次开机连 Wi-Fi）, 21. 硬件章节与里程碑对应关系本文是智能书柜毕设的总体方案负责采集与控制负责联网笔记本上的服务负责转发与存储手机端负责查看与管理内容包括需求架构硬件约通信协议里程碑风险清单接线图解和控制流程图项目内容项目名称基于的智能书柜设计文档版本整合版已并入硬件图鉴与接线图解替代及系列共篇文档编写日期文档性质硬件嵌入式通信本地服务前端的一体化实施方案论文部分由其他成员负责阅读对象熟悉互联网开发物联网零基础的开发者本文由原篇文档整合提炼而成并采纳最新架构决策不使用公网云平台改为在笔记本电脑上运行一个本地服务答辩时设备电脑手机同处一个手机热点局域网即可第一部分核心内容一页纸读完一句话定义一台带传感器的书柜负责采集与控制负责无线上网笔记本上的服务负责消息转发与数据存储前端负责远程查看与管理答辩以形态运行于手机浏览器同一份代码可编译为微信小程序五大必做功能编号功能核心器件图书批量识别盘点与借还登记串口模块无源电子标签温湿度监测与风扇分档智能除湿风扇管烟雾检测与火灾分级报警蜂鸣器无线上报图书环境烟雾数据接入笔记本服务手机端远程查看与库存管理微信小程序双端实时推送查关键数字维度规模芯片颗业务通信传感器执行器类风扇蜂鸣器按键自写代码量约行约约服务约前端约双端复用一套代码硬件总成本约唯一大件是模块云服务成本服务跑在自己笔记本上无服务器无域名无备案调试工具全免费开发浏览器即真机调试微信开发者工具仅编译小程序时用串口助手三条必须记住的主线认知系统带传感器的业务管网络的通信本机服务消息中转存储前端答辩演示可编译小程序交差本质是集成项目而非发明项目每个环节都有成熟开源库数据只有上行下行两条路上行传感器串口文本帧服务手机端数据库下行完全对称手机端点按钮串口帧执行一条协议边界串口里面是自定义私有文本帧串口外面是标准世界不需要知道任何网络概念最新架构决策为什么用本机服务替代公网云公网物联网平台年已无免费午餐腾讯云起取消免费额度免费公共又有注册证书小程序域名校验等一堆配置毕设演示只发生在答辩现场的同一房间设备电脑手机连同一个手机热点即可消息根本不需要走出局域网一个进程同时内嵌服务数据库零部署零费用断外网也能演示且是你主动选择的技术栈代价只有三条三设备必须同局域网答辩电脑不能睡眠离开局域网不可远程访问将来装即可零代码解决里程碑一览先纯软件再接硬件最后合体本机服务与链路纯软件板内串口协议感知执行本地闭环盘点整机联调烤机柜体与答辩包装第二部分主要内容需求与验收基线用户角色角色权限读者手机端浏览在架图书提交借阅归还管理员读者全部权限图书入库下架盘点阈值设置告警处理系统自动周期采集自动盘点自动除湿自动报警自动上报功能需求与验收要点编号需求描述验收要点柜内图书批量识别支持标签绑定盘点借还判定一次盘点读出柜内全部标签轮去重在架缺失新增分类正确温湿度周期采集湿度越限启动风扇分档除湿带回差控制数据上屏并上报对传感器哈气后湿度曲线上升风扇自动启动湿度回落自动停烟雾浓度采集三级阈值持续时长去抖触发声光报警并联动风扇强排预热屏蔽测试烟源触发分级报警事件上报手机端联网环境库存告警数据上报断网本地缓存恢复补传拔路由器期间数据进环形缓存条恢复后按时间戳补传不丢手机端仪表盘历史曲线库存管理借还流水告警中心远程指令真机浏览器实时收数立即盘点指令下行成功个页面可演示非功能需求柜内工作温度相对湿度启用独立看门狗喂狗死机自动复位全部模块电平通信必须共地拔网情况下本地功能不受影响本地闭环是硬性验收项总体架构互联网概念对照表你熟悉的互联网概念本系统对应物后端服务进程固件跑业务逻辑没有操作系统里一个客户端设备的网卡网络协议栈这里内嵌在服务进程里如报文里的格式完全一样服务断网重试本地消息表内部环形缓存恢复补传长连接心跳保活前端连服务的端口一句话物联网跑在单片机上的客户端一个消息队列你熟悉的前端写浏览器里跑没有玄学端到端架构局域网部署柜内书柜内部温湿度烟雾采集控制盘点逻辑模块串口风扇蜂鸣器按键私有文本帧不是局域网笔记本服务前端小程序手机实时推送查历史库存答辩现场笔记本开手机热点和手机都连这个热点服务监听热点网段的局域网如全程不需要外网为什么是两颗芯片控制与通信解耦题目硬性要求基于必须是控制核心让的自己跑非常痛苦需要加钱换让的专职网络主控反而能用最便宜的网络代码还有大量开源库可用这是真实工业产品的标准架构涂鸦天猫精灵设备都是主控通信模组论文里叫控制与通信解耦的分层架构是加分项六个角色与代码量角色职责你要写的代码传感器执行器输入输出模块自带电路与例程每个约行驱动调用定时采集阈值逻辑报警盘点状态机串口组帧约行裸机收发序列化串口翻译重连缓存约行服务内嵌消息落库查询推送约行前端个页面实时数据一套代码双端编译约行四张表单文件零部署只写建表硬件方案与成本清单合计约器件选型单价数量小计主控最小系统板免驱版串口读写模块陶瓷天线带协议手册标签无源不干胶标签图书温湿度模块地址烟雾模块带电路板不买裸探头显示四针地址除湿风扇管模块续流二极管套人机蜂鸣器按键洞洞板杜邦线包批电源闲置适配器降压套杂项线材保险丝微动等批合计标签先买枚电源全用闲置件可压到以内柜体用实验室废旧书架亚克力板改造不买模块论文写预留可替换不急着打样嘉立创后期用免费券分功能技术要点与风险唯一大件最大调试点必须的读卡距离只有几厘米一次一本不满足柜内批量识别防碰撞值由模块硬件完成只发盘点指令收列表对策标签贴书脊内侧交错放置避金属遮挡盘点连发轮取并集限制发射功率以稳定在架秒为判据防误读邻柜论文如实报告读取率温湿度与除湿出厂校准带校验与共线地址不同不冲突驱动管控速续流二极管吸收风扇反电动势禁止直推风扇分档回差迟滞策略纯能力边界风扇只能通风换气辅助干燥进风口放干燥剂盒论文不夸大为制冷除湿烟雾报警无数字浓度输出个体差异大难点在标定而非硬件用蚊香测试烟枪在目标柜体里标定两级阈值结合持续时长去抖上电预热屏蔽输出报警联动蜂鸣器上报事件风扇强排加热丝功耗大用独立供电不要取电自电脑通信所有模块电平串口通信必须共新手头号坑不共地出乱码断网可靠性指数退避重连封顶固定环形缓存条看门狗对时校准采购分批避免一次买错批次买什么对应里程碑第一批数据线只需要它第二批最小系统板杜邦线面包板协议联调第三批风扇蜂鸣器按键本地闭环第四批模块枚标签确认前面顺利再下单数据旅程一条消息的一生含两层协议三种板内通信线先认线接口线数互联网类比谁在用串口根最朴素的字节流双方约定波特率本项目根一条总线挂多个从设备靠地址区分共线根模拟线连续电压整数位上电到手机显示的完整过程服务笔记本手机端上电各自初始化从内部读配置配网首次开机进热点手机填凭据后转对时串口告知校准遗嘱每秒读带读跑阈值逻辑串口文本帧串口帧同进程订阅者收到写表推送前端响应式数据刷新仪表盘关键名词沿途解释配网设备没有键盘首次开机自己变成热点手机连上后在弹出网页填名和密码开源库实现几乎不用自己写串口指令作为兜底排除微信已停止维护遗嘱时预先寄存一句我离线了设备断电后自动发布前端可靠显示在线状态不需要设备临终发消息校验每帧带校验失败扔掉重读等同网络包校验和上报指令用没收到就重发可能重复心跳用第一层协议板内串口文本帧与之间的私有协议纯文本类型两位十六进制校验帧类型方向示例周期上报盘点结果事件告警下行指令确认双向帧头帧尾换行接收方靠分隔符从字节流里切帧就是粘包拆包问题的定长分隔符解法接收端用行缓冲逐字节状态机等不到时把记录写入内部环形缓存网络恢复后按时间戳补传即分布式系统的本地消息表模式保证断网数据不丢条第二层协议与负责把文本帧翻译成标准方向用途设备服务温湿度烟雾风扇状态周期上报设备服务盘点列表设备服务报警除湿等事件双向在线状态服务设备下行指令盘点风扇阈值设备服务指令执行结果匹配单层匹配多层等同路由通配下行路手机点立即盘点手机端服务模块或直接串口模块厂家协议的指令防碰撞后去重的列表推送个两个名词无源标签无电池靠读写器射频能量临时发电并反射防碰撞由模块硬件完成多标签分批读取这正是它比贵的原因库存不放单片机服务端前端拿本次集合与图书台账做集合差集台账在架但没读到借出缺失新读到但台账没有新增约行代码本地服务设计替代公网云技术选型一条路线不堆备选职责说明异步运行时全行业标准编写以库形式内嵌进不是外部进程给设备给前端服务历史查询库存指令下发的接口数据库单文件零部署备份就是拷文件序列化与结构体互转进程内分发消息落库的同时广播给在线客户端进程内结构内嵌同进程订阅者消费全部消息通道端点手机端实时页路由发布者四张表概要表关键字段对应数据书名作者位置状态在架借出绑定时间图书台账动作借还新增缺失时间借还流水环境时序秒一条类型级别数值是否处理告警事件接口手机端查历史库存用方法路径作用在架图书列表与书名绑定入库历史温湿度烟雾供画曲线未处理告警升级为实时消息推送下行指令服务端转局域网部署注意手机热点下笔记本通常固定把该写进配置和的如系统设置里放行二进制的入站连接防火墙弹窗点允许答辩前或系统设置关闭合盖休眠无局域网明文答辩场景可接受形态浏览器直连无需任何配置小程序形态在微信开发者工具勾选不校验合法域名版本以及证书后真机调试将来需要外网远程装组私网代码一行不改手机端方案答辩小程序双端为什么选题目要求微信小程序但小程序直连局域网受域名校验限制调试链长用语法写一套代码可同时编译为和微信小程序两头都占答辩主形态手机浏览器直接打开没有域名备案合法域名校验任何限制和普通网站调试完全一样交差形态微信小程序同一份代码在里点发行微信小程序即产出小程序工程题目要求的小程序三个字仍然成立对背景零学习门槛写法就是单文件组件用等价用等价原生页面与数据源个页面双端共用页面数据来源设备仪表盘温湿度烟雾风扇在线状态实时推送环境历史曲线小程序通用图表库图书库存在架借出筛选搜索图书入库扫码手输绑定书名盘点结果本次缺失新增清单推送本地集合运算借还流水告警中心分级确认处理远程控制立即盘点风扇档位阈值设置服务端转下行技术栈与工程结构项选型免费内置编译器和真机预览框架语法统一封装走配置文件局域网一处修改实时通道端用浏览器原生小程序端用适配层条件编译切换见图表官方推荐双端一致替代仅小程序可用的组件或双端通用省掉自己写样式目录按页面平铺个页面接口封装连接管理自动重连服务端端口存设备状态与图书台账双端差异条件编译处理两处不一致用注释条件编译同一份代码按目标平台裁剪不用维护两个工程浏览器原生答辩走这条小程序适配层差异点答辩微信小程序交差将来上架访问方式浏览器输网址免审核免配置微信开发者工具真机调试局域网无任何限制勾选不校验合法域名及证书后可直连正式发布不需要必须备案域名端口见下方上架路线图表直接渲染同一套无需改动合规结论与上架路线毕设阶段形态零合规成本小程序形态用真机调试的不校验开关功能无差别若将来必须发布正式小程序三条路按成本排序微信云开发免费档云函数文档库轮询免备案放弃长连接学生服务器年域名备案反代到服务腾讯云官方产品按激活码付费无免费试用无论前端怎么编译服务端的接口与协议完全不变切换平台只影响前端工程不影响设备与服务实施里程碑每步可独立验证核心原则任何一步都能独立验证绝不把所有东西接在一起才第一次通电本机服务链路纯软件板内协议两芯片对话感知执行本地闭环盘点借还整机联调烤机包装答辩演示里程碑具体步骤成功标准本机服务纯软件先建立信心起工程监听连本机自发自收烧例程连笔记本建工程模式浏览器收消息反向下发指令验证双向不碰设备服务手机全链路双向通板内协议写串口行缓冲状态机串口助手模拟发周期发帧由助手确认拔掉真机对接先模拟后真机故障能立刻定位是哪一侧感知执行显示采样标定风扇与除湿回差蜂鸣器报警逐件单独验证拔掉仍能独立监测除湿报警硬性验收项厂家例程在电脑串口玩熟移植标签绑定服务端库存轮盘点结果一致借还判定正确整机联调配网拔路由器测补传看门狗小时通电烤机断网期间条缓存恢复后零丢失包装柜体安装演示视频答辩动线排练见第节演示脚本风险清单与免费工具箱七大常见坑按踩中概率排序坑对策串口不共地电平不一致出乱码所有模块统一全部连在一起上电即误报硬编码预热屏蔽用蚊香实测标定两级阈值地址冲突或接反共线不冲突交叉检查密集标签漏读交错贴放轮取并集限功率防邻柜误读风扇反电动势击穿必须并联续流二极管手机端连接被拒确认手机浏览器与电脑同一热点正确小程序形态再勾选不校验合法域名答辩电脑休眠断服务关合盖休眠防火墙放行端口免费工具与开源库用途工具库互联网类比调试串口调试串口助手打裸接口开发或调试器开发插件带包管理的手机端开发浏览器调试为主微信开发者工具仅在编译小程序时使用端库全家桶端后端技术栈图表双端通用答辩演示动线分钟脚本开场手机开热点展示三设备同网段启动服务终端日志可见连接仪表盘实时刷新对哈气温湿度曲线上升湿度越限风扇自动启动手机同步看到烟雾报警蚊香靠近蜂鸣器响手机页面弹出分级告警风扇强排远程盘点手机页面点立即盘点指令下行本书全回抽走一本再盘点正确标红缺失断网补传现场拔掉热点设备继续工作并缓存恢复热点后历史数据按时间戳补齐曲线无断点收尾展示文件与四张表代码量统计表备选方案汇编主线之外按需查阅主线方案已在各章给出这里只列什么情况下换什么不影响通读决策点默认选择备选与切换条件架构双芯片单跑全部仅当老师明确要求单芯片成本难度上升模组形态开发板量产换模组本毕设开发板即可联网方式无场地才买论文可写接口预留消息服务本机公网需外网演示时自建云服务器需上架小程序时配网串口指令配网兜底已弃用不选开发方式裸机任务数超过个再考虑非必需免费实验室统一要求时框架本项目不需要手机端实时通道直连本机云函数轮询小程序要上架且无备案服务器时存储本机微信云开发文档库上架路线上服务器后固件升级有线重烧不作为毕设必需项论文提及即可对早期基线文档的勘误原可行性分析与实施方案中两处结论已失效本整合版已更正腾讯云物联网平台有免费额度错误腾讯云自起新用户须购买设备激活码年期接入服务无免费试用官方公告原提及配网微信已停止维护本方案改用原方案直连模组上云改为双芯片解耦本机服务成本更低开发更简单硬件采购图鉴实物对照按下单顺序本章配合第章使用解决三个问题每个器件长什么样淘宝搜什么词怎么挑线怎么接见第章控制逻辑怎么跑见第章说明本文原稿的实物图片未随文发布请按各小节的认准外观文字描述核对器件最小系统板整个系统的大脑淘宝搜索最小系统板认准外观蓝色小板中央一颗黑色长方形芯片印着两侧各一排排针板上有一个微型口一颗银色晶振一个复位按键选购参数选焊好排针版本新手别买裸板主频它干什么跑你的代码读传感器做阈值判断控制风扇和报警没有操作系统就是一个死循环开发板系统的网卡淘宝搜索认准外观比板略宽中央是金属屏蔽罩盖住模组罩上有菱形花纹板边一个口两排排针旁印着选购参数必须选驱动版本免装驱动或驱动好装不要选的旧版它干什么连跑客户端做序列化和之间用串口对话串口读写模块唯一大件淘宝搜索读写模块串口陶瓷天线认准外观一块金属屏蔽盒一块方形陶瓷天线灰白色薄片引出根线标注选购参数频段国标支持协议串口兼容商品页必须提供通信协议手册盘点读写指令格式全靠它没有手册的不要买避坑别买成的的小卡片模块只能一本一本贴着读做不了柜内批量盘点无源不干胶标签枚先买枚淘宝搜索电子标签不干胶认准外观白色纸质不干胶小标签大小约或更小中间嵌着一条银色铝蚀刻天线像一条小蛇和一颗米粒大的芯片它没有电池靠读写器发出的无线电波临时供电把自己的编码反射回去温湿度模块淘宝搜索温湿度模块认准外观小方块板约中央一颗银色金属封装方块上面有个小黑点是感湿孔个针脚印着选购参数接口地址宽电压对比不要买成蓝色电位器的精度差单总线本项目指定烟雾传感器模块淘宝搜索烟雾传感器模块认准外观白色圆形金属网罩里面是加热丝和传感体像个小笼子下面蓝色电路板带一颗蓝色电位器调阈值用引出针关键只接模拟输出到的引脚是板载比较器的数字开关本项目不用注意模块内部加热丝耗电约用独立供电别从的口取电寸显示屏淘宝搜索寸针认准外观黑色小屏幕背面一小块电路板针版本印别买针版地址和挂同一条总线不冲突风扇管驱动一套淘宝搜索风扇管驱动模块续流二极管认准外观模块是一小块板上面一颗三脚黑色管印系列字样一颗蓝色接线端子板上并接一颗二极管为什么不能直推风扇是电机启动电流是额定的倍且停转时产生反向高压会直接烧掉引脚管当电子开关续流二极管泄放反电动势蜂鸣器按键一批淘宝搜索有源蜂鸣器模块模块按键模块认准有源蜂鸣器给电就响模块板自带振荡电路无源蜂鸣器需要驱动本项目不选电源优先用闲置件淘宝搜索降压模块电源适配器结构适配器调到给风扇板载传感器全是逻辑是一块带银色线圈和蓝色电位器的小板用螺丝刀调电位器万用表量输出到再接负载接线图解先看总图再按表逐根接全景接线图供电链见适配器降压调到母线板载板载母线接接蜂鸣器按键屏总线并联加热丝要模拟线交叉共模块交叉共管模块风扇蜂鸣器按键最重要的三条铁律接之前先背下来所有必须全部连在一起传感器电源共地不共地双方电压基准不同串口乱码无应答新手第一大坑接接交叉接同名引脚直连是错的的引脚绝不接信号和的都是耐压风扇用供电但的信号电压最高约接前先看节的分压处理设备接线挂同一条总线引脚说明两个模块都用共地时钟线两个模块并在一起数据线两个模块并在一起一条总线并联两个设备靠地址区分地址不同不冲突最小系统板的通常已板载上拉电阻若通信不稳定在上各加一个上拉电阻到接完先跑地址扫描例程能扫到和两个地址再往下做两路串口接线和各占一路与分压有个硬件串口本项目用两个用途引脚对端引脚接线方法的相连按模块手册常见模块模块模块相连注意点不要用的口同时调试的默认连板载芯片接了后打印日志改用或调试口避免抢线模块若标注供电供电脚接但它的是电平手册确认兼容绝大多数模块可直连的若手册注明输出串一个电阻限流再进的同理电压范围而输入上限用两个电阻分压上得到的电压被压到以内不想算就买模块时选带适配字样的或直接用给供电上限随之降到可直连但加热丝功率略降需重新标定供电链接线适配器插头剪线或接座降压模块先空载调电位器万用表量到母线建议接一块面包板电源轨风扇经模块加热丝模块若版的脚板载降板的脚板载降蜂鸣器信号侧接线与上电顺序先不接任何负载通电后用螺丝刀慢慢调蓝色电位器万用表直流电压档量输出端调到再断电母线接到面包板一条电源轨所有设备的正极都从这条轨取电走另一条轨并与每个设备的连通板和板各自板载小模块优先从板的排针取电绝不从电脑口取电加热丝约叠加风扇启动电流会把口拉到欠压复位总电流粗算风扇两块开发板及传感器约适配器足够风扇驱动与声光按键接线引脚模块器件接线要点模块信号脚信号线共地模块端接母线输出端接风扇输出有源蜂鸣器模块接共地给高电平就响输出模块同上高电平点亮输入上拉按键模块按键另一端接固件配置内部上拉按下读到低电平风扇两端必须反向并联续流二极管模块板上通常已自带买前确认电机停转瞬间产生反向高压没二极管会击穿管甚至倒灌频率定高于人耳可听上限风扇调速不会有刺耳啸叫占空比对应停转全速蜂鸣器买有源模块板载振荡电路给电就响不要买无源的需要自己输出方波驱动一张表查全部引脚接线时打印出来对着插引脚功能接到哪电压域与并联与并联经分压见模拟模块模块风扇输出有源蜂鸣器输出模块输入按键按下接地电源蜂鸣器电源风扇版接线验收顺序不要一次性全接完通电只接电源轨万用表量和电压正确接烧录点灯例程确认板子活着接两件套跑地址扫描看到接跑串口收发对应里程碑最后接风扇蜂鸣器逐件验证对应控制逻辑流程图固件是怎么思考的没有操作系统固件本质就是里一个死循环靠时间片标志位决定什么时候干什么事下面把每个功能拆成流程图上电启动流程上电复位初始化时钟两路定时器看门狗从内部读配置阈值风扇档位缓存索引显示开机画面启动预热倒计时预热到否输出屏蔽只采集不上报报警是进入主循环为什么要预热内部是加热式半导体传感器通电后传感体需要约秒才能稳定这段时间读数是乱的固件硬编码屏蔽报警输出否则一上电就误报主循环时间片调度一个怎么同时干五件事不用操作系统用毫秒计时每个动作判断距上次执行是否够时间循环入口距上次采集满是读温湿度校验失败则重读读连续次取均值跑除湿逻辑节跑烟雾报警逻辑节组文本帧发等超时入缓存刷新显示否串口收到完整帧是解析指令盘点风扇阈值执行并回否串口有数据是喂给盘点状态机节否喂看门狗约一次要点所有动作都是查时间标志执行返回没有任何一个函数阻塞等待保证一轮循环在毫秒级跑完看门狗不会因为卡死而复位整机除湿风扇分档回差迟滞状态机纯的三档状态机回差是关键如果只用一个阈值湿度在阈值附近抖动时风扇会频繁启停所以启动阈值和停止阈值之间留一段缓冲带停转停转低档湿度低档停转湿度回差低档高档湿度高档低档湿度回差停转高档湿度越级直启对应占空比示例可在手机端改阈值停转低档高档每次档位切换都发一条事件帧手机端能看到启停原因烟雾三级报警预热屏蔽持续时长去抖个体差异大阈值不套公式用蚊香在自己的柜体里实测标定两级阈值去抖逻辑单次超阈值不报警必须连续秒超标才触发避免炒菜油烟飘一下就响采样得到预热已过否丢弃不判断是二级阈值是持续是三级报警蜂鸣器长鸣快闪风扇强排上报否维持当前级别继续计时否一级阈值是持续是二级报警蜂鸣器间歇响慢闪风扇提速上报否否正常报警计时清零若在报警中则解除并上报解除同样带回差读数回落到一级阈值的以下才解除防止临界值来回跳变导致报警反复横跳盘点状态机轮取并集防漏读盘点由手机端或定时任务触发防碰撞多标签分时读取由模块硬件完成只负责发指令收去重手机端模块下行指令串口清空本轮集合连发轮提高读取率盘点指令厂家协议本轮读到的若干并入集合自动去重数量上报列表与图书台账做集合差集台账有但没读到借出缺失读到但台账没有新增为什么是轮标签受贴放角度金属遮挡标签互相干扰影响单轮可能漏读轮取并集后读取率显著上升实测读取率如实写进论文不虚构断网缓存与恢复补传本地消息表模式等不到的就认为链路不可用数据写进内部的环形缓存网络恢复后按时间戳顺序补传产生一条待上报记录发串口帧并等待内收到是完成不写缓存否写入环形缓存带时间戳容量条缓存满是覆盖最旧一条环形覆盖策略否等待下条数据主循环检测到恢复从最旧记录开始逐条补传收到是清除该条缓存继续下一条缓存空否是补传完成上报一条恢复事件否停止补传等下次链路恢复这套机制和互联网后端的本地消息表保证最终一致性是同一个模式发送方先落盘再投递收到确认才删除断网期间本地闭环采集除湿报警完全不受影响这是验收硬性项配网流程首次开机连上电里有凭据有模式直连路由器热点无进入模式自身发出热点手机连该热点浏览器自动弹出配网页填名和密码提交凭据写入重启转连上是订阅主题进入正常工作否指数退避重连封顶串口指令配网作为兜底走不通时发风格指令直接写凭据硬件章节与里程碑对应关系本文章节对应里程碑通电前检查第章采购图鉴采购分批节对照认准外观和避坑提示验货供电链之前空载调好共地接线第一步扫描到和串口接线先模拟再真机对接风扇声光续流二极管已在板上第章全部逻辑逻辑先用串口助手假数据调通再接真传感器接线和逻辑都看懂后回到第节按推进即可本文为唯一现行方案文档原及目录文档已被本文取代可归档删除',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-02 16:32:51',
+  postMainColor: '',
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#18171d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f7f9fe')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          const isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches
+          const isLightMode = window.matchMedia('(prefers-color-scheme: light)').matches
+          const isNotSpecified = window.matchMedia('(prefers-color-scheme: no-preference)').matches
+          const hasNoSupport = !isDarkMode && !isLightMode && !isNotSpecified
+
+          if (t === undefined) {
+            if (isLightMode) activateLightMode()
+            else if (isDarkMode) activateDarkMode()
+            else if (isNotSpecified || hasNoSupport) {
+              const now = new Date()
+              const hour = now.getHours()
+              const isNight = hour <= 6 || hour >= 18
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            window.matchMedia('(prefers-color-scheme: dark)').addListener(e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else if (t === 'light') activateLightMode()
+          else activateDarkMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 7.3.0"></head><body data-type="anzhiyu"><div id="web_bg"></div><div id="an_music_bg"></div><div id="loading-box" onclick="document.getElementById(&quot;loading-box&quot;).classList.add(&quot;loaded&quot;)"><div class="loading-bg"><img class="loading-img nolazyload" alt="加载头像" src="https://npm.elemecdn.com/anzhiyu-blog-static@1.0.4/img/avatar.jpg"/><div class="loading-image-dot"></div></div></div><script>const preloader = {
+  endLoading: () => {
+    document.getElementById('loading-box').classList.add("loaded");
+  },
+  initLoading: () => {
+    document.getElementById('loading-box').classList.remove("loaded")
+  }
+}
+window.addEventListener('load',()=> { preloader.endLoading() })
+setTimeout(function(){preloader.endLoading();},10000)
+
+if (true) {
+  document.addEventListener('pjax:send', () => { preloader.initLoading() })
+  document.addEventListener('pjax:complete', () => { preloader.endLoading() })
+}</script><link rel="stylesheet" href="https://cdn.cbd.int/anzhiyu-theme-static@1.1.10/progress_bar/progress_bar.css"/><script async="async" src="https://cdn.cbd.int/pace-js@1.2.4/pace.min.js" data-pace-options="{ &quot;restartOnRequestAfter&quot;:false,&quot;eventLag&quot;:false}"></script><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><div id="nav-group"><span id="blog_name"><div class="back-home-button"><i class="anzhiyufont anzhiyu-icon-grip-vertical"></i><div class="back-menu-list-groups"><div class="back-menu-list-group"><div class="back-menu-list-title">网页</div><div class="back-menu-list"><a class="back-menu-item" href="https://candyadmin.github.io/" title="博客"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/favicon.ico" alt="博客"/><span class="back-menu-item-text">博客</span></a></div></div></div></div><a id="site-name" href="/" accesskey="h"><div class="title">点到为止</div><i class="anzhiyufont anzhiyu-icon-house-chimney"></i></a><div id="he-plugin-simple"></div><script>var WIDGET = {
+  "CONFIG": {
+    "modules": "0124",
+    "background": "2",
+    "tmpColor": "FFFFFF",
+    "tmpSize": "16",
+    "cityColor": "FFFFFF",
+    "citySize": "16",
+    "aqiColor": "E8D87B",
+    "aqiSize": "16",
+    "weatherIconSize": "24",
+    "alertIconSize": "18",
+    "padding": "10px 10px 10px 10px",
+    "shadow": "0",
+    "language": "auto",
+    "borderRadius": "20",
+    "fixed": "true",
+    "vertical": "top",
+    "horizontal": "left",
+    "left": "20",
+    "top": "7.1",
+    "key": "df245676fb434a0691ead1c63341cd94"
+  }
+}
+</script><link rel="stylesheet" href="https://widget.qweather.net/simple/static/css/he-simple.css?v=1.4.0"/><script src="https://widget.qweather.net/simple/static/js/he-simple.js?v=1.4.0"></script></span><div class="mask-name-container"><div id="name-container"><a id="page-name" href="javascript:anzhiyu.scrollToDest(0, 500)">PAGE_NAME</a></div></div><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 文章</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/archives/"><i class="anzhiyufont anzhiyu-icon-box-archive faa-tada" style="font-size: 0.9em;"></i><span> 隧道</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/categories/"><i class="anzhiyufont anzhiyu-icon-shapes faa-tada" style="font-size: 0.9em;"></i><span> 分类</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags faa-tada" style="font-size: 0.9em;"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 友链</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/link/"><i class="anzhiyufont anzhiyu-icon-link faa-tada" style="font-size: 0.9em;"></i><span> 友人帐</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/fcircle/"><i class="anzhiyufont anzhiyu-icon-artstation faa-tada" style="font-size: 0.9em;"></i><span> 朋友圈</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/comments/"><i class="anzhiyufont anzhiyu-icon-envelope faa-tada" style="font-size: 0.9em;"></i><span> 留言板</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 我的</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/music/"><i class="anzhiyufont anzhiyu-icon-music faa-tada" style="font-size: 0.9em;"></i><span> 音乐馆</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/bangumis/"><i class="anzhiyufont anzhiyu-icon-bilibili faa-tada" style="font-size: 0.9em;"></i><span> 追番页</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/album/"><i class="anzhiyufont anzhiyu-icon-images faa-tada" style="font-size: 0.9em;"></i><span> 相册集</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/air-conditioner/"><i class="anzhiyufont anzhiyu-icon-fan faa-tada" style="font-size: 0.9em;"></i><span> 小空调</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 关于</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/about/"><i class="anzhiyufont anzhiyu-icon-paper-plane faa-tada" style="font-size: 0.9em;"></i><span> 关于本人</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/essay/"><i class="anzhiyufont anzhiyu-icon-lightbulb faa-tada" style="font-size: 0.9em;"></i><span> 闲言碎语</span></a></li><li><a class="site-page child faa-parent animated-hover" href="javascript:toRandomPost()"><i class="anzhiyufont anzhiyu-icon-shoe-prints1 faa-tada" style="font-size: 0.9em;"></i><span> 随便逛逛</span></a></li></ul></div></div></div><div id="nav-right"><div class="nav-button" id="randomPost_button"><a class="site-page" onclick="toRandomPost()" title="随机前往一个文章" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-dice"></i></a></div><input id="center-console" type="checkbox"/><label class="widget" for="center-console" title="中控台" onclick="anzhiyu.switchConsole();"><i class="left"></i><i class="widget center"></i><i class="widget right"></i></label><div id="console"><div class="console-card-group-reward"><ul class="reward-all console-card"><li class="reward-item"><a href="https://candyadmin.github.io/49172c7d-e632-47b4-9bc4-f792ae82b980.jpeg" target="_blank"><img class="post-qr-code-img" alt="微信" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://candyadmin.github.io/49172c7d-e632-47b4-9bc4-f792ae82b980.jpeg"/></a><div class="post-qr-code-desc">微信</div></li></ul></div><div class="console-card-group"><div class="console-card-group-left"><div class="console-card" id="card-newest-comments"><div class="card-content"><div class="author-content-item-tips">互动</div><span class="author-content-item-title"> 最新评论</span></div><div class="aside-list"><span>正在加载中...</span></div></div></div><div class="console-card-group-right"><div class="console-card tags"><div class="card-content"><div class="author-content-item-tips">兴趣点</div><span class="author-content-item-title">寻找你感兴趣的领域</span><div class="card-tags"><div class="item-headline"></div><div class="card-tag-cloud"><a href="/tags/JNI/" style="font-size: 1.05rem;">JNI<sup>1</sup></a><a href="/tags/RSocket%E9%AB%98%E6%80%A7%E8%83%BDTCP%E5%A4%9A%E8%B7%AF%E5%A4%8D%E7%94%A8/" style="font-size: 1.05rem;">RSocket高性能TCP多路复用<sup>1</sup></a><a href="/tags/arthas/" style="font-size: 1.05rem;">arthas<sup>1</sup></a><a href="/tags/chrome/" style="font-size: 1.05rem;">chrome<sup>2</sup></a><a href="/tags/docker/" style="font-size: 1.05rem;">docker<sup>1</sup></a><a href="/tags/docker%E9%83%A8%E7%BD%B2/" style="font-size: 1.05rem;">docker部署<sup>1</sup></a><a href="/tags/git/" style="font-size: 1.05rem;">git<sup>1</sup></a><a href="/tags/grafana-prometheus-springboot/" style="font-size: 1.05rem;">grafana,prometheus,springboot<sup>1</sup></a><a href="/tags/k8s/" style="font-size: 1.05rem;">k8s<sup>1</sup></a><a href="/tags/nginx/" style="font-size: 1.05rem;">nginx<sup>2</sup></a><a href="/tags/openvpn/" style="font-size: 1.05rem;">openvpn<sup>2</sup></a><a href="/tags/spring-boot-configuration-processor/" style="font-size: 1.05rem;">spring-boot-configuration-processor<sup>1</sup></a><a href="/tags/%E4%BA%8B%E5%8A%A1/" style="font-size: 1.05rem;">事务<sup>1</sup></a><a href="/tags/%E4%BA%A4%E6%98%93%E7%AD%96%E7%95%A5/" style="font-size: 1.05rem;">交易策略<sup>1</sup></a><a href="/tags/%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F%E4%B8%93%E5%AE%B6/" style="font-size: 1.05rem;">交易系统专家<sup>1</sup></a><a href="/tags/%E5%82%B2%E4%BA%BA%E7%9A%84%E5%86%99%E6%B3%95/" style="font-size: 1.05rem;">傲人的写法<sup>1</sup></a><a href="/tags/%E5%86%B7%E7%9F%A5%E8%AF%86/" style="font-size: 1.05rem;">冷知识<sup>1</sup></a><a href="/tags/%E5%88%9D%E5%A7%8B%E5%8C%96%E6%96%B0%E6%89%8B%E6%9C%BA/" style="font-size: 1.05rem;">初始化新手机<sup>1</sup></a><a href="/tags/%E5%91%BD%E4%BB%A4/" style="font-size: 1.05rem;">命令<sup>1</sup></a><a href="/tags/%E5%A4%87%E4%BB%BD/" style="font-size: 1.05rem;">备份<sup>2</sup></a><a href="/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" style="font-size: 1.05rem;">学习笔记<sup>2</sup></a><a href="/tags/%E5%AE%9E%E6%97%B6%E6%95%B0%E6%8D%AE%E5%90%8C%E6%AD%A5/" style="font-size: 1.05rem;">实时数据同步<sup>1</sup></a><a href="/tags/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4/" style="font-size: 1.05rem;">常用命令<sup>1</sup></a><a href="/tags/%E5%B9%B6%E5%8F%91/" style="font-size: 1.05rem;">并发<sup>1</sup></a><a href="/tags/%E5%BC%80%E6%9C%BA%E8%87%AA%E5%90%AF/" style="font-size: 1.05rem;">开机自启<sup>1</sup></a><a href="/tags/%E6%89%93%E5%8D%B0%E5%BC%82%E5%B8%B8%E6%97%A5%E5%BF%97/" style="font-size: 1.05rem;">打印异常日志<sup>1</sup></a><a href="/tags/%E6%89%A9%E5%AE%B9%E7%A3%81%E7%9B%98/" style="font-size: 1.05rem;">扩容磁盘<sup>2</sup></a><a href="/tags/%E6%8A%A5%E8%AD%A6/" style="font-size: 1.05rem;">报警<sup>1</sup></a><a href="/tags/%E6%90%AD%E5%BB%BAvalkey/" style="font-size: 1.05rem;">搭建valkey<sup>1</sup></a><a href="/tags/%E6%9F%A5%E6%89%BE%E8%BF%9B%E7%A8%8B/" style="font-size: 1.05rem;">查找进程<sup>1</sup></a><a href="/tags/%E6%BC%8F%E6%B4%9E/" style="font-size: 1.05rem;">漏洞<sup>4</sup></a><a href="/tags/%E7%8A%B6%E6%80%81%E6%9C%BA/" style="font-size: 1.05rem;">状态机<sup>1</sup></a><a href="/tags/%E7%A7%91%E5%AD%A6%E5%B8%B8%E8%AF%86/" style="font-size: 1.05rem;">科学常识<sup>1</sup></a><a href="/tags/%E7%AC%94%E8%AE%B0%E6%9C%AC%E5%90%88%E7%9B%96/" style="font-size: 1.05rem;">笔记本合盖<sup>1</sup></a><a href="/tags/%E7%BD%91%E7%AB%99%E8%B5%84%E6%BA%90/" style="font-size: 1.05rem;">网站资源<sup>1</sup></a><a href="/tags/%E7%BD%91%E7%BB%9C/" style="font-size: 1.05rem;">网络<sup>1</sup></a><a href="/tags/%E7%BF%BB%E5%A2%99/" style="font-size: 1.05rem;">翻墙<sup>1</sup></a><a href="/tags/%E8%A1%A8%E8%AE%BE%E8%AE%A1/" style="font-size: 1.05rem;">表设计<sup>1</sup></a><a href="/tags/%E8%AE%B0%E5%BD%95/" style="font-size: 1.05rem;">记录<sup>1</sup></a><a href="/tags/%E8%B4%A6%E6%88%B7%E8%B5%84%E9%87%91/" style="font-size: 1.05rem;">账户资金<sup>1</sup></a></div></div><hr/></div></div><div class="console-card history"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-box-archiv"></i><span>文章</span></div><div class="card-archives"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-archive"></i><span>归档</span><a class="card-more-btn" href="/archives/" title="查看更多">
+    <i class="anzhiyufont anzhiyu-icon-angle-right"></i></a></div><ul class="card-archive-list"><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/12/"><span class="card-archive-list-date">十二月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">2</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/11/"><span class="card-archive-list-date">十一月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">4</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/10/"><span class="card-archive-list-date">十月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">2</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/07/"><span class="card-archive-list-date">七月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/06/"><span class="card-archive-list-date">六月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">2</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/05/"><span class="card-archive-list-date">五月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">2</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/04/"><span class="card-archive-list-date">四月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">2</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/02/"><span class="card-archive-list-date">二月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">2</span><span>篇</span></div></a></li></ul></div><hr/></div></div></div><div class="button-group"><div class="console-btn-item"><a class="darkmode_switchbutton" title="显示模式切换" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-moon"></i></a></div><div class="console-btn-item" id="consoleHideAside" onclick="anzhiyu.hideAsideBtn()" title="边栏显示控制"><a class="asideSwitch"><i class="anzhiyufont anzhiyu-icon-arrows-left-right"></i></a></div><div class="console-btn-item" id="consoleMusic" onclick="anzhiyu.musicToggle()" title="音乐开关"><a class="music-switch"><i class="anzhiyufont anzhiyu-icon-music"></i></a></div></div><div class="console-mask" onclick="anzhiyu.hideConsole()" href="javascript:void(0);"></div></div><div class="nav-button" id="nav-totop"><a class="totopbtn" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i><span id="percent" onclick="anzhiyu.scrollToDest(0,500)">0</span></a></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);" title="切换"><i class="anzhiyufont anzhiyu-icon-bars"></i></a></div></div></div></nav><div id="post-info"><div id="post-firstinfo"><div class="meta-firstline"><a class="post-meta-original">原创</a><span class="post-meta-categories"><span class="post-meta-separator"></span><i class="anzhiyufont anzhiyu-icon-inbox post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E7%89%A9%E8%81%94%E7%BD%91/" itemprop="url">物联网</a></span><span class="article-meta tags"><a class="article-meta__tags" href="/tags/stm32/" tabindex="-1" itemprop="url"> <span> <i class="anzhiyufont anzhiyu-icon-hashtag"></i>stm32</span></a></span></div></div><h1 class="post-title" itemprop="name headline">智能书柜系统 · 总体方案（整合版）</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="anzhiyufont anzhiyu-icon-calendar-days post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" itemprop="dateCreated datePublished" datetime="2026-12-02T08:32:19.000Z" title="发表于 2026-12-02 16:32:19">2026-12-02</time><span class="post-meta-separator"></span><i class="anzhiyufont anzhiyu-icon-history post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" itemprop="dateCreated datePublished" datetime="2026-12-02T08:32:51.664Z" title="更新于 2026-12-02 16:32:51">2026-12-02</time></span></div><div class="meta-secondline"><span class="post-meta-separator"></span><span class="post-meta-wordcount"><i class="anzhiyufont anzhiyu-icon-file-word post-meta-icon" title="文章字数"></i><span class="post-meta-label" title="文章字数">字数总计:</span><span class="word-count" title="文章字数">12.5k</span><span class="post-meta-separator"></span><i class="anzhiyufont anzhiyu-icon-clock post-meta-icon" title="阅读时长"></i><span class="post-meta-label" title="阅读时长">阅读时长:</span><span>46分钟</span></span><span class="post-meta-separator">       </span><span class="post-meta-position" title="作者IP属地为长沙"><i class="anzhiyufont anzhiyu-icon-location-dot"></i>长沙</span></div></div></div><section class="main-hero-waves-area waves-area"><svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto"><defs><path id="gentle-wave" d="M -160 44 c 30 0 58 -18 88 -18 s 58 18 88 18 s 58 -18 88 -18 s 58 18 88 18 v 44 h -352 Z"></path></defs><g class="parallax"><use href="#gentle-wave" x="48" y="0"></use><use href="#gentle-wave" x="48" y="3"></use><use href="#gentle-wave" x="48" y="5"></use><use href="#gentle-wave" x="48" y="7"></use></g></svg></section><div id="post-top-cover"><img class="nolazyload" id="post-top-bg" src=""></div></header><main id="blog-container"><div class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container" itemscope itemtype="https://candyadmin.github.io/%E7%89%A9%E8%81%94%E7%BD%91/%E6%99%BA%E8%83%BD%E4%B9%A6%E6%9F%9C%E7%B3%BB%E7%BB%9F-%C2%B7-%E6%80%BB%E4%BD%93%E6%96%B9%E6%A1%88%EF%BC%88%E6%95%B4%E5%90%88%E7%89%88%EF%BC%89/"><header><a class="post-meta-categories" href="/categories/%E7%89%A9%E8%81%94%E7%BD%91/" itemprop="url">物联网</a><a href="/tags/stm32/" tabindex="-1" itemprop="url">stm32</a><h1 id="CrawlerTitle" itemprop="name headline">智能书柜系统 · 总体方案（整合版）</h1><span itemprop="author" itemscope itemtype="http://schema.org/Person">candy</span><time itemprop="dateCreated datePublished" datetime="2026-12-02T08:32:19.000Z" title="发表于 2026-12-02 16:32:19">2026-12-02</time><time itemprop="dateCreated datePublished" datetime="2026-12-02T08:32:51.664Z" title="更新于 2026-12-02 16:32:51">2026-12-02</time></header><p>本文是智能书柜毕设的总体方案：STM32 负责采集与控制，ESP8266 负责联网，笔记本上的 Rust 服务负责转发与存储，uni-app 手机端负责查看与管理。内容包括需求、架构、硬件 BOM（约 ¥225）、通信协议、里程碑、风险清单、接线图解和控制流程图。</p>
+<span id="more"></span>
+
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>项目名称</td>
+<td>基于 STM32 的智能书柜设计</td>
+</tr>
+<tr>
+<td>文档版本</td>
+<td>V2.1（整合版，已并入硬件图鉴与接线图解，替代 01&#x2F;02&#x2F;03、04 及 guide 系列共 8 篇文档）</td>
+</tr>
+<tr>
+<td>编写日期</td>
+<td>2026-11-20</td>
+</tr>
+<tr>
+<td>文档性质</td>
+<td>硬件 + 嵌入式 + 通信 + 本地服务 + uni-app 前端的一体化实施方案（论文部分由其他成员负责）</td>
+</tr>
+<tr>
+<td>阅读对象</td>
+<td>熟悉互联网&#x2F;Web 开发、物联网零基础的开发者</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>本文由原 7 篇文档整合提炼而成，并采纳最新架构决策：<strong>不使用公网云平台，改为在笔记本电脑上运行一个 Rust 本地服务</strong>，答辩时设备、电脑、手机同处一个手机热点局域网即可。</p>
+</blockquote>
+<hr>
+<h1 id="第一部分-·-核心内容（一页纸读完）"><a href="#第一部分-·-核心内容（一页纸读完）" class="headerlink" title="第一部分 · 核心内容（一页纸读完）"></a>第一部分 · 核心内容（一页纸读完）</h1><h2 id="1-一句话定义"><a href="#1-一句话定义" class="headerlink" title="1. 一句话定义"></a>1. 一句话定义</h2><p>一台带传感器的书柜：STM32 负责采集与控制，ESP8266 负责无线上网，笔记本上的 Rust 服务负责消息转发与数据存储，uni-app 前端负责远程查看与管理（答辩以 H5 形态运行于手机浏览器，同一份代码可编译为微信小程序）。</p>
+<h2 id="2-五大必做功能"><a href="#2-五大必做功能" class="headerlink" title="2. 五大必做功能"></a>2. 五大必做功能</h2><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>功能</th>
+<th>核心器件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FR-01</td>
+<td>UHF RFID 图书批量识别、盘点与借还登记</td>
+<td>UHF RFID 串口模块 + 无源电子标签</td>
+</tr>
+<tr>
+<td>FR-02</td>
+<td>温湿度监测与 PWM 风扇分档智能除湿</td>
+<td>SHT30（I²C）+ 风扇&#x2F;MOS 管</td>
+</tr>
+<tr>
+<td>FR-03</td>
+<td>烟雾检测与火灾分级报警</td>
+<td>MQ-2（ADC）+ 蜂鸣器&#x2F;LED</td>
+</tr>
+<tr>
+<td>FR-04</td>
+<td>无线上报图书、环境、烟雾数据</td>
+<td>ESP8266 + MQTT，接入笔记本 Rust 服务</td>
+</tr>
+<tr>
+<td>FR-05</td>
+<td>手机端远程查看与库存管理（uni-app，H5&#x2F;微信小程序双端）</td>
+<td>uni-app WebSocket 实时推送 + HTTP 查 SQLite</td>
+</tr>
+</tbody></table>
+<h2 id="3-关键数字"><a href="#3-关键数字" class="headerlink" title="3. 关键数字"></a>3. 关键数字</h2><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>规模</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>芯片</td>
+<td>2 颗：STM32F103C8T6（¥13，业务）+ NodeMCU&#x2F;ESP8266（¥12，通信）</td>
+</tr>
+<tr>
+<td>传感器&#x2F;执行器</td>
+<td>6 类：SHT30、MQ-2、RFID、风扇、OLED、蜂鸣器&#x2F;按键</td>
+</tr>
+<tr>
+<td>自写代码量</td>
+<td>约 3500~5500 行：STM32 C 约 2000 + ESP8266 C++ 约 700 + Rust 服务约 500 + uni-app 前端约 2500（双端复用一套代码）</td>
+</tr>
+<tr>
+<td>硬件总成本</td>
+<td><strong>约 ¥225</strong>（唯一大件是 RFID 模块 ¥105）</td>
+</tr>
+<tr>
+<td>云&#x2F;服务成本</td>
+<td><strong>¥0</strong>：Rust 服务跑在自己笔记本上，无服务器、无域名、无备案</td>
+</tr>
+<tr>
+<td>调试工具</td>
+<td>全免费：CubeIDE&#x2F;Keil、PlatformIO、HBuilderX（uni-app 开发，浏览器即真机调试）、微信开发者工具（仅编译小程序时用）、MQTTX、串口助手</td>
+</tr>
+</tbody></table>
+<h2 id="4-三条必须记住的主线认知"><a href="#4-三条必须记住的主线认知" class="headerlink" title="4. 三条必须记住的主线认知"></a>4. 三条必须记住的主线认知</h2><ol>
+<li><strong>系统 &#x3D; 带传感器的 STM32（业务）+ 管网络的 ESP8266（通信）+ 本机 Rust 服务（消息中转+存储）+ uni-app 前端（H5 答辩演示，可编译小程序交差）</strong>，本质是集成项目而非发明项目，每个环节都有成熟开源库。</li>
+<li><strong>数据只有上行、下行两条路</strong>：上行 &#x3D; 传感器 → STM32 → 串口文本帧 → ESP8266 → JSON&#x2F;MQTT → Rust 服务 → 手机端&#x2F;数据库；下行完全对称（手机端点按钮 → MQTT → ESP8266 → 串口帧 → STM32 执行）。</li>
+<li><strong>一条协议边界</strong>：串口里面是自定义私有文本帧，串口外面是标准 MQTT&#x2F;JSON 世界。STM32 不需要知道任何网络概念。</li>
+</ol>
+<h2 id="5-最新架构决策：为什么用本机-Rust-服务替代公网云"><a href="#5-最新架构决策：为什么用本机-Rust-服务替代公网云" class="headerlink" title="5. 最新架构决策：为什么用本机 Rust 服务替代公网云"></a>5. 最新架构决策：为什么用本机 Rust 服务替代公网云</h2><ul>
+<li>公网物联网平台 2026 年已无免费午餐（腾讯云 2024-06 起取消免费额度），EMQX 免费公共 Broker 又有注册、TLS 证书、小程序域名校验等一堆配置；</li>
+<li>毕设演示只发生在答辩现场的同一房间，<strong>设备、电脑、手机连同一个手机热点</strong>即可，消息根本不需要走出局域网；</li>
+<li>一个 Rust 进程同时内嵌 MQTT Broker（<code>rumqttd</code>）、HTTP 服务（<code>axum</code>）、数据库（SQLite），零部署、零费用、断外网也能演示，且 Rust 是你主动选择的技术栈；</li>
+<li>代价只有三条：三设备必须同局域网、答辩电脑不能睡眠、离开局域网不可远程访问（将来装 Tailscale 即可零代码解决）。</li>
+</ul>
+<h2 id="6-里程碑一览（先纯软件，再接硬件，最后合体）"><a href="#6-里程碑一览（先纯软件，再接硬件，最后合体）" class="headerlink" title="6. 里程碑一览（先纯软件，再接硬件，最后合体）"></a>6. 里程碑一览（先纯软件，再接硬件，最后合体）</h2><p>M1 本机服务与 MQTT 链路（纯软件）→ M2 板内串口协议 → M3 感知执行本地闭环 → M4 RFID 盘点 → M5 整机联调烤机 → M6 柜体与答辩包装。</p>
+<hr>
+<h1 id="第二部分-·-主要内容"><a href="#第二部分-·-主要内容" class="headerlink" title="第二部分 · 主要内容"></a>第二部分 · 主要内容</h1><h2 id="7-需求与验收基线"><a href="#7-需求与验收基线" class="headerlink" title="7. 需求与验收基线"></a>7. 需求与验收基线</h2><h3 id="7-1-用户角色"><a href="#7-1-用户角色" class="headerlink" title="7.1 用户角色"></a>7.1 用户角色</h3><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>权限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>读者</td>
+<td>手机端浏览在架图书、提交借阅&#x2F;归还</td>
+</tr>
+<tr>
+<td>管理员</td>
+<td>读者全部权限 + 图书入库&#x2F;下架、盘点、阈值设置、告警处理</td>
+</tr>
+<tr>
+<td>系统（自动）</td>
+<td>周期采集、自动盘点、自动除湿、自动报警、自动上报</td>
+</tr>
+</tbody></table>
+<h3 id="7-2-功能需求与验收要点"><a href="#7-2-功能需求与验收要点" class="headerlink" title="7.2 功能需求与验收要点"></a>7.2 功能需求与验收要点</h3><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>需求描述</th>
+<th>验收要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FR-01</td>
+<td>柜内图书批量识别，支持标签绑定、盘点、借还判定</td>
+<td>一次盘点读出柜内全部标签 EPC；3 轮去重；在架&#x2F;缺失&#x2F;新增分类正确</td>
+</tr>
+<tr>
+<td>FR-02</td>
+<td>温湿度周期采集（30 s），湿度越限启动 PWM 风扇分档除湿，带回差控制</td>
+<td>SHT30 数据上屏并上报；对传感器哈气后湿度曲线上升、风扇自动启动；湿度回落自动停</td>
+</tr>
+<tr>
+<td>FR-03</td>
+<td>烟雾浓度 ADC 采集，三级阈值 + 持续时长去抖，触发声光报警并联动风扇强排</td>
+<td>预热 60 s 屏蔽；测试烟源触发分级报警；事件上报手机端</td>
+</tr>
+<tr>
+<td>FR-04</td>
+<td>Wi-Fi 联网，环境&#x2F;库存&#x2F;告警数据 MQTT 上报，断网本地缓存、恢复补传</td>
+<td>拔路由器期间数据进 Flash 环形缓存（≥200 条），恢复后按时间戳补传不丢</td>
+</tr>
+<tr>
+<td>FR-05</td>
+<td>手机端仪表盘、历史曲线、库存管理、借还流水、告警中心、远程指令（uni-app）</td>
+<td>H5 真机浏览器实时收数；”立即盘点”指令下行成功；8 个页面可演示</td>
+</tr>
+</tbody></table>
+<h3 id="7-3-非功能需求"><a href="#7-3-非功能需求" class="headerlink" title="7.3 非功能需求"></a>7.3 非功能需求</h3><ul>
+<li>柜内工作温度 0~50 ℃，相对湿度 ≤ 95%；</li>
+<li>STM32 启用独立看门狗 IWDG（5 s 喂狗），死机自动复位；</li>
+<li>全部模块电平 3.3V TTL，通信必须共地；</li>
+<li>拔网情况下 FR-02、FR-03 本地功能不受影响（本地闭环是硬性验收项）。</li>
+</ul>
+<hr>
+<h2 id="8-总体架构"><a href="#8-总体架构" class="headerlink" title="8. 总体架构"></a>8. 总体架构</h2><h3 id="8-1-互联网概念对照表"><a href="#8-1-互联网概念对照表" class="headerlink" title="8.1 互联网概念对照表"></a>8.1 互联网概念对照表</h3><table>
+<thead>
+<tr>
+<th>你熟悉的互联网概念</th>
+<th>本系统对应物</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>后端服务进程</td>
+<td>STM32 固件（跑业务逻辑，没有操作系统，main 里一个 while(1)）</td>
+</tr>
+<tr>
+<td>客户端 SDK &#x2F; HTTP Client</td>
+<td>ESP8266（设备的网卡 + 网络协议栈）</td>
+</tr>
+<tr>
+<td>Kafka &#x2F; RabbitMQ</td>
+<td>MQTT Broker，这里内嵌在 Rust 服务进程里</td>
+</tr>
+<tr>
+<td>Kafka Topic</td>
+<td>MQTT Topic，如 <code>bc/bookcase001/prop/report</code></td>
+</tr>
+<tr>
+<td>REST JSON 报文</td>
+<td>MQTT payload 里的 JSON，格式完全一样</td>
+</tr>
+<tr>
+<td>服务断网重试&#x2F;本地消息表</td>
+<td>STM32 内部 Flash 环形缓存 + 恢复补传</td>
+</tr>
+<tr>
+<td>长连接心跳保活</td>
+<td>MQTT KeepAlive（60 s PINGREQ&#x2F;PINGRESP）</td>
+</tr>
+<tr>
+<td>WebSocket</td>
+<td>MQTT over WebSocket，uni-app 前端连 Rust 服务的 WS 端口</td>
+</tr>
+</tbody></table>
+<p>一句话：<strong>物联网 &#x3D; 跑在单片机上的客户端 + 一个消息队列 + 你熟悉的 Web 前端（uni-app 写，浏览器里跑），没有玄学。</strong></p>
+<h3 id="8-2-端到端架构（局域网部署）"><a href="#8-2-端到端架构（局域网部署）" class="headerlink" title="8.2 端到端架构（局域网部署）"></a>8.2 端到端架构（局域网部署）</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">flowchart LR</span><br><span class="line">    subgraph 柜内[&quot;书柜内部&quot;]</span><br><span class="line">        S1[&quot;SHT30 温湿度&lt;br/&gt;I2C&quot;] --&gt; MCU</span><br><span class="line">        S2[&quot;MQ-2 烟雾&lt;br/&gt;ADC&quot;] --&gt; MCU[&quot;STM32F103C8T6&lt;br/&gt;采集/控制/盘点逻辑&quot;]</span><br><span class="line">        S3[&quot;UHF RFID 模块&lt;br/&gt;串口&quot;] --&gt; MCU</span><br><span class="line">        MCU --&gt;|PWM| FAN[&quot;风扇/MOS&quot;]</span><br><span class="line">        MCU --&gt;|GPIO| UI[&quot;蜂鸣器/LED/OLED/按键&quot;]</span><br><span class="line">        MCU &lt;--&gt;|&quot;USART 私有文本帧&lt;br/&gt;（不是 MQTT）&quot;| ESP[&quot;ESP8266 NodeMCU&lt;br/&gt;Wi-Fi + MQTT + JSON&quot;]</span><br><span class="line">    end</span><br><span class="line"></span><br><span class="line">    ESP &lt;--&gt;|&quot;Wi-Fi 局域网&lt;br/&gt;MQTT/TCP 1883&quot;| RUST[&quot;笔记本 Rust 服务&lt;br/&gt;rumqttd Broker + axum HTTP + SQLite&quot;]</span><br><span class="line">    PHONE[&quot;uni-app 前端&lt;br/&gt;H5/小程序（手机）&quot;] &lt;--&gt;|&quot;WS 实时推送 / HTTP&quot;| RUST</span><br><span class="line">    PHONE --&gt;|&quot;HTTP 查历史/库存&quot;| RUST</span><br></pre></td></tr></table></figure>
+
+<p>答辩现场：笔记本开手机热点，ESP8266 和手机都连这个热点，Rust 服务监听热点网段的局域网 IP（如 <code>172.20.10.x</code>），全程不需要外网。</p>
+<h3 id="8-3-为什么是两颗芯片（控制与通信解耦）"><a href="#8-3-为什么是两颗芯片（控制与通信解耦）" class="headerlink" title="8.3 为什么是两颗芯片（控制与通信解耦）"></a>8.3 为什么是两颗芯片（控制与通信解耦）</h3><ul>
+<li>题目硬性要求”基于 STM32”，STM32 必须是控制核心；</li>
+<li>让 64K Flash 的 C8T6 自己跑 MQTT&#x2F;JSON&#x2F;TLS 非常痛苦，需要加钱换 RCT6（¥23）；</li>
+<li>让 ¥12 的 ESP8266 专职网络，主控反而能用最便宜的 C8T6（¥13），网络代码还有大量 Arduino 开源库可用；</li>
+<li>这是真实工业产品的标准架构（涂鸦&#x2F;天猫精灵设备都是主控 + 通信模组），论文里叫”控制与通信解耦的分层架构”，是加分项。</li>
+</ul>
+<h3 id="8-4-六个角色与代码量"><a href="#8-4-六个角色与代码量" class="headerlink" title="8.4 六个角色与代码量"></a>8.4 六个角色与代码量</h3><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>职责</th>
+<th>你要写的代码</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>传感器&#x2F;执行器</td>
+<td>输入输出，模块自带电路与例程</td>
+<td>每个约 50~100 行驱动调用</td>
+</tr>
+<tr>
+<td>STM32</td>
+<td>定时采集、阈值逻辑、PWM、报警、盘点状态机、串口组帧</td>
+<td>约 1500~2500 行 C（裸机）</td>
+</tr>
+<tr>
+<td>ESP8266</td>
+<td>Wi-Fi、MQTT 收发、JSON 序列化、串口翻译、重连缓存</td>
+<td>约 500~800 行 C++（Arduino）</td>
+</tr>
+<tr>
+<td>Rust 服务</td>
+<td>内嵌 Broker、消息落库、HTTP 查询、WS 推送</td>
+<td>约 500 行 Rust</td>
+</tr>
+<tr>
+<td>uni-app 前端</td>
+<td>8 个页面，实时数据 + CRUD，一套代码双端编译</td>
+<td>约 2000~2500 行 Vue&#x2F;JS</td>
+</tr>
+<tr>
+<td>SQLite</td>
+<td>四张表，单文件零部署</td>
+<td>只写建表 SQL</td>
+</tr>
+</tbody></table>
+<h2 id="9-硬件方案与成本"><a href="#9-硬件方案与成本" class="headerlink" title="9. 硬件方案与成本"></a>9. 硬件方案与成本</h2><h3 id="9-1-BOM-清单（合计约-¥225）"><a href="#9-1-BOM-清单（合计约-¥225）" class="headerlink" title="9.1 BOM 清单（合计约 ¥225）"></a>9.1 BOM 清单（合计约 ¥225）</h3><table>
+<thead>
+<tr>
+<th>器件</th>
+<th>选型</th>
+<th>单价</th>
+<th>数量</th>
+<th>小计</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主控</td>
+<td>STM32F103C8T6 最小系统板</td>
+<td>13</td>
+<td>1</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Wi-Fi</td>
+<td>NodeMCU V3（ESP-12F，CH340 免驱版）</td>
+<td>12</td>
+<td>1</td>
+<td>12</td>
+</tr>
+<tr>
+<td>RFID</td>
+<td>UHF 串口读写模块（陶瓷天线，带协议手册）</td>
+<td>105</td>
+<td>1</td>
+<td>105</td>
+</tr>
+<tr>
+<td>标签</td>
+<td>UHF 无源不干胶标签（图书 Inlay）</td>
+<td>0.5</td>
+<td>50</td>
+<td>25</td>
+</tr>
+<tr>
+<td>温湿度</td>
+<td>SHT30 模块（I²C，地址 0x44）</td>
+<td>7</td>
+<td>1</td>
+<td>7</td>
+</tr>
+<tr>
+<td>烟雾</td>
+<td>MQ-2 模块（带电路板，不买裸探头）</td>
+<td>5</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr>
+<td>显示</td>
+<td>0.96” OLED（I²C 四针，地址 0x3C）</td>
+<td>8</td>
+<td>1</td>
+<td>8</td>
+</tr>
+<tr>
+<td>除湿</td>
+<td>5V 风扇 + MOS 管模块 + 续流二极管</td>
+<td>12</td>
+<td>1 套</td>
+<td>12</td>
+</tr>
+<tr>
+<td>人机</td>
+<td>蜂鸣器&#x2F;LED&#x2F;按键&#x2F;洞洞板&#x2F;杜邦线包</td>
+<td>15</td>
+<td>1 批</td>
+<td>15</td>
+</tr>
+<tr>
+<td>电源</td>
+<td>闲置 12V 适配器 + Mini360 降压</td>
+<td>8</td>
+<td>1 套</td>
+<td>8</td>
+</tr>
+<tr>
+<td>杂项</td>
+<td>线材、保险丝、微动等</td>
+<td>15</td>
+<td>1 批</td>
+<td>15</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>¥225</strong></td>
+</tr>
+</tbody></table>
+<p>标签先买 30 枚、电源全用闲置件可压到 ¥200 以内。柜体用实验室废旧书架&#x2F;亚克力板改造。<strong>不买</strong> 4G 模块（论文写”预留可替换”）、不急着 PCB 打样（嘉立创后期用免费券）。</p>
+<h3 id="9-2-分功能技术要点与风险"><a href="#9-2-分功能技术要点与风险" class="headerlink" title="9.2 分功能技术要点与风险"></a>9.2 分功能技术要点与风险</h3><p><strong>FR-01 RFID（唯一大件，最大调试点）</strong></p>
+<ul>
+<li>必须 UHF（860~960 MHz，EPC C1G2）：13.56 MHz 的 RC522 读卡距离只有几厘米、一次一本，不满足柜内批量识别；</li>
+<li>防碰撞（Q 值&#x2F;Slotted ALOHA）由模块硬件完成，STM32 只发盘点指令、收 EPC 列表；</li>
+<li>对策：标签贴书脊内侧交错放置避金属遮挡；盘点连发 3 轮取并集；限制发射功率 + 以”稳定在架 N 秒”为判据防误读邻柜；论文如实报告读取率。</li>
+</ul>
+<p><strong>FR-02 温湿度与除湿</strong></p>
+<ul>
+<li>SHT30 出厂校准、带 CRC-8 校验，I²C 与 OLED 共线（地址不同不冲突）；</li>
+<li>20 kHz PWM 驱动 MOS 管控速，续流二极管吸收风扇反电动势，<strong>禁止 GPIO 直推风扇</strong>；</li>
+<li>分档 + 回差（迟滞）策略，纯 if-else；</li>
+<li>能力边界：风扇只能”通风换气 + 辅助干燥”（进风口放干燥剂盒），论文不夸大为制冷除湿。</li>
+</ul>
+<p><strong>FR-03 烟雾报警</strong></p>
+<ul>
+<li>MQ-2 无数字浓度输出、个体差异大，难点在标定而非硬件：用蚊香&#x2F;测试烟枪在目标柜体里标定两级阈值，结合持续时长去抖，上电预热 60 s 屏蔽输出；</li>
+<li>报警联动：蜂鸣器&#x2F;LED + 上报事件 + 风扇强排；MQ-2 加热丝功耗大，用独立 5V 供电，不要取电自电脑 USB。</li>
+</ul>
+<p><strong>FR-04 通信</strong></p>
+<ul>
+<li>所有模块 3.3V TTL 电平，串口通信必须共 GND（新手头号坑：不共地出乱码）；</li>
+<li>断网可靠性：Wi-Fi 指数退避重连（1s→60s 封顶）、MQTT 固定 ClientID + QoS1、Flash 环形缓存 ≥200 条、IWDG 看门狗、SNTP 对时校准 RTC。</li>
+</ul>
+<h3 id="9-3-采购分批（避免一次买错）"><a href="#9-3-采购分批（避免一次买错）" class="headerlink" title="9.3 采购分批（避免一次买错）"></a>9.3 采购分批（避免一次买错）</h3><table>
+<thead>
+<tr>
+<th>批次</th>
+<th>买什么</th>
+<th>对应里程碑</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一批</td>
+<td>NodeMCU V3 + 数据线</td>
+<td>M1 只需要它</td>
+</tr>
+<tr>
+<td>第二批</td>
+<td>C8T6 最小系统板、USB-TTL、杜邦线、面包板</td>
+<td>M2 协议联调</td>
+</tr>
+<tr>
+<td>第三批</td>
+<td>SHT30、MQ-2、OLED、风扇+MOS、蜂鸣器 LED 按键</td>
+<td>M3 本地闭环</td>
+</tr>
+<tr>
+<td>第四批</td>
+<td>UHF RFID 模块 + 30~50 枚标签</td>
+<td>M4，确认前面顺利再下单</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="10-数据旅程：一条消息的一生（含两层协议）"><a href="#10-数据旅程：一条消息的一生（含两层协议）" class="headerlink" title="10. 数据旅程：一条消息的一生（含两层协议）"></a>10. 数据旅程：一条消息的一生（含两层协议）</h2><h3 id="10-1-三种板内通信线（先认线）"><a href="#10-1-三种板内通信线（先认线）" class="headerlink" title="10.1 三种板内通信线（先认线）"></a>10.1 三种板内通信线（先认线）</h3><table>
+<thead>
+<tr>
+<th>接口</th>
+<th>线数</th>
+<th>互联网类比</th>
+<th>谁在用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>UART 串口</td>
+<td>TX&#x2F;RX&#x2F;GND，3 根</td>
+<td>最朴素的 TCP 字节流，双方约定波特率（本项目 115200）</td>
+<td>STM32↔ESP8266、STM32↔RFID</td>
+</tr>
+<tr>
+<td>I²C</td>
+<td>SCL&#x2F;SDA&#x2F;GND&#x2F;VCC，4 根</td>
+<td>一条总线挂多个从设备，靠地址区分</td>
+<td>SHT30（0x44）、OLED（0x3C）共线</td>
+</tr>
+<tr>
+<td>ADC</td>
+<td>1 根模拟线</td>
+<td>连续电压 → 0~4095 整数（12 位）</td>
+<td>MQ-2</td>
+</tr>
+</tbody></table>
+<h3 id="10-2-上电到手机显示的完整过程"><a href="#10-2-上电到手机显示的完整过程" class="headerlink" title="10.2 上电到手机显示的完整过程"></a>10.2 上电到手机显示的完整过程</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">sequenceDiagram</span><br><span class="line">    participant S as STM32</span><br><span class="line">    participant E as ESP8266</span><br><span class="line">    participant R as Rust 服务(笔记本)</span><br><span class="line">    participant M as 手机端(uni-app H5)</span><br><span class="line">    Note over S,E: ① 上电：各自初始化；STM32 从内部 Flash 读配置</span><br><span class="line">    Note over E: ② 配网：首次开机进 SoftAP 热点(WiFiManager)，手机填 Wi-Fi 凭据后转 STA</span><br><span class="line">    Note over E,R: ③ SNTP 对时 → 串口告知 STM32 校准 RTC</span><br><span class="line">    E-&gt;&gt;R: ④ MQTT CONNECT(ClientID=bookcase001, KeepAlive=60, LWT 遗嘱)</span><br><span class="line">    R--&gt;&gt;E: CONNACK</span><br><span class="line">    E-&gt;&gt;R: SUBSCRIBE bc/bookcase001/cmd/+</span><br><span class="line">    loop 每 30 秒</span><br><span class="line">        S-&gt;&gt;S: ⑤ I2C 读 SHT30(带 CRC)、ADC 读 MQ-2、跑阈值/PWM 逻辑</span><br><span class="line">        S-&gt;&gt;E: ⑥ 串口文本帧 $UP,tmp=25.6,humi=68.2,...#A3\r\n</span><br><span class="line">        E-&gt;&gt;R: ⑦ PUBLISH bc/bookcase001/prop/report (JSON, QoS1)</span><br><span class="line">        R--&gt;&gt;E: PUBACK</span><br><span class="line">        E--&gt;&gt;S: 串口 $ACK 帧</span><br><span class="line">        R-&gt;&gt;R: ⑧ 同进程订阅者收到 → 写 SQLite env_log 表</span><br><span class="line">        R-&gt;&gt;M: ⑨ WS 推送 → 前端响应式数据刷新仪表盘</span><br><span class="line">    end</span><br></pre></td></tr></table></figure>
+
+<p><strong>关键名词沿途解释：</strong></p>
+<ul>
+<li><strong>SoftAP 配网</strong>：设备没有键盘，首次开机自己变成热点 <code>Bookcase-Setup</code>，手机连上后在弹出网页填 Wi-Fi 名和密码（开源库 WiFiManager 实现，几乎不用自己写）；串口指令作为兜底。排除 AirKiss（微信已停止维护）。</li>
+<li><strong>LWT 遗嘱</strong>：CONNECT 时预先寄存一句”我离线了”，设备断电后 Broker 自动发布，前端可靠显示在线状态，不需要设备临终发消息。</li>
+<li><strong>CRC 校验</strong>：SHT30 每帧带 CRC-8，校验失败扔掉重读，等同网络包校验和。</li>
+<li><strong>QoS</strong>：上报&#x2F;指令用 QoS1（没收到 PUBACK 就重发，可能重复），心跳用 QoS0。</li>
+</ul>
+<h3 id="10-3-第一层协议：板内串口文本帧"><a href="#10-3-第一层协议：板内串口文本帧" class="headerlink" title="10.3 第一层协议：板内串口文本帧"></a>10.3 第一层协议：板内串口文本帧</h3><p>STM32 与 ESP8266 之间的私有协议，纯文本：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$&lt;类型&gt;,k=v,k=v,...#&lt;两位 XOR 十六进制校验&gt;\r\n</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>帧类型</th>
+<th>方向</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>$UP</code> 周期上报</td>
+<td>STM32→ESP</td>
+<td><code>$UP,tmp=25.6,humi=68.2,smk=120,fan=40,alarm=0#A3</code></td>
+</tr>
+<tr>
+<td><code>$INV</code> 盘点结果</td>
+<td>STM32→ESP</td>
+<td><code>$INV,n=12,epc=E200...,epc=E200...#7B</code></td>
+</tr>
+<tr>
+<td><code>$EVT</code> 事件&#x2F;告警</td>
+<td>STM32→ESP</td>
+<td><code>$EVT,type=smoke,level=2,smk=2600#5C</code></td>
+</tr>
+<tr>
+<td><code>$CMD</code> 下行指令</td>
+<td>ESP→STM32</td>
+<td><code>$CMD,fan=70#</code> &#x2F; <code>$CMD,inv=1#</code> &#x2F; <code>$CMD,th=80#</code></td>
+</tr>
+<tr>
+<td><code>$ACK</code> 确认</td>
+<td>双向</td>
+<td><code>$ACK,up=1#</code></td>
+</tr>
+</tbody></table>
+<ul>
+<li><code>$</code> 帧头、<code>#</code> 帧尾、<code>\r\n</code> 换行：接收方靠分隔符从字节流里切帧，<strong>就是 TCP 粘包&#x2F;拆包问题的定长分隔符解法</strong>；接收端用行缓冲 + 逐字节状态机。</li>
+<li>等不到 ACK 时 STM32 把记录写入内部 Flash 环形缓存，网络恢复后按时间戳补传——即分布式系统的<strong>本地消息表模式</strong>，保证断网数据不丢（≥200 条）。</li>
+</ul>
+<h3 id="10-4-第二层协议：MQTT-Topic-与-JSON"><a href="#10-4-第二层协议：MQTT-Topic-与-JSON" class="headerlink" title="10.4 第二层协议：MQTT Topic 与 JSON"></a>10.4 第二层协议：MQTT Topic 与 JSON</h3><p>ESP8266 负责把文本帧翻译成标准 MQTT&#x2F;JSON：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span> <span class="attr">&quot;ts&quot;</span><span class="punctuation">:</span> <span class="number">1794316800</span><span class="punctuation">,</span> <span class="attr">&quot;tmp&quot;</span><span class="punctuation">:</span> <span class="number">25.6</span><span class="punctuation">,</span> <span class="attr">&quot;humi&quot;</span><span class="punctuation">:</span> <span class="number">68.2</span><span class="punctuation">,</span> <span class="attr">&quot;smk&quot;</span><span class="punctuation">:</span> <span class="number">120</span><span class="punctuation">,</span> <span class="attr">&quot;fan&quot;</span><span class="punctuation">:</span> <span class="number">40</span><span class="punctuation">,</span> <span class="attr">&quot;alarm&quot;</span><span class="punctuation">:</span> <span class="number">0</span> <span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>方向</th>
+<th>QoS</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bc/bookcase001/prop/report</code></td>
+<td>设备→服务</td>
+<td>1</td>
+<td>温湿度&#x2F;烟雾&#x2F;风扇状态周期上报</td>
+</tr>
+<tr>
+<td><code>bc/bookcase001/inventory/report</code></td>
+<td>设备→服务</td>
+<td>1</td>
+<td>盘点 EPC 列表</td>
+</tr>
+<tr>
+<td><code>bc/bookcase001/event</code></td>
+<td>设备→服务</td>
+<td>1</td>
+<td>报警&#x2F;除湿等事件</td>
+</tr>
+<tr>
+<td><code>bc/bookcase001/status</code></td>
+<td>双向</td>
+<td>1</td>
+<td>在线状态（Retained + LWT）</td>
+</tr>
+<tr>
+<td><code>bc/bookcase001/cmd/+</code></td>
+<td>服务→设备</td>
+<td>1</td>
+<td>下行指令（盘点&#x2F;风扇&#x2F;阈值）</td>
+</tr>
+<tr>
+<td><code>bc/bookcase001/cmd/resp</code></td>
+<td>设备→服务</td>
+<td>1</td>
+<td>指令执行结果</td>
+</tr>
+</tbody></table>
+<p><code>+</code> 匹配单层、<code>#</code> 匹配多层，等同 URL 路由通配。</p>
+<h3 id="10-5-下行路：手机点”立即盘点”"><a href="#10-5-下行路：手机点”立即盘点”" class="headerlink" title="10.5 下行路：手机点”立即盘点”"></a>10.5 下行路：手机点”立即盘点”</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">sequenceDiagram</span><br><span class="line">    participant M as 手机端(uni-app)</span><br><span class="line">    participant R as Rust 服务</span><br><span class="line">    participant E as ESP8266</span><br><span class="line">    participant S as STM32</span><br><span class="line">    participant RFID as RFID 模块</span><br><span class="line">    M-&gt;&gt;R: HTTP POST /api/cmd/inventory（或直接 PUBLISH）</span><br><span class="line">    R-&gt;&gt;E: PUBLISH bc/bookcase001/cmd/inventory</span><br><span class="line">    E-&gt;&gt;S: 串口 $CMD,inv=1#</span><br><span class="line">    S-&gt;&gt;RFID: 模块厂家协议的 Inventory 指令</span><br><span class="line">    RFID--&gt;&gt;S: 防碰撞后去重的 EPC 列表</span><br><span class="line">    S-&gt;&gt;E: $INV,n=12,epc=...#</span><br><span class="line">    E-&gt;&gt;R: PUBLISH inventory/report</span><br><span class="line">    R-&gt;&gt;M: WS 推送 12 个 EPC</span><br></pre></td></tr></table></figure>
+
+<p>两个 RFID 名词：<strong>无源标签</strong>无电池，靠读写器射频能量临时发电并反射 EPC；<strong>防碰撞</strong>由模块硬件完成多标签分批读取，这正是它比 RC522 贵的原因。</p>
+<p>库存 diff 不放单片机：服务端&#x2F;前端拿本次 EPC 集合与图书台账做集合差集——台账在架但没读到 &#x3D; 借出&#x2F;缺失，新读到但台账没有 &#x3D; 新增，约 20 行代码。</p>
+<h2 id="11-Rust-本地服务设计（替代公网云）"><a href="#11-Rust-本地服务设计（替代公网云）" class="headerlink" title="11. Rust 本地服务设计（替代公网云）"></a>11. Rust 本地服务设计（替代公网云）</h2><h3 id="11-1-技术选型（一条路线，不堆备选）"><a href="#11-1-技术选型（一条路线，不堆备选）" class="headerlink" title="11.1 技术选型（一条路线，不堆备选）"></a>11.1 技术选型（一条路线，不堆备选）</h3><table>
+<thead>
+<tr>
+<th>职责</th>
+<th>crate</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>异步运行时</td>
+<td><code>tokio</code></td>
+<td>全行业标准</td>
+</tr>
+<tr>
+<td>MQTT Broker</td>
+<td><code>rumqttd</code></td>
+<td>Rust 编写，以<strong>库形式内嵌</strong>进 main，不是外部进程；1883 给设备、8080 WS 给前端</td>
+</tr>
+<tr>
+<td>HTTP 服务</td>
+<td><code>axum</code></td>
+<td>历史查询、库存 CRUD、指令下发的 REST 接口</td>
+</tr>
+<tr>
+<td>数据库</td>
+<td><code>rusqlite</code></td>
+<td>SQLite 单文件 <code>bookcase.db</code>，零部署、备份就是拷文件</td>
+</tr>
+<tr>
+<td>序列化</td>
+<td><code>serde</code> + <code>serde_json</code></td>
+<td>JSON 与结构体互转</td>
+</tr>
+<tr>
+<td>进程内分发</td>
+<td><code>tokio::sync::broadcast</code></td>
+<td>消息落库的同时广播给在线 WS 客户端</td>
+</tr>
+</tbody></table>
+<h3 id="11-2-进程内结构"><a href="#11-2-进程内结构" class="headerlink" title="11.2 进程内结构"></a>11.2 进程内结构</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">flowchart LR</span><br><span class="line">    DEV[&quot;ESP8266&lt;br/&gt;TCP:1883&quot;] --&gt; RUM[&quot;rumqttd 内嵌 Broker&quot;]</span><br><span class="line">    RUM --&gt; SUB[&quot;同进程 rumqttc 订阅者&lt;br/&gt;（消费全部 bc/# 消息）&quot;]</span><br><span class="line">    SUB --&gt; DB[(&quot;SQLite&lt;br/&gt;books/records/env_log/alarms&quot;)]</span><br><span class="line">    SUB --&gt; BC[&quot;tokio::broadcast 通道&quot;]</span><br><span class="line">    BC --&gt; WS[&quot;axum WS 端点 :8080&quot;] --&gt; MP[&quot;手机端实时页(uni-app H5)&quot;]</span><br><span class="line">    MP --&gt;|HTTP REST| AX[&quot;axum 路由 :8080/api/*&quot;] --&gt; DB</span><br><span class="line">    AX --&gt; PUB[&quot;rumqttc 发布者&quot;] --&gt; RUM</span><br></pre></td></tr></table></figure>
+
+<h3 id="11-3-四张表（SQLite-DDL-概要）"><a href="#11-3-四张表（SQLite-DDL-概要）" class="headerlink" title="11.3 四张表（SQLite DDL 概要）"></a>11.3 四张表（SQLite DDL 概要）</h3><table>
+<thead>
+<tr>
+<th>表</th>
+<th>关键字段</th>
+<th>对应数据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>books</code></td>
+<td>epc(PK)、书名、作者、位置、状态(在架&#x2F;借出)、绑定时间</td>
+<td>图书台账</td>
+</tr>
+<tr>
+<td><code>records</code></td>
+<td>id、epc、动作(借&#x2F;还&#x2F;新增&#x2F;缺失)、时间</td>
+<td>借还流水</td>
+</tr>
+<tr>
+<td><code>env_log</code></td>
+<td>id、ts、tmp、humi、smk、fan</td>
+<td>环境时序，30 秒一条</td>
+</tr>
+<tr>
+<td><code>alarms</code></td>
+<td>id、ts、类型、级别、数值、是否处理</td>
+<td>告警事件</td>
+</tr>
+</tbody></table>
+<h3 id="11-4-HTTP-接口（手机端查历史-库存用）"><a href="#11-4-HTTP-接口（手机端查历史-库存用）" class="headerlink" title="11.4 HTTP 接口（手机端查历史&#x2F;库存用）"></a>11.4 HTTP 接口（手机端查历史&#x2F;库存用）</h3><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GET</td>
+<td><code>/api/books?status=on</code></td>
+<td>在架图书列表</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/books/bind</code></td>
+<td>EPC 与书名绑定（入库）</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/env?from=&amp;to=</code></td>
+<td>历史温湿度&#x2F;烟雾，供 ECharts 画曲线</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/alarms?handled=0</code></td>
+<td>未处理告警</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/ws</code>（升级为 WebSocket）</td>
+<td>实时消息推送</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/cmd/inventory</code>、<code>/api/cmd/fan</code>、<code>/api/cmd/threshold</code></td>
+<td>下行指令，服务端转 PUBLISH</td>
+</tr>
+</tbody></table>
+<h3 id="11-5-局域网部署注意"><a href="#11-5-局域网部署注意" class="headerlink" title="11.5 局域网部署注意"></a>11.5 局域网部署注意</h3><ol>
+<li>手机热点下笔记本 IP 通常固定，把该 IP 写进 ESP8266 配置和 uni-app 的 <code>config.js</code>（如 <code>172.20.10.2</code>）；</li>
+<li>macOS 系统设置里放行 Rust 二进制的入站连接（防火墙弹窗点允许）；</li>
+<li>答辩前 <code>caffeinate -d cargo run</code> 或系统设置关闭合盖休眠；</li>
+<li>无 TLS：局域网明文 MQTT&#x2F;WS，答辩场景可接受；H5 形态浏览器直连无需任何配置，小程序形态在微信开发者工具勾选”不校验合法域名、TLS 版本以及 HTTPS 证书”后真机调试；</li>
+<li>将来需要外网远程：装 Tailscale 组私网，代码一行不改。</li>
+</ol>
+<hr>
+<h2 id="12-手机端方案：uni-app（H5-答辩-小程序双端）"><a href="#12-手机端方案：uni-app（H5-答辩-小程序双端）" class="headerlink" title="12. 手机端方案：uni-app（H5 答辩 + 小程序双端）"></a>12. 手机端方案：uni-app（H5 答辩 + 小程序双端）</h2><h3 id="12-1-为什么选-uni-app"><a href="#12-1-为什么选-uni-app" class="headerlink" title="12.1 为什么选 uni-app"></a>12.1 为什么选 uni-app</h3><p>题目要求”微信小程序”，但小程序直连局域网 IP 受域名校验限制、调试链长。uni-app 用 Vue 语法写<strong>一套代码</strong>，可同时编译为 H5 和微信小程序，两头都占：</p>
+<ul>
+<li><strong>答辩主形态 &#x3D; H5</strong>：手机浏览器直接打开 <code>http://192.168.x.x:8080</code>，没有域名、备案、TLS、合法域名校验任何限制，和普通网站调试完全一样；</li>
+<li><strong>交差形态 &#x3D; 微信小程序</strong>：同一份代码在 HBuilderX 里点”发行 → 微信小程序”即产出小程序工程，题目要求的”小程序”三个字仍然成立；</li>
+<li>对 Web 背景零学习门槛：写法就是 Vue3 单文件组件，HTTP 用 <code>uni.request</code>（等价 fetch），WebSocket 用 <code>uni.connectSocket</code>（等价原生 WS）。</li>
+</ul>
+<h3 id="12-2-页面与数据源（8-个页面，双端共用）"><a href="#12-2-页面与数据源（8-个页面，双端共用）" class="headerlink" title="12.2 页面与数据源（8 个页面，双端共用）"></a>12.2 页面与数据源（8 个页面，双端共用）</h3><table>
+<thead>
+<tr>
+<th>页面</th>
+<th>数据来源</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>设备仪表盘（温湿度&#x2F;烟雾&#x2F;风扇&#x2F;在线状态）</td>
+<td>WS 实时推送</td>
+</tr>
+<tr>
+<td>环境历史曲线（uCharts，H5&#x2F;小程序通用图表库）</td>
+<td>HTTP <code>GET /api/env</code></td>
+</tr>
+<tr>
+<td>图书库存（在架&#x2F;借出筛选、搜索）</td>
+<td>HTTP <code>GET /api/books</code></td>
+</tr>
+<tr>
+<td>图书入库（扫码&#x2F;手输 EPC 绑定书名）</td>
+<td>HTTP <code>POST /api/books/bind</code></td>
+</tr>
+<tr>
+<td>盘点结果（本次 EPC diff、缺失&#x2F;新增清单）</td>
+<td>WS 推送 + 本地集合运算</td>
+</tr>
+<tr>
+<td>借还流水</td>
+<td>HTTP <code>GET /api/records</code></td>
+</tr>
+<tr>
+<td>告警中心（分级、确认处理）</td>
+<td>HTTP <code>GET /api/alarms</code></td>
+</tr>
+<tr>
+<td>远程控制（立即盘点、风扇档位、阈值设置）</td>
+<td>HTTP POST → 服务端转 MQTT 下行</td>
+</tr>
+</tbody></table>
+<h3 id="12-3-技术栈与工程结构"><a href="#12-3-技术栈与工程结构" class="headerlink" title="12.3 技术栈与工程结构"></a>12.3 技术栈与工程结构</h3><table>
+<thead>
+<tr>
+<th>项</th>
+<th>选型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>IDE</td>
+<td>HBuilderX（免费，内置 uni-app 编译器和 H5 真机预览）</td>
+</tr>
+<tr>
+<td>框架</td>
+<td>uni-app + Vue3 <code>&lt;script setup&gt;</code> 语法</td>
+</tr>
+<tr>
+<td>HTTP</td>
+<td>统一封装 <code>uni.request</code>，baseURL 走配置文件（局域网 IP 一处修改）</td>
+</tr>
+<tr>
+<td>实时通道</td>
+<td>mqtt.js over WebSocket：H5 端用浏览器原生 WS；小程序端用 uni-app 适配层（条件编译切换，见 12.4）</td>
+</tr>
+<tr>
+<td>图表</td>
+<td>uCharts（官方推荐、双端一致，替代仅小程序可用的 ec-canvas）</td>
+</tr>
+<tr>
+<td>UI 组件</td>
+<td>uni-ui 或 uView（双端通用，省掉自己写样式）</td>
+</tr>
+</tbody></table>
+<p>目录按页面平铺：<code>pages/</code>（8 个页面）、<code>api/</code>（接口封装）、<code>utils/mqtt.js</code>（连接管理 + 自动重连）、<code>config.js</code>（服务端 IP&#x2F;端口）、<code>store/</code>（Pinia，存设备状态与图书台账）。</p>
+<h3 id="12-4-双端差异：条件编译处理两处不一致"><a href="#12-4-双端差异：条件编译处理两处不一致" class="headerlink" title="12.4 双端差异：条件编译处理两处不一致"></a>12.4 双端差异：条件编译处理两处不一致</h3><p>uni-app 用注释条件编译，同一份代码按目标平台裁剪，不用维护两个工程：</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// #ifdef H5</span></span><br><span class="line">client = mqtt.<span class="title function_">connect</span>(<span class="string">&#x27;ws://192.168.x.x:8080/mqtt&#x27;</span>)   <span class="comment">// 浏览器原生 WS，答辩走这条</span></span><br><span class="line"><span class="comment">// #endif</span></span><br><span class="line"><span class="comment">// #ifdef MP-WEIXIN</span></span><br><span class="line">client = mqtt.<span class="title function_">connect</span>(<span class="string">&#x27;wss://...&#x27;</span>, &#123; <span class="attr">wxSocket</span>: wx.<span class="property">connectSocket</span> &#125;)  <span class="comment">// 小程序适配层</span></span><br><span class="line"><span class="comment">// #endif</span></span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>差异点</th>
+<th>H5（答辩）</th>
+<th>微信小程序（交差&#x2F;将来上架）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>访问方式</td>
+<td>浏览器输网址，免审核免配置</td>
+<td>微信开发者工具 + 真机调试</td>
+</tr>
+<tr>
+<td>局域网 WS</td>
+<td>无任何限制</td>
+<td>勾选”不校验合法域名、TLS 及 HTTPS 证书”后可直连</td>
+</tr>
+<tr>
+<td>正式发布</td>
+<td>不需要</td>
+<td>必须 ICP 备案域名 + 443 端口（见下方上架路线）</td>
+</tr>
+<tr>
+<td>图表</td>
+<td>uCharts 直接渲染</td>
+<td>同一套 uCharts，无需改动</td>
+</tr>
+</tbody></table>
+<h3 id="12-5-合规结论与上架路线"><a href="#12-5-合规结论与上架路线" class="headerlink" title="12.5 合规结论与上架路线"></a>12.5 合规结论与上架路线</h3><ul>
+<li>毕设阶段：H5 形态零合规成本，小程序形态用真机调试的”不校验”开关，功能无差别；</li>
+<li>若将来必须发布正式小程序，三条路（按成本排序）：① 微信云开发免费档（云函数 + 文档库，HTTPS 轮询，免备案，放弃长连接）；② 学生服务器 ~¥99&#x2F;年 + 域名 ~¥10 + ICP 备案，Nginx 反代 WSS 到 Rust 服务；③ 腾讯云 IoT 官方产品（按激活码付费，无免费试用）；</li>
+<li><strong>无论前端怎么编译，Rust 服务端的 HTTP&#x2F;WS 接口与 MQTT 协议完全不变</strong>，切换平台只影响前端工程，不影响设备与服务。</li>
+</ul>
+<h2 id="13-实施里程碑（每步可独立验证）"><a href="#13-实施里程碑（每步可独立验证）" class="headerlink" title="13. 实施里程碑（每步可独立验证）"></a>13. 实施里程碑（每步可独立验证）</h2><p>核心原则：<strong>任何一步都能独立验证，绝不把所有东西接在一起才第一次通电。</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">flowchart LR</span><br><span class="line">    M1[&quot;M1 本机服务+链路&lt;br/&gt;纯软件&quot;] --&gt; M2[&quot;M2 板内协议&lt;br/&gt;两芯片对话&quot;]</span><br><span class="line">    M2 --&gt; M3[&quot;M3 感知执行&lt;br/&gt;本地闭环&quot;] --&gt; M4[&quot;M4 RFID&lt;br/&gt;盘点借还&quot;]</span><br><span class="line">    M4 --&gt; M5[&quot;M5 整机&lt;br/&gt;联调烤机&quot;] --&gt; M6[&quot;M6 包装&lt;br/&gt;答辩演示&quot;]</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>里程碑</th>
+<th>具体步骤</th>
+<th>成功标准</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M1 本机服务（纯软件，先建立信心）</td>
+<td>① <code>cargo new</code> 起 Rust 工程，rumqttd 监听 1883&#x2F;8080；② MQTTX 连本机自发自收；③ NodeMCU 烧 PubSubClient 例程连笔记本 IP；④ HBuilderX 建 uni-app 工程，H5 模式浏览器收消息（mqtt.js over WS）；⑤ 反向下发指令验证双向</td>
+<td>不碰 STM32，”设备→服务→手机”全链路双向通</td>
+</tr>
+<tr>
+<td>M2 板内协议</td>
+<td>① STM32 写串口行缓冲状态机，USB-TTL + 串口助手模拟 ESP 发 <code>$CMD,fan=70#</code>；② STM32 周期发 <code>$UP</code> 帧由助手确认；③ 拔掉 USB-TTL，真机 NodeMCU 对接</td>
+<td>先模拟后真机，故障能立刻定位是哪一侧</td>
+</tr>
+<tr>
+<td>M3 感知执行</td>
+<td>SHT30→OLED 显示 → MQ-2 采样标定 → PWM 风扇与除湿回差 → 蜂鸣器&#x2F;LED 报警，逐件单独验证</td>
+<td>拔掉 Wi-Fi 仍能独立监测、除湿、报警（硬性验收项）</td>
+</tr>
+<tr>
+<td>M4 RFID</td>
+<td>厂家例程在电脑串口玩熟 Inventory&#x2F;Read&#x2F;Write → 移植 STM32 → 标签绑定 → 服务端库存 diff</td>
+<td>3 轮盘点结果一致，借还判定正确</td>
+</tr>
+<tr>
+<td>M5 整机联调</td>
+<td>WiFiManager 配网、拔路由器测补传、IWDG 看门狗、72 小时通电烤机</td>
+<td>断网期间 ≥200 条缓存恢复后零丢失</td>
+</tr>
+<tr>
+<td>M6 包装</td>
+<td>柜体安装、演示视频、答辩动线排练</td>
+<td>见第 15 节演示脚本</td>
+</tr>
+</tbody></table>
+<h2 id="14-风险清单与免费工具箱"><a href="#14-风险清单与免费工具箱" class="headerlink" title="14. 风险清单与免费工具箱"></a>14. 风险清单与免费工具箱</h2><h3 id="14-1-七大常见坑（按踩中概率排序）"><a href="#14-1-七大常见坑（按踩中概率排序）" class="headerlink" title="14.1 七大常见坑（按踩中概率排序）"></a>14.1 七大常见坑（按踩中概率排序）</h3><table>
+<thead>
+<tr>
+<th>#</th>
+<th>坑</th>
+<th>对策</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>串口不共地&#x2F;电平不一致出乱码</td>
+<td>所有模块统一 3.3V TTL，GND 全部连在一起</td>
+</tr>
+<tr>
+<td>2</td>
+<td>MQ-2 上电即误报</td>
+<td>硬编码 60 s 预热屏蔽，用蚊香实测标定两级阈值</td>
+</tr>
+<tr>
+<td>3</td>
+<td>I²C 地址冲突或接反</td>
+<td>SHT30&#x3D;0x44、OLED&#x3D;0x3C，共线不冲突；SDA&#x2F;SCL 交叉检查</td>
+</tr>
+<tr>
+<td>4</td>
+<td>RFID 密集标签漏读</td>
+<td>交错贴放、3 轮取并集、限功率防邻柜误读</td>
+</tr>
+<tr>
+<td>5</td>
+<td>风扇反电动势击穿 MOS</td>
+<td>必须并联续流二极管，PWM 20 kHz</td>
+</tr>
+<tr>
+<td>6</td>
+<td>手机端连接被拒</td>
+<td>H5 确认手机浏览器与电脑同一热点、IP 正确；小程序形态再勾选”不校验合法域名”</td>
+</tr>
+<tr>
+<td>7</td>
+<td>答辩电脑休眠断服务</td>
+<td>关合盖休眠 &#x2F; <code>caffeinate -d</code>，防火墙放行端口</td>
+</tr>
+</tbody></table>
+<h3 id="14-2-免费工具与开源库"><a href="#14-2-免费工具与开源库" class="headerlink" title="14.2 免费工具与开源库"></a>14.2 免费工具与开源库</h3><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>工具&#x2F;库</th>
+<th>互联网类比</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MQTT 调试</td>
+<td>MQTTX</td>
+<td>Postman</td>
+</tr>
+<tr>
+<td>串口调试</td>
+<td>SSCOM&#x2F;串口助手</td>
+<td>curl 打裸接口</td>
+</tr>
+<tr>
+<td>STM32 开发</td>
+<td>STM32CubeIDE 或 Keil + ST-Link</td>
+<td>IDE + 调试器</td>
+</tr>
+<tr>
+<td>ESP8266 开发</td>
+<td>PlatformIO（VSCode 插件）</td>
+<td>带包管理的 IDE</td>
+</tr>
+<tr>
+<td>手机端开发</td>
+<td>HBuilderX（H5 浏览器调试为主）；微信开发者工具仅在编译小程序时使用</td>
+<td>Chrome DevTools</td>
+</tr>
+<tr>
+<td>ESP 端库</td>
+<td>PubSubClient、ArduinoJson、NTPClient、ESP8266WiFi、WiFiManager(tzapu)</td>
+<td>SDK 全家桶</td>
+</tr>
+<tr>
+<td>Rust 端</td>
+<td>rumqttd、rumqttc、axum、tokio、rusqlite、serde</td>
+<td>后端技术栈</td>
+</tr>
+<tr>
+<td>图表</td>
+<td>uCharts（uni-app 双端通用）</td>
+<td>ECharts</td>
+</tr>
+</tbody></table>
+<h2 id="15-答辩演示动线（10-分钟脚本）"><a href="#15-答辩演示动线（10-分钟脚本）" class="headerlink" title="15. 答辩演示动线（10 分钟脚本）"></a>15. 答辩演示动线（10 分钟脚本）</h2><ol>
+<li>开场：手机开热点，展示三设备同网段，<code>cargo run</code> 启动 Rust 服务（终端日志可见连接）；</li>
+<li>仪表盘实时刷新：对 SHT30 哈气，温湿度曲线上升，湿度越限风扇自动启动，手机同步看到；</li>
+<li>烟雾报警：蚊香靠近 MQ-2，蜂鸣器响、手机页面弹出分级告警、风扇强排；</li>
+<li>远程盘点：手机页面点”立即盘点”，指令下行，12 本书 EPC 全回，抽走一本再盘点，正确标红”缺失”；</li>
+<li>断网补传：现场拔掉热点，设备继续工作并缓存；恢复热点后历史数据按时间戳补齐，曲线无断点；</li>
+<li>收尾：展示 SQLite 文件与四张表、代码量统计、¥225 BOM 表。</li>
+</ol>
+<h2 id="16-备选方案汇编（主线之外，按需查阅）"><a href="#16-备选方案汇编（主线之外，按需查阅）" class="headerlink" title="16. 备选方案汇编（主线之外，按需查阅）"></a>16. 备选方案汇编（主线之外，按需查阅）</h2><p>主线方案已在各章给出，这里只列”什么情况下换什么”，不影响通读。</p>
+<table>
+<thead>
+<tr>
+<th>决策点</th>
+<th>默认选择</th>
+<th>备选与切换条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MCU 架构</td>
+<td>C8T6 + ESP8266 双芯片</td>
+<td>单 RCT6 跑全部（仅当老师明确要求单芯片，成本 +¥10、难度上升）</td>
+</tr>
+<tr>
+<td>Wi-Fi 模组形态</td>
+<td>NodeMCU 开发板</td>
+<td>量产换 ESP-12F 模组；本毕设开发板即可</td>
+</tr>
+<tr>
+<td>联网方式</td>
+<td>Wi-Fi</td>
+<td>4G（无 Wi-Fi 场地才买，论文可写”接口预留”）</td>
+</tr>
+<tr>
+<td>消息服务</td>
+<td>本机 Rust + rumqttd</td>
+<td>公网 EMQX Serverless（需外网演示时）；自建云服务器（需上架小程序时）</td>
+</tr>
+<tr>
+<td>配网</td>
+<td>WiFiManager SoftAP</td>
+<td>串口指令配网（兜底）；AirKiss 已弃用不选</td>
+</tr>
+<tr>
+<td>STM32 开发方式</td>
+<td>裸机 while(1)</td>
+<td>FreeRTOS（任务数超过 5 个再考虑，非必需）</td>
+</tr>
+<tr>
+<td>STM32 IDE</td>
+<td>CubeIDE（免费）</td>
+<td>Keil（实验室统一要求时）</td>
+</tr>
+<tr>
+<td>ESP 框架</td>
+<td>Arduino on PlatformIO</td>
+<td>ESP-IDF&#x2F;ESP-Home（本项目不需要）</td>
+</tr>
+<tr>
+<td>手机端实时通道</td>
+<td>uni-app H5 直连本机 WS</td>
+<td>云函数轮询（小程序要上架且无备案服务器时）</td>
+</tr>
+<tr>
+<td>存储</td>
+<td>本机 SQLite</td>
+<td>微信云开发文档库（上架路线）；MySQL（上服务器后）</td>
+</tr>
+<tr>
+<td>固件升级</td>
+<td>有线重烧</td>
+<td>OTA（不作为毕设必需项，论文提及即可）</td>
+</tr>
+</tbody></table>
+<h2 id="17-对早期基线文档的勘误"><a href="#17-对早期基线文档的勘误" class="headerlink" title="17. 对早期基线文档的勘误"></a>17. 对早期基线文档的勘误</h2><p>原《02 可行性分析与实施方案》中两处结论已失效，本整合版已更正：</p>
+<ol>
+<li>“腾讯云物联网平台有免费额度”——错误。腾讯云自 2024-06-20 起新用户须购买设备激活码&#x2F;5 年期接入服务，无免费试用（官方公告：cloud.tencent.com&#x2F;document&#x2F;product&#x2F;1081&#x2F;107530）；</li>
+<li>原《01》提及 AirKiss 配网——微信已停止维护 AirKiss，本方案改用 WiFiManager SoftAP；</li>
+<li>原方案”STM32 直连 AT 模组上云”改为双芯片解耦 + 本机 Rust 服务，成本更低、开发更简单。</li>
+</ol>
+<hr>
+<h2 id="18-硬件采购图鉴（实物对照，按下单顺序）"><a href="#18-硬件采购图鉴（实物对照，按下单顺序）" class="headerlink" title="18. 硬件采购图鉴（实物对照，按下单顺序）"></a>18. 硬件采购图鉴（实物对照，按下单顺序）</h2><p>本章配合第 9 章 BOM 使用，解决三个问题：① 每个器件长什么样、淘宝搜什么词、怎么挑；② 线怎么接（见第 19 章）；③ 控制逻辑怎么跑（见第 20 章）。</p>
+<blockquote>
+<p>说明：本文原稿的实物图片未随文发布，请按各小节的“认准外观”文字描述核对器件。</p>
+</blockquote>
+<h3 id="18-1-STM32F103C8T6-最小系统板（¥13，整个系统的大脑）"><a href="#18-1-STM32F103C8T6-最小系统板（¥13，整个系统的大脑）" class="headerlink" title="18.1 STM32F103C8T6 最小系统板（¥13，整个系统的大脑）"></a>18.1 STM32F103C8T6 最小系统板（¥13，整个系统的大脑）</h3><ul>
+<li>淘宝搜索：<a target="_blank" rel="noopener" href="https://s.taobao.com/search?q=STM32F103C8T6%20%E6%9C%80%E5%B0%8F%E7%B3%BB%E7%BB%9F%E6%9D%BF"><code>STM32F103C8T6 最小系统板</code></a></li>
+<li><strong>认准外观</strong>：蓝色小板，中央一颗黑色长方形芯片（印着 <code>STM32F103C8T6</code>），两侧各一排排针，板上有一个微型 USB 口、一颗 8MHz 银色晶振、一个复位按键；</li>
+<li>选购参数：选”焊好排针”版本（新手别买裸板）；主频 72MHz、Flash 64KB、RAM 20KB；</li>
+<li>它干什么：跑你的 C 代码，读传感器、做阈值判断、控制风扇和报警，没有操作系统，就是一个 <code>while(1)</code> 死循环。</li>
+</ul>
+<h3 id="18-2-NodeMCU-V3-ESP8266-开发板（¥12，系统的网卡）"><a href="#18-2-NodeMCU-V3-ESP8266-开发板（¥12，系统的网卡）" class="headerlink" title="18.2 NodeMCU V3 &#x2F; ESP8266 开发板（¥12，系统的网卡）"></a>18.2 NodeMCU V3 &#x2F; ESP8266 开发板（¥12，系统的网卡）</h3><ul>
+<li>淘宝搜索：<a target="_blank" rel="noopener" href="https://s.taobao.com/search?q=NodeMCU%20V3%20ESP8266%20CH340"><code>NodeMCU V3 ESP8266 CH340</code></a></li>
+<li><strong>认准外观</strong>：比 STM32 板略宽，中央是金属屏蔽罩（盖住 ESP-12F 模组，罩上有菱形花纹），板边一个 Micro-USB 口，两排排针旁印着 <code>D0 D1 ... D8</code>、<code>TX RX</code>；</li>
+<li>选购参数：<strong>必须选 CH340 驱动版本</strong>（免装驱动或驱动好装），不要选 CP2102 的旧版；</li>
+<li>它干什么：连 Wi-Fi、跑 MQTT 客户端、做 JSON 序列化，和 STM32 之间用串口对话。</li>
+</ul>
+<h3 id="18-3-UHF-RFID-串口读写模块（¥105，唯一大件）"><a href="#18-3-UHF-RFID-串口读写模块（¥105，唯一大件）" class="headerlink" title="18.3 UHF RFID 串口读写模块（¥105，唯一大件）"></a>18.3 UHF RFID 串口读写模块（¥105，唯一大件）</h3><ul>
+<li>淘宝搜索：<a target="_blank" rel="noopener" href="https://s.taobao.com/search?q=UHF%20RFID%20%E8%AF%BB%E5%86%99%E6%A8%A1%E5%9D%97%20%E4%B8%B2%E5%8F%A3%20%E9%99%B6%E7%93%B7%E5%A4%A9%E7%BA%BF"><code>UHF RFID 读写模块 串口 陶瓷天线</code></a></li>
+<li><strong>认准外观</strong>：一块金属屏蔽盒 + 一块方形陶瓷天线（灰白色薄片），引出 4~5 根线标注 <code>VCC GND TXD RXD</code>；</li>
+<li>选购参数：频段 902~928MHz（国标）、支持 EPC C1G2 协议、TTL 串口 3.3V&#x2F;5V 兼容、<strong>商品页必须提供通信协议手册</strong>（盘点&#x2F;读&#x2F;写指令格式全靠它，没有手册的不要买）；</li>
+<li>避坑：别买成 13.56MHz 的 RC522（¥5 的小卡片模块，只能一本一本贴着读，做不了柜内批量盘点）。</li>
+</ul>
+<h3 id="18-4-UHF-无源不干胶标签（¥0-5-枚，先买-30-50-枚）"><a href="#18-4-UHF-无源不干胶标签（¥0-5-枚，先买-30-50-枚）" class="headerlink" title="18.4 UHF 无源不干胶标签（¥0.5&#x2F;枚，先买 30~50 枚）"></a>18.4 UHF 无源不干胶标签（¥0.5&#x2F;枚，先买 30~50 枚）</h3><ul>
+<li>淘宝搜索：<a target="_blank" rel="noopener" href="https://s.taobao.com/search?q=UHF%20%E7%94%B5%E5%AD%90%E6%A0%87%E7%AD%BE%20%E4%B8%8D%E5%B9%B2%E8%83%B6%20915M"><code>UHF 电子标签 不干胶 915M Inlay</code></a></li>
+<li><strong>认准外观</strong>：白色纸质&#x2F; PET 不干胶小标签，大小约 5×3cm 或更小，中间嵌着一条银色铝蚀刻天线（像一条小蛇）和一颗米粒大的芯片；</li>
+<li>它没有电池：靠读写器发出的无线电波临时供电，把自己的 EPC 编码反射回去。</li>
+</ul>
+<h3 id="18-5-SHT30-温湿度模块（¥7）"><a href="#18-5-SHT30-温湿度模块（¥7）" class="headerlink" title="18.5 SHT30 温湿度模块（¥7）"></a>18.5 SHT30 温湿度模块（¥7）</h3><ul>
+<li>淘宝搜索：<a target="_blank" rel="noopener" href="https://s.taobao.com/search?q=SHT30%20%E6%B8%A9%E6%B9%BF%E5%BA%A6%E6%A8%A1%E5%9D%97%20I2C"><code>SHT30 温湿度模块 I2C</code></a></li>
+<li><strong>认准外观</strong>：小方块板（约 1×2cm），中央一颗银色金属封装方块（上面有个小黑点是感湿孔），4 个针脚印着 <code>VCC GND SCL SDA</code>；</li>
+<li>选购参数：I²C 接口、地址 0x44、宽电压 3.3~5V；</li>
+<li>对比：不要买成蓝色电位器的 DHT11（精度差、单总线，本项目指定 SHT30）。</li>
+</ul>
+<h3 id="18-6-MQ-2-烟雾传感器模块（¥5）"><a href="#18-6-MQ-2-烟雾传感器模块（¥5）" class="headerlink" title="18.6 MQ-2 烟雾传感器模块（¥5）"></a>18.6 MQ-2 烟雾传感器模块（¥5）</h3><ul>
+<li>淘宝搜索：<a target="_blank" rel="noopener" href="https://s.taobao.com/search?q=MQ-2%20%E7%83%9F%E9%9B%BE%E4%BC%A0%E6%84%9F%E5%99%A8%E6%A8%A1%E5%9D%97"><code>MQ-2 烟雾传感器模块</code></a></li>
+<li><strong>认准外观</strong>：白色圆形金属网罩（里面是加热丝和传感体，像个小笼子），下面蓝色电路板带一颗蓝色电位器（调阈值用），引出 4 针 <code>VCC GND DO AO</code>；</li>
+<li>关键：<strong>只接 AO（模拟输出）到 STM32 的 ADC 引脚</strong>，DO 是板载比较器的数字开关，本项目不用；</li>
+<li>注意：模块内部加热丝耗电约 150mA，用独立 5V 供电，别从 NodeMCU 的 USB 口取电。</li>
+</ul>
+<h3 id="18-7-0-96-寸-OLED-显示屏（¥8）"><a href="#18-7-0-96-寸-OLED-显示屏（¥8）" class="headerlink" title="18.7 0.96 寸 OLED 显示屏（¥8）"></a>18.7 0.96 寸 OLED 显示屏（¥8）</h3><ul>
+<li>淘宝搜索：<a target="_blank" rel="noopener" href="https://s.taobao.com/search?q=0.96%E5%AF%B8%20OLED%20I2C%204%E9%92%88%2012864"><code>0.96寸 OLED I2C 4针 12864</code></a></li>
+<li><strong>认准外观</strong>：黑色小屏幕，背面一小块电路板，<strong>4 针版本</strong>印 <code>GND VCC SCL SDA</code>（别买 7 针 SPI 版）；</li>
+<li>I²C 地址 0x3C，和 SHT30（0x44）挂同一条总线不冲突。</li>
+</ul>
+<h3 id="18-8-风扇-MOS-管驱动（¥12-一套）"><a href="#18-8-风扇-MOS-管驱动（¥12-一套）" class="headerlink" title="18.8 风扇 + MOS 管驱动（¥12 一套）"></a>18.8 风扇 + MOS 管驱动（¥12 一套）</h3><ul>
+<li>淘宝搜索：<a target="_blank" rel="noopener" href="https://s.taobao.com/search?q=MOS%E7%AE%A1%E9%A9%B1%E5%8A%A8%E6%A8%A1%E5%9D%97%20%E9%A3%8E%E6%89%87%20%E7%BB%AD%E6%B5%81%E4%BA%8C%E6%9E%81%E7%AE%A1"><code>5V 风扇 MOS管驱动模块 续流二极管</code></a></li>
+<li><strong>认准外观</strong>：MOS 模块是一小块板，上面一颗三脚黑色 MOS 管（印 IR 系列字样）、一颗蓝色接线端子、板上并接一颗二极管；</li>
+<li>为什么不能 GPIO 直推：风扇是电机，启动电流是额定的 2~3 倍且停转时产生反向高压，会直接烧掉 STM32 引脚；MOS 管当电子开关、续流二极管泄放反电动势。</li>
+</ul>
+<h3 id="18-9-蜂鸣器-LED-按键（¥15-一批）"><a href="#18-9-蜂鸣器-LED-按键（¥15-一批）" class="headerlink" title="18.9 蜂鸣器 &#x2F; LED &#x2F; 按键（¥15 一批）"></a>18.9 蜂鸣器 &#x2F; LED &#x2F; 按键（¥15 一批）</h3><ul>
+<li>淘宝搜索：<a target="_blank" rel="noopener" href="https://s.taobao.com/search?q=%E6%9C%89%E6%BA%90%E8%9C%82%E9%B8%A3%E5%99%A8%E6%A8%A1%E5%9D%97%20LED%E6%A8%A1%E5%9D%97%20%E6%8C%89%E9%94%AE%E6%A8%A1%E5%9D%97"><code>有源蜂鸣器模块 LED 模块 按键模块</code></a></li>
+<li>认准”<strong>有源</strong>“蜂鸣器（给电就响，模块板自带振荡电路），无源蜂鸣器需要 PWM 驱动，本项目不选。</li>
+</ul>
+<h3 id="18-10-电源（¥8，优先用闲置件）"><a href="#18-10-电源（¥8，优先用闲置件）" class="headerlink" title="18.10 电源（¥8，优先用闲置件）"></a>18.10 电源（¥8，优先用闲置件）</h3><ul>
+<li>淘宝搜索：<a target="_blank" rel="noopener" href="https://s.taobao.com/search?q=Mini360%20%E9%99%8D%E5%8E%8B%E6%A8%A1%E5%9D%97%2012V%E9%80%82%E9%85%8D%E5%99%A8"><code>Mini360 DC-DC 降压模块 12V电源适配器</code></a></li>
+<li>结构：12V 适配器 → Mini360 调到 5V（给风扇、MQ-2）→ 板载 3.3V LDO（STM32&#x2F;NodeMCU&#x2F;传感器全是 3.3V 逻辑）；</li>
+<li>Mini360 是一块带银色线圈和蓝色电位器的小板，用螺丝刀调电位器、万用表量输出到 5.0V 再接负载。</li>
+</ul>
+<hr>
+<h2 id="19-接线图解（先看总图，再按表逐根接）"><a href="#19-接线图解（先看总图，再按表逐根接）" class="headerlink" title="19. 接线图解（先看总图，再按表逐根接）"></a>19. 接线图解（先看总图，再按表逐根接）</h2><h3 id="19-1-全景接线图"><a href="#19-1-全景接线图" class="headerlink" title="19.1 全景接线图"></a>19.1 全景接线图</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><span class="line">flowchart TB</span><br><span class="line">    subgraph PWR[&quot;供电链（见 19.5）&quot;]</span><br><span class="line">        ADP[&quot;12V 适配器&quot;] --&gt; MINI[&quot;Mini360 降压&lt;br/&gt;调到 5.0V&quot;]</span><br><span class="line">        MINI --&gt; RAIL5V[&quot;5V 母线&quot;]</span><br><span class="line">        RAIL5V --&gt; LDO[&quot;3.3V LDO&lt;br/&gt;（STM32 板载/NodeMCU 板载）&quot;]</span><br><span class="line">        LDO --&gt; RAIL33[&quot;3.3V 母线&quot;]</span><br><span class="line">    end</span><br><span class="line"></span><br><span class="line">    subgraph MCU[&quot;STM32F103C8T6&quot;]</span><br><span class="line">        PIN_I2C[&quot;PB6=SCL / PB7=SDA&quot;]</span><br><span class="line">        PIN_ADC[&quot;PA0=ADC&quot;]</span><br><span class="line">        PIN_U1[&quot;PA9=TX / PA10=RX（接 ESP8266）&quot;]</span><br><span class="line">        PIN_U2[&quot;PA2=TX / PA3=RX（接 RFID）&quot;]</span><br><span class="line">        PIN_PWM[&quot;PA6=PWM&quot;]</span><br><span class="line">        PIN_IO[&quot;PB0 蜂鸣器 / PB1 LED / PB12 按键&quot;]</span><br><span class="line">    end</span><br><span class="line"></span><br><span class="line">    RAIL33 --&gt; SHT[&quot;SHT30&quot;]</span><br><span class="line">    RAIL33 --&gt; OLED[&quot;OLED 屏&quot;]</span><br><span class="line">    PIN_I2C ---|&quot;I²C 总线（SCL/SDA 并联）&quot;| SHT</span><br><span class="line">    PIN_I2C --- OLED</span><br><span class="line"></span><br><span class="line">    RAIL5V --&gt; MQ[&quot;MQ-2（加热丝要 5V）&quot;]</span><br><span class="line">    MQ --&gt;|&quot;AO 模拟线&quot;| PIN_ADC</span><br><span class="line"></span><br><span class="line">    RAIL33 --&gt; ESP[&quot;NodeMCU ESP8266&quot;]</span><br><span class="line">    PIN_U1 &lt;--&gt;|&quot;TX↔RX 交叉、共 GND&quot;| ESP</span><br><span class="line"></span><br><span class="line">    RAIL5V --&gt; RFID[&quot;UHF RFID 模块&quot;]</span><br><span class="line">    RFID &lt;--&gt;|&quot;TX↔RX 交叉、共 GND&quot;| PIN_U2</span><br><span class="line"></span><br><span class="line">    PIN_PWM --&gt; MOS[&quot;MOS 管模块&quot;]</span><br><span class="line">    RAIL5V --&gt; MOS --&gt; FAN[&quot;5V 风扇&quot;]</span><br><span class="line"></span><br><span class="line">    PIN_IO --&gt; BUZ[&quot;蜂鸣器 / LED / 按键&quot;]</span><br></pre></td></tr></table></figure>
+
+<h3 id="19-2-最重要的三条铁律（接之前先背下来）"><a href="#19-2-最重要的三条铁律（接之前先背下来）" class="headerlink" title="19.2 最重要的三条铁律（接之前先背下来）"></a>19.2 最重要的三条铁律（接之前先背下来）</h3><ol>
+<li><strong>所有 GND 必须全部连在一起</strong>（STM32、ESP8266、RFID、传感器、电源共地）。不共地 &#x3D; 双方电压基准不同 &#x3D; 串口乱码、I²C 无应答，新手第一大坑；</li>
+<li><strong>TX 接 RX、RX 接 TX，交叉接</strong>，同名引脚直连是错的；</li>
+<li><strong>3.3V 的引脚绝不接 5V 信号</strong>。STM32 和 ESP8266 的 IO 都是 3.3V 耐压；MQ-2、风扇用 5V 供电，但 MQ-2 的 AO 信号电压最高约 5V，接 ADC 前先看 19.4 节的分压处理。</li>
+</ol>
+<h3 id="19-3-I²C-设备接线（SHT30-OLED-挂同一条总线）"><a href="#19-3-I²C-设备接线（SHT30-OLED-挂同一条总线）" class="headerlink" title="19.3 I²C 设备接线（SHT30 + OLED 挂同一条总线）"></a>19.3 I²C 设备接线（SHT30 + OLED 挂同一条总线）</h3><table>
+<thead>
+<tr>
+<th>STM32 引脚</th>
+<th>SHT30</th>
+<th>OLED</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3.3V</td>
+<td>VCC</td>
+<td>VCC</td>
+<td>两个模块都用 3.3V</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>GND</td>
+<td>GND</td>
+<td>共地</td>
+</tr>
+<tr>
+<td>PB6</td>
+<td>SCL</td>
+<td>SCL</td>
+<td>时钟线，两个模块 SCL 并在一起</td>
+</tr>
+<tr>
+<td>PB7</td>
+<td>SDA</td>
+<td>SDA</td>
+<td>数据线，两个模块 SDA 并在一起</td>
+</tr>
+</tbody></table>
+<ul>
+<li>一条总线并联两个设备，靠地址区分：SHT30 &#x3D; <code>0x44</code>，OLED &#x3D; <code>0x3C</code>，<strong>地址不同，不冲突</strong>；</li>
+<li>C8T6 最小系统板的 PB6&#x2F;PB7 通常已板载上拉电阻，若通信不稳定，在 SCL、SDA 上各加一个 4.7kΩ 上拉电阻到 3.3V；</li>
+<li>接完先跑 I²C 地址扫描例程，能扫到 <code>0x44</code> 和 <code>0x3C</code> 两个地址再往下做。</li>
+</ul>
+<h3 id="19-4-两路串口接线（ESP8266-和-RFID-各占一路）与-MQ-2-分压"><a href="#19-4-两路串口接线（ESP8266-和-RFID-各占一路）与-MQ-2-分压" class="headerlink" title="19.4 两路串口接线（ESP8266 和 RFID 各占一路）与 MQ-2 分压"></a>19.4 两路串口接线（ESP8266 和 RFID 各占一路）与 MQ-2 分压</h3><p>STM32F103 有 3 个硬件串口，本项目用两个：</p>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>STM32 引脚</th>
+<th>对端引脚</th>
+<th>接线方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>USART1 ↔ ESP8266（115200）</td>
+<td>PA9(TX) &#x2F; PA10(RX)</td>
+<td>ESP 的 RX &#x2F; TX</td>
+<td>PA9→ESP-RX，PA10→ESP-TX，GND 相连</td>
+</tr>
+<tr>
+<td>USART2 ↔ RFID（按模块手册，常见 115200&#x2F;9600）</td>
+<td>PA2(TX) &#x2F; PA3(RX)</td>
+<td>模块 RXD &#x2F; TXD</td>
+<td>PA2→模块-RXD，PA3→模块-TXD，GND 相连</td>
+</tr>
+</tbody></table>
+<p>注意点：</p>
+<ul>
+<li><strong>不要用 USART1 的 USB 口同时调试</strong>：C8T6 的 PA9&#x2F;PA10 默认连板载 USB-TTL 芯片，接了 ESP8266 后打印日志改用 USART2 或 SWO 调试口，避免抢线；</li>
+<li>RFID 模块若标注 5V 供电，供电脚接 5V，但它的 TXD 是 TTL 电平（手册确认 3.3V&#x2F;5V 兼容），绝大多数模块可直连 STM32 的 PA3；若手册注明 TXD 输出 5V，串一个 1kΩ 电阻限流再进 PA3；</li>
+<li>MQ-2 的 AO 同理：AO 电压范围 0~5V，而 STM32 ADC 输入上限 3.3V。用两个电阻分压：AO → 10kΩ → PA0 → 20kΩ → GND，PA0 上得到的电压 &#x3D; AO × 20&#x2F;(10+20) ≈ AO×0.67，5V 被压到 3.3V 以内。<strong>不想算就买模块时选带”3.3V 适配”字样的，或直接用 3.3V 给 MQ-2 供电（AO 上限随之降到 3.3V，可直连，但加热丝功率略降，需重新标定）。</strong></li>
+</ul>
+<h3 id="19-5-供电链接线（12V-→-5V-→-3-3V）"><a href="#19-5-供电链接线（12V-→-5V-→-3-3V）" class="headerlink" title="19.5 供电链接线（12V → 5V → 3.3V）"></a>19.5 供电链接线（12V → 5V → 3.3V）</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">flowchart LR</span><br><span class="line">    ADP[&quot;12V 适配器&lt;br/&gt;（插头剪线或接 DC 座）&quot;] --&gt;|&quot;12V+ / GND&quot;| MINI[&quot;Mini360 降压模块&lt;br/&gt;IN+ IN-&quot;]</span><br><span class="line">    MINI --&gt;|&quot;先空载调电位器&lt;br/&gt;万用表量到 5.0V&quot;| BUS5V[&quot;5V 母线（建议接一块面包板电源轨）&quot;]</span><br><span class="line">    BUS5V --&gt; FANP[&quot;风扇（经 MOS 模块）&quot;]</span><br><span class="line">    BUS5V --&gt; MQP[&quot;MQ-2 加热丝&quot;]</span><br><span class="line">    BUS5V --&gt; RFIDP[&quot;RFID 模块（若 5V 版）&quot;]</span><br><span class="line">    BUS5V --&gt; NMC[&quot;NodeMCU 的 VIN/5V 脚&lt;br/&gt;（板载 LDO 降 3.3V）&quot;]</span><br><span class="line">    BUS5V --&gt; STMP[&quot;STM32 板的 5V 脚&lt;br/&gt;（板载 AMS1117 降 3.3V）&quot;]</span><br><span class="line">    STMP --&gt; R33[&quot;3.3V：SHT30 / OLED / 蜂鸣器 / LED 信号侧&quot;]</span><br></pre></td></tr></table></figure>
+
+<p>接线与上电顺序：</p>
+<ol>
+<li>Mini360 <strong>先不接任何负载</strong>，通电后用螺丝刀慢慢调蓝色电位器，万用表直流电压档量输出端，调到 <strong>5.0V ± 0.1V</strong> 再断电；</li>
+<li>5V 母线接到面包板一条电源轨，所有 5V 设备的正极都从这条轨取电，GND 走另一条轨并与每个设备的 GND 连通；</li>
+<li>STM32 板和 NodeMCU 板各自板载 3.3V LDO，3.3V 小模块（SHT30、OLED）优先从 STM32 板的 3.3V 排针取电；</li>
+<li><strong>MQ-2 绝不从电脑 USB 口取电</strong>：加热丝约 150mA，叠加风扇启动电流会把 USB 口拉到欠压复位；</li>
+<li>总电流粗算：MQ-2 0.15A + 风扇 0.1~0.2A + 两块开发板及传感器约 0.2A，12V&#x2F;1A 适配器（12W）足够。</li>
+</ol>
+<h3 id="19-6-风扇-MOS-驱动与声光按键接线"><a href="#19-6-风扇-MOS-驱动与声光按键接线" class="headerlink" title="19.6 风扇 MOS 驱动与声光按键接线"></a>19.6 风扇 MOS 驱动与声光按键接线</h3><table>
+<thead>
+<tr>
+<th>STM32 引脚</th>
+<th>模块&#x2F;器件</th>
+<th>接线要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PA6（TIM3_CH1，PWM）</td>
+<td>MOS 模块信号脚 IN</td>
+<td>信号线 + GND 共地；MOS 模块 5V 端接 5V 母线，输出端接风扇</td>
+</tr>
+<tr>
+<td>PB0（GPIO 输出）</td>
+<td>有源蜂鸣器 I&#x2F;O</td>
+<td>模块 VCC 接 3.3V、GND 共地；给高电平就响</td>
+</tr>
+<tr>
+<td>PB1（GPIO 输出）</td>
+<td>LED 模块 I&#x2F;O</td>
+<td>同上，高电平点亮</td>
+</tr>
+<tr>
+<td>PB12（GPIO 输入，上拉）</td>
+<td>按键模块 OUT</td>
+<td>按键另一端接 GND，固件配置内部上拉，按下读到低电平</td>
+</tr>
+</tbody></table>
+<ul>
+<li>风扇两端<strong>必须反向并联续流二极管</strong>（MOS 模块板上通常已自带，买前确认）：电机停转瞬间产生反向高压，没二极管会击穿 MOS 管甚至倒灌 STM32；</li>
+<li>PWM 频率定 <strong>20kHz</strong>：高于人耳可听上限，风扇调速不会有刺耳啸叫；占空比 0<del>100% 对应停转</del>全速；</li>
+<li>蜂鸣器买”有源”模块（板载振荡电路，给电就响），不要买无源的（需要自己输出 PWM 方波驱动）。</li>
+</ul>
+<h3 id="19-7-一张表查全部引脚（接线时打印出来对着插）"><a href="#19-7-一张表查全部引脚（接线时打印出来对着插）" class="headerlink" title="19.7 一张表查全部引脚（接线时打印出来对着插）"></a>19.7 一张表查全部引脚（接线时打印出来对着插）</h3><table>
+<thead>
+<tr>
+<th>STM32 引脚</th>
+<th>功能</th>
+<th>接到哪</th>
+<th>电压域</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PB6</td>
+<td>I²C1_SCL</td>
+<td>SHT30-SCL 与 OLED-SCL 并联</td>
+<td>3.3V</td>
+</tr>
+<tr>
+<td>PB7</td>
+<td>I²C1_SDA</td>
+<td>SHT30-SDA 与 OLED-SDA 并联</td>
+<td>3.3V</td>
+</tr>
+<tr>
+<td>PA0</td>
+<td>ADC1_IN0</td>
+<td>MQ-2-AO（经分压，见 19.4）</td>
+<td>模拟 ≤3.3V</td>
+</tr>
+<tr>
+<td>PA9 &#x2F; PA10</td>
+<td>USART1 TX&#x2F;RX</td>
+<td>NodeMCU RX &#x2F; TX</td>
+<td>3.3V TTL</td>
+</tr>
+<tr>
+<td>PA2 &#x2F; PA3</td>
+<td>USART2 TX&#x2F;RX</td>
+<td>RFID 模块 RXD &#x2F; TXD</td>
+<td>3.3V TTL</td>
+</tr>
+<tr>
+<td>PA6</td>
+<td>TIM3_CH1 PWM</td>
+<td>MOS 模块 IN → 风扇</td>
+<td>3.3V</td>
+</tr>
+<tr>
+<td>PB0</td>
+<td>GPIO 输出</td>
+<td>有源蜂鸣器</td>
+<td>3.3V</td>
+</tr>
+<tr>
+<td>PB1</td>
+<td>GPIO 输出</td>
+<td>LED 模块</td>
+<td>3.3V</td>
+</tr>
+<tr>
+<td>PB12</td>
+<td>GPIO 输入</td>
+<td>按键（按下接地）</td>
+<td>3.3V</td>
+</tr>
+<tr>
+<td>3.3V &#x2F; GND</td>
+<td>电源</td>
+<td>SHT30、OLED、蜂鸣器、LED</td>
+<td>3.3V</td>
+</tr>
+<tr>
+<td>5V &#x2F; GND</td>
+<td>电源</td>
+<td>MQ-2、风扇 MOS、RFID（5V 版）</td>
+<td>5V</td>
+</tr>
+</tbody></table>
+<p>接线验收顺序（不要一次性全接完通电）：</p>
+<ol>
+<li>只接电源轨，万用表量 5V 和 3.3V 电压正确；</li>
+<li>接 STM32 + ST-Link，烧录点灯例程，确认板子活着；</li>
+<li>接 I²C 两件套，跑地址扫描，看到 0x44 + 0x3C；</li>
+<li>接 USART1 + NodeMCU，跑串口收发（对应 M2 里程碑）；</li>
+<li>最后接 MQ-2、MOS 风扇、蜂鸣器 LED，逐件验证（对应 M3）。</li>
+</ol>
+<hr>
+<h2 id="20-控制逻辑流程图（固件是怎么”思考”的）"><a href="#20-控制逻辑流程图（固件是怎么”思考”的）" class="headerlink" title="20. 控制逻辑流程图（固件是怎么”思考”的）"></a>20. 控制逻辑流程图（固件是怎么”思考”的）</h2><p>STM32 没有操作系统，固件本质就是 <code>main()</code> 里一个 <code>while(1)</code> 死循环，靠”时间片标志位”决定什么时候干什么事。下面把每个功能拆成流程图。</p>
+<h3 id="20-1-上电启动流程"><a href="#20-1-上电启动流程" class="headerlink" title="20.1 上电启动流程"></a>20.1 上电启动流程</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">flowchart TD</span><br><span class="line">    A[上电/复位] --&gt; B[初始化时钟 72MHz、GPIO、I2C、ADC、两路 USART、定时器 PWM、IWDG 看门狗]</span><br><span class="line">    B --&gt; C[从内部 Flash 读配置&lt;br/&gt;阈值/风扇档位/缓存索引]</span><br><span class="line">    C --&gt; D[OLED 显示开机画面&lt;br/&gt;启动 60s 预热倒计时]</span><br><span class="line">    D --&gt; E&#123;预热 60s 到?&#125;</span><br><span class="line">    E -- 否 --&gt; E1[MQ-2 输出屏蔽&lt;br/&gt;只采集不上报报警] --&gt; E</span><br><span class="line">    E -- 是 --&gt; F[进入 while 1 主循环]</span><br></pre></td></tr></table></figure>
+
+<p>为什么要预热：MQ-2 内部是加热式半导体传感器，通电后传感体需要约 60 秒才能稳定，这段时间读数是乱的，固件硬编码屏蔽报警输出，否则一上电就误报。</p>
+<h3 id="20-2-主循环时间片调度（一个-while-1-怎么同时干五件事）"><a href="#20-2-主循环时间片调度（一个-while-1-怎么同时干五件事）" class="headerlink" title="20.2 主循环时间片调度（一个 while(1) 怎么同时干五件事）"></a>20.2 主循环时间片调度（一个 while(1) 怎么同时干五件事）</h3><p>不用操作系统，用 SysTick 毫秒计时，每个动作判断”距上次执行是否够时间”：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">flowchart TD</span><br><span class="line">    S[while1 循环入口] --&gt; T1&#123;距上次采集&lt;br/&gt;满 30s?&#125;</span><br><span class="line">    T1 -- 是 --&gt; P1[I2C 读 SHT30 温湿度&lt;br/&gt;CRC 校验失败则重读]</span><br><span class="line">    P1 --&gt; P2[ADC 读 MQ-2 连续 10 次取均值]</span><br><span class="line">    P2 --&gt; P3[跑除湿逻辑 20.3 节&lt;br/&gt;跑烟雾报警逻辑 20.4 节]</span><br><span class="line">    P3 --&gt; P4[组 $UP 文本帧发 ESP8266&lt;br/&gt;等 ACK，超时入 Flash 缓存]</span><br><span class="line">    P4 --&gt; P5[刷新 OLED 显示]</span><br><span class="line">    T1 -- 否 --&gt; T2</span><br><span class="line">    P5 --&gt; T2&#123;串口1 收到&lt;br/&gt;完整帧?&#125;</span><br><span class="line">    T2 -- 是 --&gt; P6[解析 $CMD 指令&lt;br/&gt;盘点/风扇/阈值] --&gt; P7[执行并回 $ACK]</span><br><span class="line">    T2 -- 否 --&gt; T3</span><br><span class="line">    P7 --&gt; T3&#123;串口2 RFID&lt;br/&gt;有数据?&#125;</span><br><span class="line">    T3 -- 是 --&gt; P8[喂给盘点状态机 20.5 节]</span><br><span class="line">    T3 -- 否 --&gt; T4</span><br><span class="line">    P8 --&gt; T4[喂看门狗 IWDG&lt;br/&gt;约 5s 一次] --&gt; S</span><br></pre></td></tr></table></figure>
+
+<p>要点：所有动作都是”查时间标志 → 执行 → 返回”，没有任何一个函数阻塞等待，保证一轮循环在毫秒级跑完，看门狗不会因为卡死而复位整机。</p>
+<h3 id="20-3-除湿风扇：分档-回差（迟滞）状态机"><a href="#20-3-除湿风扇：分档-回差（迟滞）状态机" class="headerlink" title="20.3 除湿风扇：分档 + 回差（迟滞）状态机"></a>20.3 除湿风扇：分档 + 回差（迟滞）状态机</h3><p>纯 if-else 的三档状态机。<strong>回差</strong>是关键：如果只用一个阈值，湿度在阈值附近抖动时风扇会频繁启停，所以”启动阈值”和”停止阈值”之间留一段缓冲带。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">stateDiagram-v2</span><br><span class="line">    [*] --&gt; 停转</span><br><span class="line">    停转 --&gt; 低档: 湿度 ≥ 70%</span><br><span class="line">    低档 --&gt; 停转: 湿度 ≤ 65%（回差 5%）</span><br><span class="line">    低档 --&gt; 高档: 湿度 ≥ 80%</span><br><span class="line">    高档 --&gt; 低档: 湿度 ≤ 75%（回差 5%）</span><br><span class="line">    停转 --&gt; 高档: 湿度 ≥ 85%（越级直启）</span><br></pre></td></tr></table></figure>
+
+<p>对应 PWM 占空比示例（可在手机端改阈值）：停转 &#x3D; 0%，低档 &#x3D; 40%，高档 &#x3D; 80%。每次档位切换都发一条 <code>$EVT,type=fan,...</code> 事件帧，手机端能看到启停原因。</p>
+<h3 id="20-4-烟雾三级报警（预热屏蔽-持续时长去抖）"><a href="#20-4-烟雾三级报警（预热屏蔽-持续时长去抖）" class="headerlink" title="20.4 烟雾三级报警（预热屏蔽 + 持续时长去抖）"></a>20.4 烟雾三级报警（预热屏蔽 + 持续时长去抖）</h3><p>MQ-2 个体差异大，阈值不套公式，用蚊香在<strong>自己的柜体里实测标定</strong>两级 ADC 阈值。去抖逻辑：单次超阈值不报警，必须连续 N 秒超标才触发，避免炒菜油烟飘一下就响。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">flowchart TD</span><br><span class="line">    A[ADC 采样得到 smk] --&gt; B&#123;预热已过?&#125;</span><br><span class="line">    B -- 否 --&gt; Z[丢弃，不判断]</span><br><span class="line">    B -- 是 --&gt; C&#123;smk ≥ 二级阈值?&#125;</span><br><span class="line">    C -- 是 --&gt; D&#123;持续 ≥ 5s?&#125;</span><br><span class="line">    D -- 是 --&gt; E[三级报警：蜂鸣器长鸣 + LED 快闪&lt;br/&gt;风扇 100% 强排 + 上报 $EVT level=2]</span><br><span class="line">    D -- 否 --&gt; F[维持当前级别，继续计时]</span><br><span class="line">    C -- 否 --&gt; G&#123;smk ≥ 一级阈值?&#125;</span><br><span class="line">    G -- 是 --&gt; H&#123;持续 ≥ 10s?&#125;</span><br><span class="line">    H -- 是 --&gt; I[二级报警：蜂鸣器间歇响 + LED 慢闪&lt;br/&gt;风扇提速 + 上报 level=1]</span><br><span class="line">    H -- 否 --&gt; F</span><br><span class="line">    G -- 否 --&gt; J[正常：报警计时清零&lt;br/&gt;若在报警中则解除并上报 level=0]</span><br></pre></td></tr></table></figure>
+
+<p>解除同样带回差：读数回落到一级阈值的 80% 以下才解除，防止临界值来回跳变导致报警反复横跳。</p>
+<h3 id="20-5-RFID-盘点状态机（3-轮取并集防漏读）"><a href="#20-5-RFID-盘点状态机（3-轮取并集防漏读）" class="headerlink" title="20.5 RFID 盘点状态机（3 轮取并集防漏读）"></a>20.5 RFID 盘点状态机（3 轮取并集防漏读）</h3><p>盘点由手机端 <code>$CMD,inv=1#</code> 或定时任务触发。防碰撞（多标签分时读取）由 RFID 模块硬件完成，STM32 只负责发指令、收 EPC、去重：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">sequenceDiagram</span><br><span class="line">    participant M as 手机端</span><br><span class="line">    participant E as ESP8266</span><br><span class="line">    participant S as STM32</span><br><span class="line">    participant R as RFID 模块</span><br><span class="line">    M-&gt;&gt;E: MQTT 下行 inventory 指令</span><br><span class="line">    E-&gt;&gt;S: 串口 $CMD,inv=1#</span><br><span class="line">    S-&gt;&gt;S: 清空本轮 EPC 集合</span><br><span class="line">    loop 连发 3 轮（提高读取率）</span><br><span class="line">        S-&gt;&gt;R: Inventory 盘点指令（厂家协议）</span><br><span class="line">        R--&gt;&gt;S: 本轮读到的若干 EPC</span><br><span class="line">        S-&gt;&gt;S: 并入集合，自动去重</span><br><span class="line">    end</span><br><span class="line">    S-&gt;&gt;E: $INV,n=数量,epc=...,epc=...#</span><br><span class="line">    E-&gt;&gt;M: MQTT 上报 EPC 列表</span><br><span class="line">    Note over M: 与图书台账做集合差集：&lt;br/&gt;台账有但没读到=借出/缺失&lt;br/&gt;读到但台账没有=新增</span><br></pre></td></tr></table></figure>
+
+<p>为什么是 3 轮：UHF 标签受贴放角度、金属遮挡、标签互相干扰影响，单轮可能漏读，3 轮取并集后读取率显著上升；实测读取率如实写进论文，不虚构 100%。</p>
+<h3 id="20-6-断网缓存与恢复补传（本地消息表模式）"><a href="#20-6-断网缓存与恢复补传（本地消息表模式）" class="headerlink" title="20.6 断网缓存与恢复补传（本地消息表模式）"></a>20.6 断网缓存与恢复补传（本地消息表模式）</h3><p>STM32 等不到 ESP8266 的 <code>$ACK</code> 就认为链路不可用，数据写进内部 Flash 的环形缓存；网络恢复后按时间戳顺序补传。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">flowchart TD</span><br><span class="line">    A[产生一条待上报记录] --&gt; B[发串口帧并等待 ACK]</span><br><span class="line">    B --&gt; C&#123;500ms 内&lt;br/&gt;收到 ACK?&#125;</span><br><span class="line">    C -- 是 --&gt; D[完成，不写缓存]</span><br><span class="line">    C -- 否 --&gt; E[写入 Flash 环形缓存&lt;br/&gt;带时间戳，容量 ≥200 条]</span><br><span class="line">    E --&gt; F&#123;缓存满?&#125;</span><br><span class="line">    F -- 是 --&gt; G[覆盖最旧一条&lt;br/&gt;环形覆盖策略]</span><br><span class="line">    F -- 否 --&gt; H[等待下条数据]</span><br><span class="line">    G --&gt; H</span><br><span class="line"></span><br><span class="line">    I[主循环检测到 ACK 恢复] --&gt; J[从最旧记录开始逐条补传]</span><br><span class="line">    J --&gt; K&#123;收到 ACK?&#125;</span><br><span class="line">    K -- 是 --&gt; L[清除该条缓存，继续下一条] --&gt; M&#123;缓存空?&#125;</span><br><span class="line">    M -- 否 --&gt; J</span><br><span class="line">    M -- 是 --&gt; N[补传完成，上报一条恢复事件]</span><br><span class="line">    K -- 否 --&gt; O[停止补传，等下次链路恢复]</span><br></pre></td></tr></table></figure>
+
+<p>这套机制和互联网后端的”本地消息表保证最终一致性”是同一个模式：发送方先落盘再投递，收到确认才删除，断网期间本地闭环（采集、除湿、报警）完全不受影响——这是验收硬性项。</p>
+<h3 id="20-7-配网流程（首次开机连-Wi-Fi）"><a href="#20-7-配网流程（首次开机连-Wi-Fi）" class="headerlink" title="20.7 配网流程（首次开机连 Wi-Fi）"></a>20.7 配网流程（首次开机连 Wi-Fi）</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">flowchart TD</span><br><span class="line">    A[ESP8266 上电] --&gt; B&#123;Flash 里有&lt;br/&gt;Wi-Fi 凭据?&#125;</span><br><span class="line">    B -- 有 --&gt; C[STA 模式直连路由器/热点]</span><br><span class="line">    B -- 无 --&gt; D[进入 SoftAP 模式&lt;br/&gt;自身发出热点 Bookcase-Setup]</span><br><span class="line">    D --&gt; E[手机连该热点&lt;br/&gt;浏览器自动弹出配网页 WiFiManager]</span><br><span class="line">    E --&gt; F[填 Wi-Fi 名和密码，提交]</span><br><span class="line">    F --&gt; G[凭据写入 Flash，重启转 STA]</span><br><span class="line">    C --&gt; H&#123;连上 MQTT Broker?&#125;</span><br><span class="line">    H -- 是 --&gt; I[订阅 cmd 主题，进入正常工作]</span><br><span class="line">    H -- 否 --&gt; J[指数退避重连 1s→2s→4s…封顶 60s]</span><br><span class="line">    J --&gt; H</span><br></pre></td></tr></table></figure>
+
+<p>串口指令配网作为兜底：SoftAP 走不通时，USB-TTL 发 AT 风格指令直接写凭据。</p>
+<hr>
+<h2 id="21-硬件章节与里程碑对应关系"><a href="#21-硬件章节与里程碑对应关系" class="headerlink" title="21. 硬件章节与里程碑对应关系"></a>21. 硬件章节与里程碑对应关系</h2><table>
+<thead>
+<tr>
+<th>本文章节</th>
+<th>对应里程碑</th>
+<th>通电前检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 18 章采购图鉴</td>
+<td>采购分批（9.3 节）</td>
+<td>对照”认准外观”和避坑提示验货</td>
+</tr>
+<tr>
+<td>19.5 供电链</td>
+<td>M2 之前</td>
+<td>空载调好 5.0V，共地</td>
+</tr>
+<tr>
+<td>19.3 I²C 接线</td>
+<td>M3 第一步</td>
+<td>扫描到 0x44 和 0x3C</td>
+</tr>
+<tr>
+<td>19.4 串口接线</td>
+<td>M2</td>
+<td>先 USB-TTL 模拟，再真机对接</td>
+</tr>
+<tr>
+<td>19.6 风扇&#x2F;声光</td>
+<td>M3</td>
+<td>续流二极管已在 MOS 板上</td>
+</tr>
+<tr>
+<td>第 20 章全部逻辑</td>
+<td>M3~M5</td>
+<td>逻辑先用串口助手假数据调通，再接真传感器</td>
+</tr>
+</tbody></table>
+<p>接线和逻辑都看懂后，回到第 13 节按 M1→M6 推进即可。</p>
+<hr>
+<p><em>本文为唯一现行方案文档，原 01&#x2F;02&#x2F;03、04 及 guide&#x2F; 目录文档已被本文取代，可归档删除。</em></p>
+</article><div class="post-copyright"><div class="copyright-cc-box"><i class="anzhiyufont anzhiyu-icon-copyright"></i></div><div class="post-copyright__author_box"><a class="post-copyright__author_img" href="/" title="头像"><img class="post-copyright__author_img_back" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://bu.dusays.com/2023/04/27/64496e511b09c.jpg" title="头像" alt="头像"><img class="post-copyright__author_img_front" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://bu.dusays.com/2023/04/27/64496e511b09c.jpg" title="头像" alt="头像"></a><div class="post-copyright__author_name">candy</div><div class="post-copyright__author_desc">欢迎来到点到为止.</div></div><div class="post-copyright__post__info"><a class="post-copyright__original" title="该文章为原创文章，注意版权协议" href="https://candyadmin.github.io/%E7%89%A9%E8%81%94%E7%BD%91/%E6%99%BA%E8%83%BD%E4%B9%A6%E6%9F%9C%E7%B3%BB%E7%BB%9F-%C2%B7-%E6%80%BB%E4%BD%93%E6%96%B9%E6%A1%88%EF%BC%88%E6%95%B4%E5%90%88%E7%89%88%EF%BC%89/">原创</a><a class="post-copyright-title"><span onclick="rm.copyPageUrl('https://candyadmin.github.io/%E7%89%A9%E8%81%94%E7%BD%91/%E6%99%BA%E8%83%BD%E4%B9%A6%E6%9F%9C%E7%B3%BB%E7%BB%9F-%C2%B7-%E6%80%BB%E4%BD%93%E6%96%B9%E6%A1%88%EF%BC%88%E6%95%B4%E5%90%88%E7%89%88%EF%BC%89/')">智能书柜系统 · 总体方案（整合版）</span></a></div><div class="post-tools" id="post-tools"><div class="post-tools-left"><div class="rewardLeftButton"></div><div class="shareRight"><div class="share-link mobile"><div class="share-qrcode"><div class="share-button" title="使用手机访问这篇文章"><i class="anzhiyufont anzhiyu-icon-qrcode"></i></div><div class="share-main"><div class="share-main-all"><div id="qrcode" title="https://candyadmin.github.io/%E7%89%A9%E8%81%94%E7%BD%91/%E6%99%BA%E8%83%BD%E4%B9%A6%E6%9F%9C%E7%B3%BB%E7%BB%9F-%C2%B7-%E6%80%BB%E4%BD%93%E6%96%B9%E6%A1%88%EF%BC%88%E6%95%B4%E5%90%88%E7%89%88%EF%BC%89/"></div><div class="reward-dec">使用手机访问这篇文章</div></div></div></div></div><div class="share-link weibo"><a class="share-button" target="_blank" href="https://service.weibo.com/share/share.php?title=智能书柜系统 · 总体方案（整合版）&amp;url=https://candyadmin.github.io/%E7%89%A9%E8%81%94%E7%BD%91/%E6%99%BA%E8%83%BD%E4%B9%A6%E6%9F%9C%E7%B3%BB%E7%BB%9F-%C2%B7-%E6%80%BB%E4%BD%93%E6%96%B9%E6%A1%88%EF%BC%88%E6%95%B4%E5%90%88%E7%89%88%EF%BC%89/&amp;pic=" rel="external nofollow noreferrer noopener"><i class="anzhiyufont anzhiyu-icon-weibo"></i></a></div><script>function copyCurrentPageUrl() {
+  var currentPageUrl = window.location.href;
+  var input = document.createElement("input");
+  input.setAttribute("value", currentPageUrl);
+  document.body.appendChild(input);
+  input.select();
+  input.setSelectionRange(0, 99999);
+  document.execCommand("copy");
+  document.body.removeChild(input);
+}</script><div class="share-link copyurl"><div class="share-button" id="post-share-url" title="复制链接" onclick="copyCurrentPageUrl()"><i class="anzhiyufont anzhiyu-icon-link"></i></div></div></div></div></div><div class="post-copyright__notice"><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://candyadmin.github.io" target="_blank">点到为止</a>！</span></div></div><div class="post-tools-right"><div class="tag_share"><div class="post-meta__box"><div class="post-meta__box__tag-list"><a class="post-meta__box__tags" href="/tags/stm32/"><span class="tags-punctuation"> <i class="anzhiyufont anzhiyu-icon-tag"></i></span>stm32<span class="tagsPageCount">3</span></a></div></div></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-full"><a href="/%E7%89%A9%E8%81%94%E7%BD%91/%E6%99%BA%E8%83%BD%E4%B9%A6%E6%9F%9C%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/"><img class="prev-cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">智能书柜使用教程</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="anzhiyufont anzhiyu-icon-thumbs-up fa-fw" style="font-size: 1.5rem; margin-right: 4px"></i><span>喜欢这篇文章的人也看了</span></div><div class="relatedPosts-list"><div><a href="/%E7%89%A9%E8%81%94%E7%BD%91/%E7%89%A9%E8%81%94%E7%BD%91%E6%AF%95%E8%AE%BE%E8%AE%BE%E8%AE%A1%E6%89%8B%E5%86%8C/" title="智能书柜系统 · 施工技术手册"><img class="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2026-11-21</div><div class="title">智能书柜系统 · 施工技术手册</div></div></a></div><div><a href="/%E7%89%A9%E8%81%94%E7%BD%91/%E6%99%BA%E8%83%BD%E4%B9%A6%E6%9F%9C%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/" title="智能书柜使用教程"><img class="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/" alt="cover"><div class="content is-center"><div class="date"><i class="anzhiyufont anzhiyu-icon-calendar-days fa-fw"></i> 2026-12-01</div><div class="title">智能书柜使用教程</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="card-content"><div class="author-info__sayhi" id="author-info__sayhi" onclick="anzhiyu.changeSayHelloText()"></div><div class="author-info-avatar"><img class="avatar-img" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://bu.dusays.com/2023/04/27/64496e511b09c.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/><div class="author-status"><img class="g-status" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://bu.dusays.com/2023/08/24/64e6ce9c507bb.png" alt="status"/></div></div><div class="author-info__description"></div></div></div><div class="card-widget anzhiyu-right-widget" id="card-wechat" onclick="null"><div id="flip-wrapper"><div id="flip-content"><div class="face" style="background: url(https://bu.dusays.com/2023/01/13/63c02edf44033.png) center center / 100% no-repeat"></div><div class="back face" style="background: url(https://bu.dusays.com/2023/05/13/645fa415e8694.png) center center / 100% no-repeat"></div></div></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-bars"></i><span>文章目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E9%83%A8%E5%88%86-%C2%B7-%E6%A0%B8%E5%BF%83%E5%86%85%E5%AE%B9%EF%BC%88%E4%B8%80%E9%A1%B5%E7%BA%B8%E8%AF%BB%E5%AE%8C%EF%BC%89"><span class="toc-number">1.</span> <span class="toc-text">第一部分 · 核心内容（一页纸读完）</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E4%B8%80%E5%8F%A5%E8%AF%9D%E5%AE%9A%E4%B9%89"><span class="toc-number">1.1.</span> <span class="toc-text">1. 一句话定义</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E4%BA%94%E5%A4%A7%E5%BF%85%E5%81%9A%E5%8A%9F%E8%83%BD"><span class="toc-number">1.2.</span> <span class="toc-text">2. 五大必做功能</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E5%85%B3%E9%94%AE%E6%95%B0%E5%AD%97"><span class="toc-number">1.3.</span> <span class="toc-text">3. 关键数字</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E4%B8%89%E6%9D%A1%E5%BF%85%E9%A1%BB%E8%AE%B0%E4%BD%8F%E7%9A%84%E4%B8%BB%E7%BA%BF%E8%AE%A4%E7%9F%A5"><span class="toc-number">1.4.</span> <span class="toc-text">4. 三条必须记住的主线认知</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E6%9C%80%E6%96%B0%E6%9E%B6%E6%9E%84%E5%86%B3%E7%AD%96%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E7%94%A8%E6%9C%AC%E6%9C%BA-Rust-%E6%9C%8D%E5%8A%A1%E6%9B%BF%E4%BB%A3%E5%85%AC%E7%BD%91%E4%BA%91"><span class="toc-number">1.5.</span> <span class="toc-text">5. 最新架构决策：为什么用本机 Rust 服务替代公网云</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-%E9%87%8C%E7%A8%8B%E7%A2%91%E4%B8%80%E8%A7%88%EF%BC%88%E5%85%88%E7%BA%AF%E8%BD%AF%E4%BB%B6%EF%BC%8C%E5%86%8D%E6%8E%A5%E7%A1%AC%E4%BB%B6%EF%BC%8C%E6%9C%80%E5%90%8E%E5%90%88%E4%BD%93%EF%BC%89"><span class="toc-number">1.6.</span> <span class="toc-text">6. 里程碑一览（先纯软件，再接硬件，最后合体）</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E9%83%A8%E5%88%86-%C2%B7-%E4%B8%BB%E8%A6%81%E5%86%85%E5%AE%B9"><span class="toc-number">2.</span> <span class="toc-text">第二部分 · 主要内容</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#7-%E9%9C%80%E6%B1%82%E4%B8%8E%E9%AA%8C%E6%94%B6%E5%9F%BA%E7%BA%BF"><span class="toc-number">2.1.</span> <span class="toc-text">7. 需求与验收基线</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-1-%E7%94%A8%E6%88%B7%E8%A7%92%E8%89%B2"><span class="toc-number">2.1.1.</span> <span class="toc-text">7.1 用户角色</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-2-%E5%8A%9F%E8%83%BD%E9%9C%80%E6%B1%82%E4%B8%8E%E9%AA%8C%E6%94%B6%E8%A6%81%E7%82%B9"><span class="toc-number">2.1.2.</span> <span class="toc-text">7.2 功能需求与验收要点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-3-%E9%9D%9E%E5%8A%9F%E8%83%BD%E9%9C%80%E6%B1%82"><span class="toc-number">2.1.3.</span> <span class="toc-text">7.3 非功能需求</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84"><span class="toc-number">2.2.</span> <span class="toc-text">8. 总体架构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#8-1-%E4%BA%92%E8%81%94%E7%BD%91%E6%A6%82%E5%BF%B5%E5%AF%B9%E7%85%A7%E8%A1%A8"><span class="toc-number">2.2.1.</span> <span class="toc-text">8.1 互联网概念对照表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-2-%E7%AB%AF%E5%88%B0%E7%AB%AF%E6%9E%B6%E6%9E%84%EF%BC%88%E5%B1%80%E5%9F%9F%E7%BD%91%E9%83%A8%E7%BD%B2%EF%BC%89"><span class="toc-number">2.2.2.</span> <span class="toc-text">8.2 端到端架构（局域网部署）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-3-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E4%B8%A4%E9%A2%97%E8%8A%AF%E7%89%87%EF%BC%88%E6%8E%A7%E5%88%B6%E4%B8%8E%E9%80%9A%E4%BF%A1%E8%A7%A3%E8%80%A6%EF%BC%89"><span class="toc-number">2.2.3.</span> <span class="toc-text">8.3 为什么是两颗芯片（控制与通信解耦）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-4-%E5%85%AD%E4%B8%AA%E8%A7%92%E8%89%B2%E4%B8%8E%E4%BB%A3%E7%A0%81%E9%87%8F"><span class="toc-number">2.2.4.</span> <span class="toc-text">8.4 六个角色与代码量</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-%E7%A1%AC%E4%BB%B6%E6%96%B9%E6%A1%88%E4%B8%8E%E6%88%90%E6%9C%AC"><span class="toc-number">2.3.</span> <span class="toc-text">9. 硬件方案与成本</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#9-1-BOM-%E6%B8%85%E5%8D%95%EF%BC%88%E5%90%88%E8%AE%A1%E7%BA%A6-%C2%A5225%EF%BC%89"><span class="toc-number">2.3.1.</span> <span class="toc-text">9.1 BOM 清单（合计约 ¥225）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-2-%E5%88%86%E5%8A%9F%E8%83%BD%E6%8A%80%E6%9C%AF%E8%A6%81%E7%82%B9%E4%B8%8E%E9%A3%8E%E9%99%A9"><span class="toc-number">2.3.2.</span> <span class="toc-text">9.2 分功能技术要点与风险</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-3-%E9%87%87%E8%B4%AD%E5%88%86%E6%89%B9%EF%BC%88%E9%81%BF%E5%85%8D%E4%B8%80%E6%AC%A1%E4%B9%B0%E9%94%99%EF%BC%89"><span class="toc-number">2.3.3.</span> <span class="toc-text">9.3 采购分批（避免一次买错）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-%E6%95%B0%E6%8D%AE%E6%97%85%E7%A8%8B%EF%BC%9A%E4%B8%80%E6%9D%A1%E6%B6%88%E6%81%AF%E7%9A%84%E4%B8%80%E7%94%9F%EF%BC%88%E5%90%AB%E4%B8%A4%E5%B1%82%E5%8D%8F%E8%AE%AE%EF%BC%89"><span class="toc-number">2.4.</span> <span class="toc-text">10. 数据旅程：一条消息的一生（含两层协议）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#10-1-%E4%B8%89%E7%A7%8D%E6%9D%BF%E5%86%85%E9%80%9A%E4%BF%A1%E7%BA%BF%EF%BC%88%E5%85%88%E8%AE%A4%E7%BA%BF%EF%BC%89"><span class="toc-number">2.4.1.</span> <span class="toc-text">10.1 三种板内通信线（先认线）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-2-%E4%B8%8A%E7%94%B5%E5%88%B0%E6%89%8B%E6%9C%BA%E6%98%BE%E7%A4%BA%E7%9A%84%E5%AE%8C%E6%95%B4%E8%BF%87%E7%A8%8B"><span class="toc-number">2.4.2.</span> <span class="toc-text">10.2 上电到手机显示的完整过程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-3-%E7%AC%AC%E4%B8%80%E5%B1%82%E5%8D%8F%E8%AE%AE%EF%BC%9A%E6%9D%BF%E5%86%85%E4%B8%B2%E5%8F%A3%E6%96%87%E6%9C%AC%E5%B8%A7"><span class="toc-number">2.4.3.</span> <span class="toc-text">10.3 第一层协议：板内串口文本帧</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-4-%E7%AC%AC%E4%BA%8C%E5%B1%82%E5%8D%8F%E8%AE%AE%EF%BC%9AMQTT-Topic-%E4%B8%8E-JSON"><span class="toc-number">2.4.4.</span> <span class="toc-text">10.4 第二层协议：MQTT Topic 与 JSON</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-5-%E4%B8%8B%E8%A1%8C%E8%B7%AF%EF%BC%9A%E6%89%8B%E6%9C%BA%E7%82%B9%E2%80%9D%E7%AB%8B%E5%8D%B3%E7%9B%98%E7%82%B9%E2%80%9D"><span class="toc-number">2.4.5.</span> <span class="toc-text">10.5 下行路：手机点”立即盘点”</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#11-Rust-%E6%9C%AC%E5%9C%B0%E6%9C%8D%E5%8A%A1%E8%AE%BE%E8%AE%A1%EF%BC%88%E6%9B%BF%E4%BB%A3%E5%85%AC%E7%BD%91%E4%BA%91%EF%BC%89"><span class="toc-number">2.5.</span> <span class="toc-text">11. Rust 本地服务设计（替代公网云）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#11-1-%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B%EF%BC%88%E4%B8%80%E6%9D%A1%E8%B7%AF%E7%BA%BF%EF%BC%8C%E4%B8%8D%E5%A0%86%E5%A4%87%E9%80%89%EF%BC%89"><span class="toc-number">2.5.1.</span> <span class="toc-text">11.1 技术选型（一条路线，不堆备选）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#11-2-%E8%BF%9B%E7%A8%8B%E5%86%85%E7%BB%93%E6%9E%84"><span class="toc-number">2.5.2.</span> <span class="toc-text">11.2 进程内结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#11-3-%E5%9B%9B%E5%BC%A0%E8%A1%A8%EF%BC%88SQLite-DDL-%E6%A6%82%E8%A6%81%EF%BC%89"><span class="toc-number">2.5.3.</span> <span class="toc-text">11.3 四张表（SQLite DDL 概要）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#11-4-HTTP-%E6%8E%A5%E5%8F%A3%EF%BC%88%E6%89%8B%E6%9C%BA%E7%AB%AF%E6%9F%A5%E5%8E%86%E5%8F%B2-%E5%BA%93%E5%AD%98%E7%94%A8%EF%BC%89"><span class="toc-number">2.5.4.</span> <span class="toc-text">11.4 HTTP 接口（手机端查历史&#x2F;库存用）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#11-5-%E5%B1%80%E5%9F%9F%E7%BD%91%E9%83%A8%E7%BD%B2%E6%B3%A8%E6%84%8F"><span class="toc-number">2.5.5.</span> <span class="toc-text">11.5 局域网部署注意</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#12-%E6%89%8B%E6%9C%BA%E7%AB%AF%E6%96%B9%E6%A1%88%EF%BC%9Auni-app%EF%BC%88H5-%E7%AD%94%E8%BE%A9-%E5%B0%8F%E7%A8%8B%E5%BA%8F%E5%8F%8C%E7%AB%AF%EF%BC%89"><span class="toc-number">2.6.</span> <span class="toc-text">12. 手机端方案：uni-app（H5 答辩 + 小程序双端）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#12-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%80%89-uni-app"><span class="toc-number">2.6.1.</span> <span class="toc-text">12.1 为什么选 uni-app</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-2-%E9%A1%B5%E9%9D%A2%E4%B8%8E%E6%95%B0%E6%8D%AE%E6%BA%90%EF%BC%888-%E4%B8%AA%E9%A1%B5%E9%9D%A2%EF%BC%8C%E5%8F%8C%E7%AB%AF%E5%85%B1%E7%94%A8%EF%BC%89"><span class="toc-number">2.6.2.</span> <span class="toc-text">12.2 页面与数据源（8 个页面，双端共用）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-3-%E6%8A%80%E6%9C%AF%E6%A0%88%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%BB%93%E6%9E%84"><span class="toc-number">2.6.3.</span> <span class="toc-text">12.3 技术栈与工程结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-4-%E5%8F%8C%E7%AB%AF%E5%B7%AE%E5%BC%82%EF%BC%9A%E6%9D%A1%E4%BB%B6%E7%BC%96%E8%AF%91%E5%A4%84%E7%90%86%E4%B8%A4%E5%A4%84%E4%B8%8D%E4%B8%80%E8%87%B4"><span class="toc-number">2.6.4.</span> <span class="toc-text">12.4 双端差异：条件编译处理两处不一致</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-5-%E5%90%88%E8%A7%84%E7%BB%93%E8%AE%BA%E4%B8%8E%E4%B8%8A%E6%9E%B6%E8%B7%AF%E7%BA%BF"><span class="toc-number">2.6.5.</span> <span class="toc-text">12.5 合规结论与上架路线</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#13-%E5%AE%9E%E6%96%BD%E9%87%8C%E7%A8%8B%E7%A2%91%EF%BC%88%E6%AF%8F%E6%AD%A5%E5%8F%AF%E7%8B%AC%E7%AB%8B%E9%AA%8C%E8%AF%81%EF%BC%89"><span class="toc-number">2.7.</span> <span class="toc-text">13. 实施里程碑（每步可独立验证）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#14-%E9%A3%8E%E9%99%A9%E6%B8%85%E5%8D%95%E4%B8%8E%E5%85%8D%E8%B4%B9%E5%B7%A5%E5%85%B7%E7%AE%B1"><span class="toc-number">2.8.</span> <span class="toc-text">14. 风险清单与免费工具箱</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#14-1-%E4%B8%83%E5%A4%A7%E5%B8%B8%E8%A7%81%E5%9D%91%EF%BC%88%E6%8C%89%E8%B8%A9%E4%B8%AD%E6%A6%82%E7%8E%87%E6%8E%92%E5%BA%8F%EF%BC%89"><span class="toc-number">2.8.1.</span> <span class="toc-text">14.1 七大常见坑（按踩中概率排序）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#14-2-%E5%85%8D%E8%B4%B9%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%BC%80%E6%BA%90%E5%BA%93"><span class="toc-number">2.8.2.</span> <span class="toc-text">14.2 免费工具与开源库</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#15-%E7%AD%94%E8%BE%A9%E6%BC%94%E7%A4%BA%E5%8A%A8%E7%BA%BF%EF%BC%8810-%E5%88%86%E9%92%9F%E8%84%9A%E6%9C%AC%EF%BC%89"><span class="toc-number">2.9.</span> <span class="toc-text">15. 答辩演示动线（10 分钟脚本）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#16-%E5%A4%87%E9%80%89%E6%96%B9%E6%A1%88%E6%B1%87%E7%BC%96%EF%BC%88%E4%B8%BB%E7%BA%BF%E4%B9%8B%E5%A4%96%EF%BC%8C%E6%8C%89%E9%9C%80%E6%9F%A5%E9%98%85%EF%BC%89"><span class="toc-number">2.10.</span> <span class="toc-text">16. 备选方案汇编（主线之外，按需查阅）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#17-%E5%AF%B9%E6%97%A9%E6%9C%9F%E5%9F%BA%E7%BA%BF%E6%96%87%E6%A1%A3%E7%9A%84%E5%8B%98%E8%AF%AF"><span class="toc-number">2.11.</span> <span class="toc-text">17. 对早期基线文档的勘误</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#18-%E7%A1%AC%E4%BB%B6%E9%87%87%E8%B4%AD%E5%9B%BE%E9%89%B4%EF%BC%88%E5%AE%9E%E7%89%A9%E5%AF%B9%E7%85%A7%EF%BC%8C%E6%8C%89%E4%B8%8B%E5%8D%95%E9%A1%BA%E5%BA%8F%EF%BC%89"><span class="toc-number">2.12.</span> <span class="toc-text">18. 硬件采购图鉴（实物对照，按下单顺序）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#18-1-STM32F103C8T6-%E6%9C%80%E5%B0%8F%E7%B3%BB%E7%BB%9F%E6%9D%BF%EF%BC%88%C2%A513%EF%BC%8C%E6%95%B4%E4%B8%AA%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%A4%A7%E8%84%91%EF%BC%89"><span class="toc-number">2.12.1.</span> <span class="toc-text">18.1 STM32F103C8T6 最小系统板（¥13，整个系统的大脑）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#18-2-NodeMCU-V3-ESP8266-%E5%BC%80%E5%8F%91%E6%9D%BF%EF%BC%88%C2%A512%EF%BC%8C%E7%B3%BB%E7%BB%9F%E7%9A%84%E7%BD%91%E5%8D%A1%EF%BC%89"><span class="toc-number">2.12.2.</span> <span class="toc-text">18.2 NodeMCU V3 &#x2F; ESP8266 开发板（¥12，系统的网卡）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#18-3-UHF-RFID-%E4%B8%B2%E5%8F%A3%E8%AF%BB%E5%86%99%E6%A8%A1%E5%9D%97%EF%BC%88%C2%A5105%EF%BC%8C%E5%94%AF%E4%B8%80%E5%A4%A7%E4%BB%B6%EF%BC%89"><span class="toc-number">2.12.3.</span> <span class="toc-text">18.3 UHF RFID 串口读写模块（¥105，唯一大件）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#18-4-UHF-%E6%97%A0%E6%BA%90%E4%B8%8D%E5%B9%B2%E8%83%B6%E6%A0%87%E7%AD%BE%EF%BC%88%C2%A50-5-%E6%9E%9A%EF%BC%8C%E5%85%88%E4%B9%B0-30-50-%E6%9E%9A%EF%BC%89"><span class="toc-number">2.12.4.</span> <span class="toc-text">18.4 UHF 无源不干胶标签（¥0.5&#x2F;枚，先买 30~50 枚）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#18-5-SHT30-%E6%B8%A9%E6%B9%BF%E5%BA%A6%E6%A8%A1%E5%9D%97%EF%BC%88%C2%A57%EF%BC%89"><span class="toc-number">2.12.5.</span> <span class="toc-text">18.5 SHT30 温湿度模块（¥7）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#18-6-MQ-2-%E7%83%9F%E9%9B%BE%E4%BC%A0%E6%84%9F%E5%99%A8%E6%A8%A1%E5%9D%97%EF%BC%88%C2%A55%EF%BC%89"><span class="toc-number">2.12.6.</span> <span class="toc-text">18.6 MQ-2 烟雾传感器模块（¥5）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#18-7-0-96-%E5%AF%B8-OLED-%E6%98%BE%E7%A4%BA%E5%B1%8F%EF%BC%88%C2%A58%EF%BC%89"><span class="toc-number">2.12.7.</span> <span class="toc-text">18.7 0.96 寸 OLED 显示屏（¥8）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#18-8-%E9%A3%8E%E6%89%87-MOS-%E7%AE%A1%E9%A9%B1%E5%8A%A8%EF%BC%88%C2%A512-%E4%B8%80%E5%A5%97%EF%BC%89"><span class="toc-number">2.12.8.</span> <span class="toc-text">18.8 风扇 + MOS 管驱动（¥12 一套）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#18-9-%E8%9C%82%E9%B8%A3%E5%99%A8-LED-%E6%8C%89%E9%94%AE%EF%BC%88%C2%A515-%E4%B8%80%E6%89%B9%EF%BC%89"><span class="toc-number">2.12.9.</span> <span class="toc-text">18.9 蜂鸣器 &#x2F; LED &#x2F; 按键（¥15 一批）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#18-10-%E7%94%B5%E6%BA%90%EF%BC%88%C2%A58%EF%BC%8C%E4%BC%98%E5%85%88%E7%94%A8%E9%97%B2%E7%BD%AE%E4%BB%B6%EF%BC%89"><span class="toc-number">2.12.10.</span> <span class="toc-text">18.10 电源（¥8，优先用闲置件）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#19-%E6%8E%A5%E7%BA%BF%E5%9B%BE%E8%A7%A3%EF%BC%88%E5%85%88%E7%9C%8B%E6%80%BB%E5%9B%BE%EF%BC%8C%E5%86%8D%E6%8C%89%E8%A1%A8%E9%80%90%E6%A0%B9%E6%8E%A5%EF%BC%89"><span class="toc-number">2.13.</span> <span class="toc-text">19. 接线图解（先看总图，再按表逐根接）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#19-1-%E5%85%A8%E6%99%AF%E6%8E%A5%E7%BA%BF%E5%9B%BE"><span class="toc-number">2.13.1.</span> <span class="toc-text">19.1 全景接线图</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#19-2-%E6%9C%80%E9%87%8D%E8%A6%81%E7%9A%84%E4%B8%89%E6%9D%A1%E9%93%81%E5%BE%8B%EF%BC%88%E6%8E%A5%E4%B9%8B%E5%89%8D%E5%85%88%E8%83%8C%E4%B8%8B%E6%9D%A5%EF%BC%89"><span class="toc-number">2.13.2.</span> <span class="toc-text">19.2 最重要的三条铁律（接之前先背下来）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#19-3-I%C2%B2C-%E8%AE%BE%E5%A4%87%E6%8E%A5%E7%BA%BF%EF%BC%88SHT30-OLED-%E6%8C%82%E5%90%8C%E4%B8%80%E6%9D%A1%E6%80%BB%E7%BA%BF%EF%BC%89"><span class="toc-number">2.13.3.</span> <span class="toc-text">19.3 I²C 设备接线（SHT30 + OLED 挂同一条总线）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#19-4-%E4%B8%A4%E8%B7%AF%E4%B8%B2%E5%8F%A3%E6%8E%A5%E7%BA%BF%EF%BC%88ESP8266-%E5%92%8C-RFID-%E5%90%84%E5%8D%A0%E4%B8%80%E8%B7%AF%EF%BC%89%E4%B8%8E-MQ-2-%E5%88%86%E5%8E%8B"><span class="toc-number">2.13.4.</span> <span class="toc-text">19.4 两路串口接线（ESP8266 和 RFID 各占一路）与 MQ-2 分压</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#19-5-%E4%BE%9B%E7%94%B5%E9%93%BE%E6%8E%A5%E7%BA%BF%EF%BC%8812V-%E2%86%92-5V-%E2%86%92-3-3V%EF%BC%89"><span class="toc-number">2.13.5.</span> <span class="toc-text">19.5 供电链接线（12V → 5V → 3.3V）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#19-6-%E9%A3%8E%E6%89%87-MOS-%E9%A9%B1%E5%8A%A8%E4%B8%8E%E5%A3%B0%E5%85%89%E6%8C%89%E9%94%AE%E6%8E%A5%E7%BA%BF"><span class="toc-number">2.13.6.</span> <span class="toc-text">19.6 风扇 MOS 驱动与声光按键接线</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#19-7-%E4%B8%80%E5%BC%A0%E8%A1%A8%E6%9F%A5%E5%85%A8%E9%83%A8%E5%BC%95%E8%84%9A%EF%BC%88%E6%8E%A5%E7%BA%BF%E6%97%B6%E6%89%93%E5%8D%B0%E5%87%BA%E6%9D%A5%E5%AF%B9%E7%9D%80%E6%8F%92%EF%BC%89"><span class="toc-number">2.13.7.</span> <span class="toc-text">19.7 一张表查全部引脚（接线时打印出来对着插）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#20-%E6%8E%A7%E5%88%B6%E9%80%BB%E8%BE%91%E6%B5%81%E7%A8%8B%E5%9B%BE%EF%BC%88%E5%9B%BA%E4%BB%B6%E6%98%AF%E6%80%8E%E4%B9%88%E2%80%9D%E6%80%9D%E8%80%83%E2%80%9D%E7%9A%84%EF%BC%89"><span class="toc-number">2.14.</span> <span class="toc-text">20. 控制逻辑流程图（固件是怎么”思考”的）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#20-1-%E4%B8%8A%E7%94%B5%E5%90%AF%E5%8A%A8%E6%B5%81%E7%A8%8B"><span class="toc-number">2.14.1.</span> <span class="toc-text">20.1 上电启动流程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#20-2-%E4%B8%BB%E5%BE%AA%E7%8E%AF%E6%97%B6%E9%97%B4%E7%89%87%E8%B0%83%E5%BA%A6%EF%BC%88%E4%B8%80%E4%B8%AA-while-1-%E6%80%8E%E4%B9%88%E5%90%8C%E6%97%B6%E5%B9%B2%E4%BA%94%E4%BB%B6%E4%BA%8B%EF%BC%89"><span class="toc-number">2.14.2.</span> <span class="toc-text">20.2 主循环时间片调度（一个 while(1) 怎么同时干五件事）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#20-3-%E9%99%A4%E6%B9%BF%E9%A3%8E%E6%89%87%EF%BC%9A%E5%88%86%E6%A1%A3-%E5%9B%9E%E5%B7%AE%EF%BC%88%E8%BF%9F%E6%BB%9E%EF%BC%89%E7%8A%B6%E6%80%81%E6%9C%BA"><span class="toc-number">2.14.3.</span> <span class="toc-text">20.3 除湿风扇：分档 + 回差（迟滞）状态机</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#20-4-%E7%83%9F%E9%9B%BE%E4%B8%89%E7%BA%A7%E6%8A%A5%E8%AD%A6%EF%BC%88%E9%A2%84%E7%83%AD%E5%B1%8F%E8%94%BD-%E6%8C%81%E7%BB%AD%E6%97%B6%E9%95%BF%E5%8E%BB%E6%8A%96%EF%BC%89"><span class="toc-number">2.14.4.</span> <span class="toc-text">20.4 烟雾三级报警（预热屏蔽 + 持续时长去抖）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#20-5-RFID-%E7%9B%98%E7%82%B9%E7%8A%B6%E6%80%81%E6%9C%BA%EF%BC%883-%E8%BD%AE%E5%8F%96%E5%B9%B6%E9%9B%86%E9%98%B2%E6%BC%8F%E8%AF%BB%EF%BC%89"><span class="toc-number">2.14.5.</span> <span class="toc-text">20.5 RFID 盘点状态机（3 轮取并集防漏读）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#20-6-%E6%96%AD%E7%BD%91%E7%BC%93%E5%AD%98%E4%B8%8E%E6%81%A2%E5%A4%8D%E8%A1%A5%E4%BC%A0%EF%BC%88%E6%9C%AC%E5%9C%B0%E6%B6%88%E6%81%AF%E8%A1%A8%E6%A8%A1%E5%BC%8F%EF%BC%89"><span class="toc-number">2.14.6.</span> <span class="toc-text">20.6 断网缓存与恢复补传（本地消息表模式）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#20-7-%E9%85%8D%E7%BD%91%E6%B5%81%E7%A8%8B%EF%BC%88%E9%A6%96%E6%AC%A1%E5%BC%80%E6%9C%BA%E8%BF%9E-Wi-Fi%EF%BC%89"><span class="toc-number">2.14.7.</span> <span class="toc-text">20.7 配网流程（首次开机连 Wi-Fi）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#21-%E7%A1%AC%E4%BB%B6%E7%AB%A0%E8%8A%82%E4%B8%8E%E9%87%8C%E7%A8%8B%E7%A2%91%E5%AF%B9%E5%BA%94%E5%85%B3%E7%B3%BB"><span class="toc-number">2.15.</span> <span class="toc-text">21. 硬件章节与里程碑对应关系</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-history"></i><span>最近发布</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/%E7%89%A9%E8%81%94%E7%BD%91/%E6%99%BA%E8%83%BD%E4%B9%A6%E6%9F%9C%E7%B3%BB%E7%BB%9F-%C2%B7-%E6%80%BB%E4%BD%93%E6%96%B9%E6%A1%88%EF%BC%88%E6%95%B4%E5%90%88%E7%89%88%EF%BC%89/" title="智能书柜系统 · 总体方案（整合版）">智能书柜系统 · 总体方案（整合版）</a><time datetime="2026-12-02T08:32:19.000Z" title="发表于 2026-12-02 16:32:19">2026-12-02</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/%E7%89%A9%E8%81%94%E7%BD%91/%E6%99%BA%E8%83%BD%E4%B9%A6%E6%9F%9C%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/" title="智能书柜使用教程">智能书柜使用教程</a><time datetime="2026-12-01T02:06:49.000Z" title="发表于 2026-12-01 10:06:49">2026-12-01</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/%E7%89%A9%E8%81%94%E7%BD%91/%E7%89%A9%E8%81%94%E7%BD%91%E6%AF%95%E8%AE%BE%E8%AE%BE%E8%AE%A1%E6%89%8B%E5%86%8C/" title="智能书柜系统 · 施工技术手册">智能书柜系统 · 施工技术手册</a><time datetime="2026-11-21T07:54:17.000Z" title="发表于 2026-11-21 15:54:17">2026-11-21</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/%E9%BB%91%E5%AE%A2/%E5%8D%8E%E4%B8%BAp9%E5%88%B7%E6%9C%BA%E6%95%99%E7%A8%8B/" title="华为p9刷机教程">华为p9刷机教程</a><time datetime="2026-11-07T10:44:25.000Z" title="发表于 2026-11-07 18:44:25">2026-11-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/%E9%BB%91%E5%AE%A2/%E5%9B%BD%E4%BA%A7%E6%89%8B%E6%9C%BA%E9%83%BD%E5%81%9A%E4%BA%86%E4%BA%9B%E4%BB%80%E4%B9%88/" title="国产手机都做了些什么">国产手机都做了些什么</a><time datetime="2026-11-05T02:57:51.000Z" title="发表于 2026-11-05 10:57:51">2026-11-05</time></div></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"></div><div id="footer-bar"><div class="footer-bar-links"><div class="footer-bar-left"><div id="footer-bar-tips"><div class="copyright">&copy;2020 - 2026 By <a class="footer-bar-link" href="/" title="candy" target="_blank">candy</a></div></div><div id="footer-type-tips"></div></div><div class="footer-bar-right"><a class="footer-bar-link" href="https://candyadmin.github.io/" title="博客">博客</a></div></div></div></footer></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="sidebar-site-data site-data is-center"><a href="/archives/" title="archive"><div class="headline">文章</div><div class="length-num">61</div></a><a href="/tags/" title="tag"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/categories/" title="category"><div class="headline">分类</div><div class="length-num">20</div></a></div><span class="sidebar-menu-item-title">功能</span><div class="sidebar-menu-item"><a class="darkmode_switchbutton menu-child" href="javascript:void(0);" title="显示模式"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i><span>显示模式</span></a></div><div class="back-menu-list-groups"><div class="back-menu-list-group"><div class="back-menu-list-title">网页</div><div class="back-menu-list"><a class="back-menu-item" href="https://candyadmin.github.io/" title="博客"><img class="back-menu-item-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="/img/favicon.ico" alt="博客"/><span class="back-menu-item-text">博客</span></a></div></div></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 文章</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/archives/"><i class="anzhiyufont anzhiyu-icon-box-archive faa-tada" style="font-size: 0.9em;"></i><span> 隧道</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/categories/"><i class="anzhiyufont anzhiyu-icon-shapes faa-tada" style="font-size: 0.9em;"></i><span> 分类</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags faa-tada" style="font-size: 0.9em;"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 友链</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/link/"><i class="anzhiyufont anzhiyu-icon-link faa-tada" style="font-size: 0.9em;"></i><span> 友人帐</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/fcircle/"><i class="anzhiyufont anzhiyu-icon-artstation faa-tada" style="font-size: 0.9em;"></i><span> 朋友圈</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/comments/"><i class="anzhiyufont anzhiyu-icon-envelope faa-tada" style="font-size: 0.9em;"></i><span> 留言板</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 我的</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/music/"><i class="anzhiyufont anzhiyu-icon-music faa-tada" style="font-size: 0.9em;"></i><span> 音乐馆</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/bangumis/"><i class="anzhiyufont anzhiyu-icon-bilibili faa-tada" style="font-size: 0.9em;"></i><span> 追番页</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/album/"><i class="anzhiyufont anzhiyu-icon-images faa-tada" style="font-size: 0.9em;"></i><span> 相册集</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/air-conditioner/"><i class="anzhiyufont anzhiyu-icon-fan faa-tada" style="font-size: 0.9em;"></i><span> 小空调</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 关于</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/about/"><i class="anzhiyufont anzhiyu-icon-paper-plane faa-tada" style="font-size: 0.9em;"></i><span> 关于本人</span></a></li><li><a class="site-page child faa-parent animated-hover" href="/essay/"><i class="anzhiyufont anzhiyu-icon-lightbulb faa-tada" style="font-size: 0.9em;"></i><span> 闲言碎语</span></a></li><li><a class="site-page child faa-parent animated-hover" href="javascript:toRandomPost()"><i class="anzhiyufont anzhiyu-icon-shoe-prints1 faa-tada" style="font-size: 0.9em;"></i><span> 随便逛逛</span></a></li></ul></div></div><span class="sidebar-menu-item-title">标签</span><div class="card-tags"><div class="item-headline"></div><div class="card-tag-cloud"><a href="/tags/JNI/" style="font-size: 0.88rem;">JNI<sup>1</sup></a><a href="/tags/RSocket%E9%AB%98%E6%80%A7%E8%83%BDTCP%E5%A4%9A%E8%B7%AF%E5%A4%8D%E7%94%A8/" style="font-size: 0.88rem;">RSocket高性能TCP多路复用<sup>1</sup></a><a href="/tags/arthas/" style="font-size: 0.88rem;">arthas<sup>1</sup></a><a href="/tags/chrome/" style="font-size: 0.88rem;">chrome<sup>2</sup></a><a href="/tags/docker/" style="font-size: 0.88rem;">docker<sup>1</sup></a><a href="/tags/docker%E9%83%A8%E7%BD%B2/" style="font-size: 0.88rem;">docker部署<sup>1</sup></a><a href="/tags/git/" style="font-size: 0.88rem;">git<sup>1</sup></a><a href="/tags/grafana-prometheus-springboot/" style="font-size: 0.88rem;">grafana,prometheus,springboot<sup>1</sup></a><a href="/tags/k8s/" style="font-size: 0.88rem;">k8s<sup>1</sup></a><a href="/tags/nginx/" style="font-size: 0.88rem;">nginx<sup>2</sup></a><a href="/tags/openvpn/" style="font-size: 0.88rem;">openvpn<sup>2</sup></a><a href="/tags/spring-boot-configuration-processor/" style="font-size: 0.88rem;">spring-boot-configuration-processor<sup>1</sup></a><a href="/tags/%E4%BA%8B%E5%8A%A1/" style="font-size: 0.88rem;">事务<sup>1</sup></a><a href="/tags/%E4%BA%A4%E6%98%93%E7%AD%96%E7%95%A5/" style="font-size: 0.88rem;">交易策略<sup>1</sup></a><a href="/tags/%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F%E4%B8%93%E5%AE%B6/" style="font-size: 0.88rem;">交易系统专家<sup>1</sup></a><a href="/tags/%E5%82%B2%E4%BA%BA%E7%9A%84%E5%86%99%E6%B3%95/" style="font-size: 0.88rem;">傲人的写法<sup>1</sup></a><a href="/tags/%E5%86%B7%E7%9F%A5%E8%AF%86/" style="font-size: 0.88rem;">冷知识<sup>1</sup></a><a href="/tags/%E5%88%9D%E5%A7%8B%E5%8C%96%E6%96%B0%E6%89%8B%E6%9C%BA/" style="font-size: 0.88rem;">初始化新手机<sup>1</sup></a><a href="/tags/%E5%91%BD%E4%BB%A4/" style="font-size: 0.88rem;">命令<sup>1</sup></a><a href="/tags/%E5%A4%87%E4%BB%BD/" style="font-size: 0.88rem;">备份<sup>2</sup></a><a href="/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" style="font-size: 0.88rem;">学习笔记<sup>2</sup></a><a href="/tags/%E5%AE%9E%E6%97%B6%E6%95%B0%E6%8D%AE%E5%90%8C%E6%AD%A5/" style="font-size: 0.88rem;">实时数据同步<sup>1</sup></a><a href="/tags/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4/" style="font-size: 0.88rem;">常用命令<sup>1</sup></a><a href="/tags/%E5%B9%B6%E5%8F%91/" style="font-size: 0.88rem;">并发<sup>1</sup></a><a href="/tags/%E5%BC%80%E6%9C%BA%E8%87%AA%E5%90%AF/" style="font-size: 0.88rem;">开机自启<sup>1</sup></a><a href="/tags/%E6%89%93%E5%8D%B0%E5%BC%82%E5%B8%B8%E6%97%A5%E5%BF%97/" style="font-size: 0.88rem;">打印异常日志<sup>1</sup></a><a href="/tags/%E6%89%A9%E5%AE%B9%E7%A3%81%E7%9B%98/" style="font-size: 0.88rem;">扩容磁盘<sup>2</sup></a><a href="/tags/%E6%8A%A5%E8%AD%A6/" style="font-size: 0.88rem;">报警<sup>1</sup></a><a href="/tags/%E6%90%AD%E5%BB%BAvalkey/" style="font-size: 0.88rem;">搭建valkey<sup>1</sup></a><a href="/tags/%E6%9F%A5%E6%89%BE%E8%BF%9B%E7%A8%8B/" style="font-size: 0.88rem;">查找进程<sup>1</sup></a><a href="/tags/%E6%BC%8F%E6%B4%9E/" style="font-size: 0.88rem;">漏洞<sup>4</sup></a><a href="/tags/%E7%8A%B6%E6%80%81%E6%9C%BA/" style="font-size: 0.88rem;">状态机<sup>1</sup></a><a href="/tags/%E7%A7%91%E5%AD%A6%E5%B8%B8%E8%AF%86/" style="font-size: 0.88rem;">科学常识<sup>1</sup></a><a href="/tags/%E7%AC%94%E8%AE%B0%E6%9C%AC%E5%90%88%E7%9B%96/" style="font-size: 0.88rem;">笔记本合盖<sup>1</sup></a><a href="/tags/%E7%BD%91%E7%AB%99%E8%B5%84%E6%BA%90/" style="font-size: 0.88rem;">网站资源<sup>1</sup></a><a href="/tags/%E7%BD%91%E7%BB%9C/" style="font-size: 0.88rem;">网络<sup>1</sup></a><a href="/tags/%E7%BF%BB%E5%A2%99/" style="font-size: 0.88rem;">翻墙<sup>1</sup></a><a href="/tags/%E8%A1%A8%E8%AE%BE%E8%AE%A1/" style="font-size: 0.88rem;">表设计<sup>1</sup></a><a href="/tags/%E8%AE%B0%E5%BD%95/" style="font-size: 0.88rem;">记录<sup>1</sup></a><a href="/tags/%E8%B4%A6%E6%88%B7%E8%B5%84%E9%87%91/" style="font-size: 0.88rem;">账户资金<sup>1</sup></a></div></div><hr/></div></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="anzhiyufont anzhiyu-icon-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="anzhiyufont anzhiyu-icon-arrows-left-right"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="anzhiyufont anzhiyu-icon-gear"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="anzhiyufont anzhiyu-icon-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i></button></div></div><div id="nav-music"><a id="nav-music-hoverTips" onclick="anzhiyu.musicToggle()" accesskey="m">播放音乐</a><div id="console-music-bg"></div><meting-js id="8152976493" server="netease" type="playlist" mutex="true" preload="none" theme="var(--anzhiyu-main)" data-lrctype="0" order="random" volume="0.7"></meting-js></div><div id="rightMenu"><div class="rightMenu-group rightMenu-small"><div class="rightMenu-item" id="menu-backward"><i class="anzhiyufont anzhiyu-icon-arrow-left"></i></div><div class="rightMenu-item" id="menu-forward"><i class="anzhiyufont anzhiyu-icon-arrow-right"></i></div><div class="rightMenu-item" id="menu-refresh"><i class="anzhiyufont anzhiyu-icon-arrow-rotate-right" style="font-size: 1rem;"></i></div><div class="rightMenu-item" id="menu-top"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i></div></div><div class="rightMenu-group rightMenu-line rightMenuPlugin"><div class="rightMenu-item" id="menu-copytext"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制选中文本</span></div><div class="rightMenu-item" id="menu-pastetext"><i class="anzhiyufont anzhiyu-icon-paste"></i><span>粘贴文本</span></div><a class="rightMenu-item" id="menu-commenttext"><i class="anzhiyufont anzhiyu-icon-comment-medical"></i><span>引用到评论</span></a><div class="rightMenu-item" id="menu-newwindow"><i class="anzhiyufont anzhiyu-icon-window-restore"></i><span>新窗口打开</span></div><div class="rightMenu-item" id="menu-copylink"><i class="anzhiyufont anzhiyu-icon-link"></i><span>复制链接地址</span></div><div class="rightMenu-item" id="menu-copyimg"><i class="anzhiyufont anzhiyu-icon-images"></i><span>复制此图片</span></div><div class="rightMenu-item" id="menu-downloadimg"><i class="anzhiyufont anzhiyu-icon-download"></i><span>下载此图片</span></div><div class="rightMenu-item" id="menu-newwindowimg"><i class="anzhiyufont anzhiyu-icon-window-restore"></i><span>新窗口打开图片</span></div><div class="rightMenu-item" id="menu-search"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span>站内搜索</span></div><div class="rightMenu-item" id="menu-searchBaidu"><i class="anzhiyufont anzhiyu-icon-magnifying-glass"></i><span>百度搜索</span></div><div class="rightMenu-item" id="menu-music-toggle"><i class="anzhiyufont anzhiyu-icon-play"></i><span>播放音乐</span></div><div class="rightMenu-item" id="menu-music-back"><i class="anzhiyufont anzhiyu-icon-backward"></i><span>切换到上一首</span></div><div class="rightMenu-item" id="menu-music-forward"><i class="anzhiyufont anzhiyu-icon-forward"></i><span>切换到下一首</span></div><div class="rightMenu-item" id="menu-music-playlist" onclick="window.open(&quot;https://y.qq.com/n/ryqq/playlist/8802438608&quot;, &quot;_blank&quot;);" style="display: none;"><i class="anzhiyufont anzhiyu-icon-radio"></i><span>查看所有歌曲</span></div><div class="rightMenu-item" id="menu-music-copyMusicName"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制歌名</span></div></div><div class="rightMenu-group rightMenu-line rightMenuOther"><a class="rightMenu-item menu-link" id="menu-randomPost"><i class="anzhiyufont anzhiyu-icon-shuffle"></i><span>随便逛逛</span></a><a class="rightMenu-item menu-link" href="/categories/"><i class="anzhiyufont anzhiyu-icon-cube"></i><span>博客分类</span></a><a class="rightMenu-item menu-link" href="/tags/"><i class="anzhiyufont anzhiyu-icon-tags"></i><span>文章标签</span></a></div><div class="rightMenu-group rightMenu-line rightMenuOther"><a class="rightMenu-item" id="menu-copy" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-copy"></i><span>复制地址</span></a><a class="rightMenu-item" id="menu-commentBarrage" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-message"></i><span class="menu-commentBarrage-text">关闭热评</span></a><a class="rightMenu-item" id="menu-darkmode" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-circle-half-stroke"></i><span class="menu-darkmode-text">深色模式</span></a><a class="rightMenu-item" id="menu-translate" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-language"></i><span>轉為繁體</span></a></div></div><div id="rightmenu-mask"></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.cbd.int/@fancyapps/ui@5.0.28/dist/fancybox/fancybox.umd.js"></script><script src="https://cdn.cbd.int/instant.page@5.2.0/instantpage.js" type="module"></script><script src="https://cdn.cbd.int/vanilla-lazyload@17.8.5/dist/lazyload.iife.min.js"></script><script src="https://cdn.cbd.int/node-snackbar@0.1.16/dist/snackbar.min.js"></script><canvas id="universe"></canvas><script async src="https://npm.elemecdn.com/anzhiyu-theme-static@1.0.0/dark/dark.js"></script><script>// 消除控制台打印
+var HoldLog = console.log;
+console.log = function () {};
+let now1 = new Date();
+queueMicrotask(() => {
+  const Log = function () {
+    HoldLog.apply(console, arguments);
+  }; //在恢复前输出日志
+  const grt = new Date("04/01/2021 00:00:00"); //此处修改你的建站时间或者网站上线时间
+  now1.setTime(now1.getTime() + 250);
+  const days = (now1 - grt) / 1000 / 60 / 60 / 24;
+  const dnum = Math.floor(days);
+  const ascll = [
+    `欢迎使用安知鱼!`,
+    `生活明朗, 万物可爱`,
+    `
+        
+       █████╗ ███╗   ██╗███████╗██╗  ██╗██╗██╗   ██╗██╗   ██╗
+      ██╔══██╗████╗  ██║╚══███╔╝██║  ██║██║╚██╗ ██╔╝██║   ██║
+      ███████║██╔██╗ ██║  ███╔╝ ███████║██║ ╚████╔╝ ██║   ██║
+      ██╔══██║██║╚██╗██║ ███╔╝  ██╔══██║██║  ╚██╔╝  ██║   ██║
+      ██║  ██║██║ ╚████║███████╗██║  ██║██║   ██║   ╚██████╔╝
+      ╚═╝  ╚═╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝╚═╝   ╚═╝    ╚═════╝
+        
+        `,
+    "已上线",
+    dnum,
+    "天",
+    "©2020 By 安知鱼 V1.6.14",
+  ];
+  const ascll2 = [`NCC2-036`, `调用前置摄像头拍照成功，识别为【小笨蛋】.`, `Photo captured: `, `🤪`];
+
+  setTimeout(
+    Log.bind(
+      console,
+      `\n%c${ascll[0]} %c ${ascll[1]} %c ${ascll[2]} %c${ascll[3]}%c ${ascll[4]}%c ${ascll[5]}\n\n%c ${ascll[6]}\n`,
+      "color:#425AEF",
+      "",
+      "color:#425AEF",
+      "color:#425AEF",
+      "",
+      "color:#425AEF",
+      ""
+    )
+  );
+  setTimeout(
+    Log.bind(
+      console,
+      `%c ${ascll2[0]} %c ${ascll2[1]} %c \n${ascll2[2]} %c\n${ascll2[3]}\n`,
+      "color:white; background-color:#4fd953",
+      "",
+      "",
+      'background:url("https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/tinggge.gif") no-repeat;font-size:450%'
+    )
+  );
+
+  setTimeout(Log.bind(console, "%c WELCOME %c 你好，小笨蛋.", "color:white; background-color:#4f90d9", ""));
+
+  setTimeout(
+    console.warn.bind(
+      console,
+      "%c ⚡ Powered by 安知鱼 %c 你正在访问 candy 的博客.",
+      "color:white; background-color:#f0ad4e",
+      ""
+    )
+  );
+
+  setTimeout(Log.bind(console, "%c W23-12 %c 你已打开控制台.", "color:white; background-color:#4f90d9", ""));
+
+  setTimeout(
+    console.warn.bind(console, "%c S013-782 %c 你现在正处于监控中.", "color:white; background-color:#d9534f", "")
+  );
+});</script><script async src="/anzhiyu/random.js"></script><div class="js-pjax"><input type="hidden" name="page-type" id="page-type" value="post"></div><script>var visitorMail = "";
+</script><script async data-pjax src="https://cdn.cbd.int/anzhiyu-theme-static@1.0.0/waterfall/waterfall.js"></script><script src="https://lf3-cdn-tos.bytecdntp.com/cdn/expire-1-M/qrcodejs/1.0.0/qrcode.min.js"></script><link rel="stylesheet" href="https://cdn.cbd.int/anzhiyu-theme-static@1.1.9/icon/ali_iconfont_css.css"><link rel="stylesheet" href="https://cdn.cbd.int/anzhiyu-theme-static@1.0.0/aplayer/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.cbd.int/anzhiyu-blog-static@1.0.1/js/APlayer.min.js"></script><script src="https://cdn.cbd.int/hexo-anzhiyu-music@1.0.1/assets/js/Meting2.min.js"></script><script src="https://cdn.cbd.int/pjax@0.2.8/pjax.min.js"></script><script>let pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+var pjax = new Pjax({
+  elements: 'a:not([target="_blank"])',
+  selectors: pjaxSelectors,
+  cacheBust: false,
+  analytics: false,
+  scrollRestoration: false
+})
+
+document.addEventListener('pjax:send', function () {
+  // removeEventListener scroll 
+  anzhiyu.removeGlobalFnEvent('pjax')
+  anzhiyu.removeGlobalFnEvent('themeChange')
+
+  document.getElementById('rightside').classList.remove('rightside-show')
+  
+  if (window.aplayers) {
+    for (let i = 0; i < window.aplayers.length; i++) {
+      if (!window.aplayers[i].options.fixed) {
+        window.aplayers[i].destroy()
+      }
+    }
+  }
+
+  typeof typed === 'object' && typed.destroy()
+
+  //reset readmode
+  const $bodyClassList = document.body.classList
+  $bodyClassList.contains('read-mode') && $bodyClassList.remove('read-mode')
+})
+
+document.addEventListener('pjax:complete', function () {
+  window.refreshFn()
+
+  document.querySelectorAll('script[data-pjax]').forEach(item => {
+    const newScript = document.createElement('script')
+    const content = item.text || item.textContent || item.innerHTML || ""
+    Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+    newScript.appendChild(document.createTextNode(content))
+    item.parentNode.replaceChild(newScript, item)
+  })
+
+  GLOBAL_CONFIG.islazyload && window.lazyLoadInstance.update()
+
+  typeof panguInit === 'function' && panguInit()
+
+  // google analytics
+  typeof gtag === 'function' && gtag('config', '', {'page_path': window.location.pathname});
+
+  // baidu analytics
+  typeof _hmt === 'object' && _hmt.push(['_trackPageview',window.location.pathname]);
+
+  typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+
+  // prismjs
+  typeof Prism === 'object' && Prism.highlightAll()
+})
+
+document.addEventListener('pjax:error', e => {
+  if (e.request.status === 404) {
+    pjax.loadUrl('/404.html')
+  }
+})</script><script charset="UTF-8" src="https://cdn.cbd.int/anzhiyu-theme-static@1.1.5/accesskey/accesskey.js"></script></div><div id="popup-window"><div class="popup-window-title">通知</div><div class="popup-window-divider"></div><div class="popup-window-content"><div class="popup-tip">你好呀</div><div class="popup-link"><i class="anzhiyufont anzhiyu-icon-arrow-circle-right"></i></div></div></div></body></html>
